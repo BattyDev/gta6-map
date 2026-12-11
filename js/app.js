@@ -76,6 +76,7 @@ function buildLocations(curated) {
 function currentView() { const c = fromLL(map.getCenter()); return { x: c.x, y: c.y, z: map.getZoom() }; }
 function shareUrl(st = state) { return SITE + '#' + buildState(st); }
 function writeHash() {
+  if (demo) return; // the tour's stops are not the visitor's view
   state.view = currentView();
   const h = buildState(state);
   if (h === lastHash) return;
@@ -431,7 +432,7 @@ function renderList() {
 
 // The first-visit note: the map starts empty on purpose, so say so and offer the filters.
 function renderSpoilerNote() {
-  const show = !state.cats && !state.select && !state.pins.length && !state.q && !state.shot && !mine.length;
+  const show = !demo && !state.cats && !state.select && !state.pins.length && !state.q && !state.shot && !mine.length;
   $('#spoiler-note').hidden = !show;
 }
 
@@ -566,10 +567,70 @@ function wire() {
     else if (k === 'i') $('#credits').open ? $('#credits').close() : $('#credits').showModal();
     else if (k === '+' || k === '=') map.zoomIn();
     else if (k === '-') map.zoomOut();
-    else if (k === 'escape') map.closePopup();
+    else if (k === 'd') demo ? endDemo('restore') : startDemo();
+    else if (k === 'escape') demo ? endDemo('restore') : map.closePopup();
   });
   // Someone (or an agent) edited the hash: follow it.
   addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h !== lastHash) applyState(parseState(h), { fly: false }); });
+}
+
+// ---------- quick demo ----------
+// A short guided tour: #demo in a link, the D key, the spoiler note or LeonidaMap.demo().
+// Stop, Esc or the end put the map back as it was; touching the map ends it and leaves you there.
+let demo = null;
+// Each stop's timer starts once the map has settled, so a slow tile load doesn't eat the reading time.
+const sleep = (ms, tok) => new Promise(res => { tok.wake = res; idle().then(() => setTimeout(res, ms)); });
+const redraw = () => { renderChips(); renderMarkers(); renderList(); };
+const DEMO_STEPS = [
+  { text: '<b>Leonida Field Map</b>A fan-made GTA VI map. It opens spoiler-free: nothing shows until you choose.',
+    run: () => { map.closePopup(); state.select = null; state.pins = []; setCats([]); redraw(); map.flyToBounds(gameBounds, { duration: 1 }); } },
+  { text: '<b>Pick what to see</b>Turn on a category in the legend. Here: standout vehicles.',
+    run: () => { setCats(['vehicles']); redraw(); } },
+  { text: '<b>Every place has a card</b>The car\'s menu picture, its ratings and where each fact came from.',
+    run: () => goToLoc('game:standout-vehicles-201c05fb') },
+  { text: '<b>Mod shops</b>Upgrades and prices players have seen there, each linked to its source.',
+    run: () => { setCats(['vehicles', 'shops']); goToLoc('game:mod-shops-8012a216'); } },
+  { text: '<b>Wildlife</b>Rare animals, with where to look for them.',
+    run: () => goToLoc('gta6help:unique-swamp-alligator') },
+  { text: '<b>Share a find</b>Click where you found something, name it, and the link copies itself. Whoever opens it lands on your pin.',
+    run: () => { map.closePopup(); state.select = null; setCats([]); state.pins = [{ x: -6500, y: 4290, title: 'Mud Crasher Rancher', cat: 'vehicles', note: 'A dropped pin: garage on the north waterfront of Port Gellhorn.' }]; redraw();
+      map.flyTo(toLL(-6500, 4290), 4, { duration: 1 }); map.once('moveend', () => markers.get('pin:0')?.openPopup()); } },
+  { text: '<b>Your turn</b>Choose categories, search for one thing, or press C to copy a link to what you see.', last: true },
+];
+
+async function startDemo() {
+  if (demo || state.shot) return;
+  const tok = demo = { saved: JSON.parse(JSON.stringify({ ...state, view: currentView() })), step: 0, stop: null };
+  $('#spoiler-note').hidden = true;
+  const box = $('#demo'); box.hidden = false;
+  if (matchMedia('(max-width: 760px)').matches) $('#panel').classList.add('is-hidden');
+  for (; tok.step < DEMO_STEPS.length && !tok.stop; tok.step++) {
+    const st = DEMO_STEPS[tok.step];
+    box.querySelector('.demo-text').innerHTML = st.text;
+    box.querySelector('.demo-count').textContent = `${tok.step + 1} / ${DEMO_STEPS.length}`;
+    box.querySelector('[data-demo=next]').textContent = st.last ? 'Done' : 'Next';
+    st.run?.();
+    await sleep(st.last ? 60000 : 6500, tok);
+  }
+  endDemo(tok.stop === 'stay' ? 'stay' : 'restore');
+}
+function endDemo(how) {
+  const tok = demo; if (!tok) return;
+  tok.stop = how; tok.wake?.();
+  demo = null; $('#demo').hidden = true;
+  if (how === 'restore') { map.closePopup(); applyState(tok.saved); }
+  else { renderSpoilerNote(); writeHash(); }
+}
+function wireDemo() {
+  $('#demo').onclick = e => {
+    const a = e.target.closest('[data-demo]')?.dataset.demo; if (!a || !demo) return;
+    if (a === 'next') { if (demo.step >= DEMO_STEPS.length - 1) endDemo('restore'); else demo.wake?.(); }
+    else endDemo('restore');
+  };
+  // Grabbing the map during the tour hands it back to you where you are.
+  for (const ev of ['pointerdown', 'wheel']) map.getContainer().addEventListener(ev, e => { if (demo && !e.target.closest('.leaflet-popup')) endDemo('stay'); }, { passive: true });
+  $('#spoiler-tour').onclick = startDemo;
+  $('#demo-btn').onclick = startDemo;
 }
 
 // ---------- public API for agents (documented in llms.txt) ----------
@@ -616,6 +677,7 @@ function exposeApi() {
     addPin: pin => { addPin(pin); return idle(); },
     clearPins: () => view({ ...state, pins: [] }),
     setCategories: ids => view({ ...state, cats: ids && ids.length ? ids : null }), // [] or null: spoiler-free; ['all']: everything
+    demo: () => startDemo(),
     setShot: on => view({ ...state, shot: !!on }),
     setState: st => view(parseState(typeof st === 'string' ? st : buildState(st))),
     idle,
@@ -623,6 +685,7 @@ function exposeApi() {
 }
 
 async function main() {
+  const wantDemo = /(^|[#&])demo(=1)?(&|$)/.test(location.hash); // read before the view rewrites the hash
   let curated;
   [cfg, cats, curated] = await Promise.all([loadJson('data/map.json'), loadJson('data/categories.json'), loadJson('data/locations.json')]);
   const optional = path => (path ? loadJson(path).catch(e => { console.warn(e); return null; }) : null);
@@ -637,10 +700,11 @@ async function main() {
     $('#legacy-note').hidden = false;
     $('#legacy-note').textContent = `${legacy.length} pin${legacy.length === 1 ? '' : 's'} you kept on the old stand-in map need placing again: ${legacy.map(p => p.title || 'Dropped pin').join(', ')}.`;
   }
-  buildMap(); wire(); exposeApi();
+  buildMap(); wire(); wireDemo(); exposeApi();
   applyState(parseState(location.hash || location.search));
   await idle();
   document.documentElement.dataset.ready = '1'; // lets screenshot tools wait on a selector
   readyResolve(window.LeonidaMap);
+  if (wantDemo) startDemo();
 }
 main().catch(err => { console.error(err); document.body.insertAdjacentHTML('beforeend', `<p class="toast show">Map failed to load: ${esc(err.message)}</p>`); });

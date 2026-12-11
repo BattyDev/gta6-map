@@ -37,6 +37,7 @@ Zoom: 0 (whole state) .. 7. Useful zooms: 1 whole state, 3 a city, 5 a street (o
                           With no cat= the map starts spoiler-free: only the selected place (p=),
                           link pins and the visitor's own pins show. Add cat= to a link to show more.
   q=text                  pre-fill the search
+  demo                    a 7-stop guided tour of the features: https://battydev.com/gta6-map/#demo
   shot=1                  screenshot mode: map only, with a caption naming what is shown
 URL-encode each value (spaces as %20). Pipes and commas may be left literal.
 
@@ -73,6 +74,7 @@ It prints JSON with the PNG path and the share link.
   select(id, z?)         -> Promise
   addPin({x, y, title, category, note}) -> Promise
   clearPins(), setCategories([ids] | null), setShot(bool), setState(hashString | stateObject)
+  demo()                 start the guided tour (Esc or Stop puts the view back)
   getState(), shareUrl(), urlFor({view:{x,y,z}, select, pins:[{x,y,title,cat,note}], cats, q, shot})
   idle()                 resolves once the view has settled and visible tiles have loaded
 

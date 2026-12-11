@@ -138,7 +138,7 @@ kbd { display: inline-grid; place-items: center; min-width: 22px; height: 22px; 
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
 /* Screenshot mode: only the map and a caption in the district-name style. */
-body.shot .topbar, body.shot .legend, body.shot .spoiler-note, body.shot .prompts, body.shot .zone { display: none; }
+body.shot .topbar, body.shot .legend, body.shot .spoiler-note, body.shot .demo-card, body.shot .prompts, body.shot .zone { display: none; }
 body.shot .leaflet-bottom.leaflet-right { bottom: 0; }
 .caption { position: fixed; left: 22px; bottom: 20px; z-index: 1500; max-width: min(640px, calc(100% - 44px)); text-shadow: 0 0 3px #000, 0 2px 10px rgba(0,0,0,.9); }
 .caption b { display: block; font: italic 900 46px/1 var(--font); }
@@ -172,6 +172,12 @@ body.shot .leaflet-bottom.leaflet-right { bottom: 0; }
 .spoiler-note p { margin: 6px 0 10px; }
 .spoiler-note .row { display: flex; gap: 8px; flex-wrap: wrap; }
 .spoiler-note[hidden] { display: none; }
+.demo-card { position: fixed; left: 16px; bottom: 64px; z-index: 1001; width: 360px; padding: 12px 16px 14px; background: rgba(8, 6, 10, .94); color: #f1ebef; box-shadow: inset 4px 0 0 var(--sun-2); }
+.demo-card[hidden] { display: none; }
+.demo-card .demo-count { font-size: 13px; color: var(--muted); }
+.demo-card .demo-text { margin: 2px 0 10px; }
+.demo-card .demo-text b { display: block; font: italic 900 24px/1.05 var(--font); margin-bottom: 4px; }
+.demo-card .row { display: flex; gap: 8px; }
 
 @media (max-width: 760px) {
   .tagline, .prompts > span, .zone b { display: none; }
@@ -180,6 +186,8 @@ body.shot .leaflet-bottom.leaflet-right { bottom: 0; }
   .legend { top: auto; left: 0; right: 0; bottom: 0; width: auto; max-height: 55vh; padding-bottom: 60px; }
   .prompts { bottom: 10px; right: 10px; }
   .spoiler-note { left: 10px; right: 10px; bottom: 132px; max-width: none; }
+  .demo-card { left: 10px; right: 10px; bottom: 132px; width: auto; }
+  #demo-btn { display: none; }
   .zone { bottom: 10px; left: 10px; }
   .caption b { font-size: 34px; }
 }
