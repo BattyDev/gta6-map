@@ -626,9 +626,8 @@ async function main() {
   let curated;
   [cfg, cats, curated] = await Promise.all([loadJson('data/map.json'), loadJson('data/categories.json'), loadJson('data/locations.json')]);
   const optional = path => (path ? loadJson(path).catch(e => { console.warn(e); return null; }) : null);
-  // Card images are only needed once a popup opens, so their indexes load after the map is up.
-  const mediaReady = Promise.all([optional(cfg.media), optional(cfg.gameplay)]);
-  [pinData, veh] = await Promise.all([loadJson(cfg.pins), optional(cfg.vehicles)]);
+  // The image indexes download alongside the pins; a link that opens a card needs them at once.
+  [pinData, veh, media, gameplay] = await Promise.all([loadJson(cfg.pins), optional(cfg.vehicles), optional(cfg.media), optional(cfg.gameplay)]);
   catById = Object.fromEntries(cats.map(c => [c.id, c]));
   buildLocations(curated);
   mine = loadMine();
@@ -641,7 +640,6 @@ async function main() {
   buildMap(); wire(); exposeApi();
   applyState(parseState(location.hash || location.search));
   await idle();
-  [media, gameplay] = await mediaReady;
   document.documentElement.dataset.ready = '1'; // lets screenshot tools wait on a selector
   readyResolve(window.LeonidaMap);
 }
