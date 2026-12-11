@@ -1,0 +1,78 @@
+// URL <-> map state. Pure functions with no DOM access, so the same grammar
+// runs in the page, in tools/screenshot.mjs and in the node tests.
+//
+// Everything lives in the hash (#...) so changing the view never reloads the
+// page and GitHub Pages never sees the parameters. A ?query works too, for
+// tools that strip hashes.
+//
+//   v=x,y,z            view centre in map units (x right, y down) and zoom
+//   p=<id>             select a curated location from data/locations.json
+//   pin=x,y|Title|cat|Note   a pin carried by the link itself; repeatable
+//   cat=a,b            only show these categories
+//   q=text             search box text
+//   shot=1             screenshot mode: no panels, caption bar only
+
+export const MAX_PINS = 25;
+
+function num(s) { const n = Number(s); return Number.isFinite(n) ? n : null; }
+
+export function parseState(input) {
+  const raw = String(input || '').replace(/^[#?]/, '');
+  const qs = new URLSearchParams(raw);
+  const st = { view: null, select: null, pins: [], cats: null, q: '', shot: false };
+
+  const v = qs.get('v');
+  if (v) {
+    const [x, y, z] = v.split(',').map(num);
+    if (x !== null && y !== null) st.view = { x, y, z: z ?? null };
+  }
+  const p = qs.get('p'); if (p) st.select = p.trim();
+  for (const pin of qs.getAll('pin').slice(0, MAX_PINS)) {
+    const [xy, title = '', cat = '', note = ''] = pin.split('|');
+    const [x, y] = (xy || '').split(',').map(num);
+    if (x === null || y === null) continue;
+    st.pins.push({ x, y, title: title.trim().slice(0, 80), cat: cat.trim() || 'other', note: note.trim().slice(0, 280) });
+  }
+  const cat = qs.get('cat');
+  if (cat !== null) st.cats = cat.split(',').map(s => s.trim()).filter(Boolean);
+  st.q = (qs.get('q') || '').slice(0, 80);
+  st.shot = ['1', 'true', 'yes'].includes((qs.get('shot') || '').toLowerCase());
+  return st;
+}
+
+// Pipes separate pin fields, so they are swapped out of user text.
+const clean = s => String(s || '').replace(/\|/g, '/').trim();
+
+export function buildState(st) {
+  const qs = new URLSearchParams();
+  if (st.view) {
+    const z = st.view.z === null || st.view.z === undefined ? '' : ',' + (+st.view.z.toFixed(2));
+    qs.set('v', `${Math.round(st.view.x)},${Math.round(st.view.y)}${z}`);
+  }
+  if (st.select) qs.set('p', st.select);
+  for (const pin of (st.pins || []).slice(0, MAX_PINS)) {
+    const parts = [`${Math.round(pin.x)},${Math.round(pin.y)}`, clean(pin.title), clean(pin.cat), clean(pin.note)];
+    while (parts.length > 1 && !parts[parts.length - 1]) parts.pop(); // keep links short
+    qs.append('pin', parts.join('|'));
+  }
+  if (st.cats) qs.set('cat', st.cats.join(','));
+  if (st.q) qs.set('q', st.q);
+  if (st.shot) qs.set('shot', '1');
+  // URLSearchParams escapes commas and pipes; put them back so links stay readable.
+  return qs.toString().replace(/%2C/g, ',').replace(/%7C/g, '|');
+}
+
+// Case-insensitive search over title, category, tags and notes; title hits first.
+export function searchLocations(list, text) {
+  const t = String(text || '').trim().toLowerCase();
+  if (!t) return list.slice();
+  const words = t.split(/\s+/);
+  const scored = [];
+  for (const loc of list) {
+    const title = (loc.title || '').toLowerCase();
+    const hay = [title, loc.category, loc.region, ...(loc.tags || []), loc.note].join(' ').toLowerCase();
+    if (!words.every(w => hay.includes(w))) continue;
+    scored.push([words.every(w => title.includes(w)) ? 0 : 1, loc]);
+  }
+  return scored.sort((a, b) => a[0] - b[0]).map(s => s[1]);
+}

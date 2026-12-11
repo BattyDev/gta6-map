@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8192 8192" width="8192" height="8192">
+  <!-- Stand-in base map: an abstract landmass so pins, links and screenshots
+       can be built and tested before a real map image is added. -->
+  <defs>
+    <pattern id="grid" width="512" height="512" patternUnits="userSpaceOnUse">
+      <path d="M512 0H0V512" fill="none" stroke="#1d4a5c" stroke-width="6"/>
+    </pattern>
+    <linearGradient id="sea" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a2633"/><stop offset="1" stop-color="#06303f"/>
+    </linearGradient>
+    <linearGradient id="land" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2f5a45"/><stop offset=".6" stop-color="#3b6b4c"/><stop offset="1" stop-color="#4f7a52"/>
+    </linearGradient>
+  </defs>
+  <rect width="8192" height="8192" fill="url(#sea)"/>
+  <rect width="8192" height="8192" fill="url(#grid)"/>
+  <path fill="url(#land)" stroke="#c9b98a" stroke-width="28" d="M600 900 C1700 600 3200 700 4300 650 C5300 620 6500 700 7000 1100 C7250 1600 6900 2100 6600 2600 C6350 3200 6500 3900 6450 4500 C6400 5100 6250 5700 6000 6200 C5800 6650 5300 6900 4900 6800 C4500 6700 4100 6350 3900 5800 C3700 5250 3500 4800 3100 4500 C2700 4200 2300 3500 1900 3100 C1500 2700 900 2500 600 2100 C380 1700 380 1150 600 900 Z"/>
+  <path fill="#24493a" opacity=".7" d="M4400 1000 C5000 900 5600 1100 5800 1600 C5900 2000 5400 2200 4900 2100 C4400 2000 4000 1600 4100 1300 C4150 1150 4250 1050 4400 1000 Z"/>
+  <path fill="#4c6e3e" opacity=".55" d="M3900 5000 C4300 4800 4900 5000 5100 5500 C5250 5950 5000 6300 4600 6300 C4200 6250 3950 5800 3900 5400 Z"/>
+  <path fill="#1e5d74" opacity=".8" d="M4300 3100 C4600 2950 5000 3050 5050 3300 C5100 3550 4800 3700 4500 3650 C4250 3600 4100 3300 4300 3100 Z"/>
+  <path fill="#7a7a74" opacity=".75" d="M5300 5500 C5700 5350 6150 5500 6200 5900 C6250 6250 5950 6450 5600 6400 C5300 6350 5100 6000 5300 5500 Z"/>
+  <g fill="url(#land)" stroke="#c9b98a" stroke-width="20">
+    <ellipse cx="4700" cy="7050" rx="260" ry="140"/><ellipse cx="4350" cy="7300" rx="220" ry="110"/>
+    <ellipse cx="3950" cy="7500" rx="240" ry="100"/><ellipse cx="3550" cy="7650" rx="200" ry="90"/>
+    <ellipse cx="3150" cy="7720" rx="170" ry="80"/><ellipse cx="6550" cy="6400" rx="180" ry="320"/>
+  </g>
+  <g fill="none" stroke="#d9c27a" stroke-width="22" opacity=".6" stroke-linecap="round">
+    <path d="M1800 2800 C2600 2700 3600 3000 4400 3400 C5200 3800 5800 4600 5800 5800"/>
+    <path d="M4300 900 C4500 1800 4600 2600 4600 3300 C4600 4300 4700 5200 5300 5900"/>
+    <path d="M5800 5800 C5300 6500 4800 7000 3200 7700" stroke-dasharray="60 40"/>
+  </g>
+  <text x="4096" y="8000" fill="#6fa6b6" font-family="Arial, sans-serif" font-size="150" text-anchor="middle" opacity=".7">PLACEHOLDER MAP · set "image" in data/map.json</text>
+</svg>

@@ -1,0 +1,31 @@
+name: New location
+description: Suggest a car, spawn, event, collectible or other spot for the map.
+title: "[Location] "
+labels: ["location"]
+body:
+  - type: markdown
+    attributes:
+      value: The map's "Submit" button fills most of this in. Screenshots help a lot.
+  - type: input
+    id: name
+    attributes: { label: What is it?, placeholder: "e.g. Rare sports car spawn" }
+    validations: { required: true }
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options: [Vehicles, Weapons, Collectibles, Events, Spawns, Shops & services, Missions, Other]
+    validations: { required: true }
+  - type: input
+    id: coords
+    attributes: { label: Map coordinates (x,y), placeholder: "5650,5900" }
+    validations: { required: true }
+  - type: textarea
+    id: note
+    attributes: { label: Details, description: "When it appears, how often, what to look for." }
+  - type: input
+    id: link
+    attributes: { label: Map link }
+  - type: textarea
+    id: proof
+    attributes: { label: Screenshots or video, description: Drag images here or paste a clip link. }

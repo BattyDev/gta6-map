@@ -1,0 +1,14 @@
+{
+  "name": "gta6-map",
+  "private": true,
+  "type": "module",
+  "description": "Unofficial GTA VI community map with shareable links and an agent-friendly screenshot API",
+  "scripts": {
+    "test": "node --test \"tests/*.test.mjs\"",
+    "serve": "npx --yes http-server -p 8080 -c-1 .",
+    "shot": "node tools/screenshot.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.48.0"
+  }
+}
