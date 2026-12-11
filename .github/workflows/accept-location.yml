@@ -1,0 +1,58 @@
+# A maintainer labels a "New location" issue "accepted": the find becomes a player report on the
+# map, with its own page and map picture, and the issue gets a link to it.
+name: Accept a location
+on:
+  issues:
+    types: [labeled]
+permissions:
+  contents: write
+  issues: write
+concurrency: { group: accept-location, cancel-in-progress: false }
+jobs:
+  accept:
+    if: github.event.label.name == 'accepted' && contains(github.event.issue.labels.*.name, 'location')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Add the report
+        id: add
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_URL: ${{ github.event.issue.html_url }}
+        run: echo "report=$(node tools/accept-issue.mjs)" >> "$GITHUB_OUTPUT"
+      - name: Rebuild pages and the new map picture
+        run: |
+          npx playwright install --with-deps chromium
+          npx --yes http-server -p 8080 -c-1 -s . &
+          npx --yes wait-on http://localhost:8080/
+          node tools/build-pages.mjs --images
+          node tools/build-pages.mjs
+          npm test
+      - name: Commit
+        env:
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/locations.json data/lookup place sitemap.xml
+          git commit -m "Add player report from issue #${ISSUE_NUMBER}" || exit 0
+          git push
+      - name: Reply and close
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          REPORT: ${{ steps.add.outputs.report }}
+        run: |
+          ID=$(node -e 'console.log(JSON.parse(process.env.REPORT).id)')
+          gh issue comment "$ISSUE_NUMBER" --body "Thanks! It's on the map as a player report (live in a minute or two): https://battydev.com/gta6-map/#p=${ID}"
+          gh issue close "$ISSUE_NUMBER"
+      - name: Explain a rejected form
+        if: failure() && steps.add.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: gh issue comment "$ISSUE_NUMBER" --body "I couldn't add this automatically. Please check the coordinates (x,y in game metres) and the category, then remove and re-add the accepted label."

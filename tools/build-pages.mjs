@@ -1,0 +1,236 @@
+#!/usr/bin/env node
+// Builds the plain pages that people, search engines and chatbots can read without running the map:
+//   place/<slug>/index.html   one page per car-related place (facts, sources, map picture, map link)
+//   place/index.html          every one of them, grouped
+//   data/lookup/<group>.json  small lookup files (id, name, area, coordinates, links); index.json lists them
+//   sitemap.xml               for search engines
+// The map's spoiler-free start is untouched: these pages are only reached by looking for one place.
+//
+//   node tools/build-pages.mjs                 write the files
+//   node tools/build-pages.mjs --check         exit 1 if any written file is out of date (CI)
+//   node tools/build-pages.mjs --images        also capture place/<slug>/map.jpg from a running map
+//        [--base http://localhost:8080/] [--force]   (npm run serve first; --force re-captures existing ones)
+import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, rmSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { buildPlaces, staticGroup, STATIC_GROUPS, assignSlugs, VERIFY, distance, fmtDistance } from '../js/places.js';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const SITE = 'https://battydev.com/gta6-map/';
+const args = process.argv.slice(2);
+const CHECK = args.includes('--check'), IMAGES = args.includes('--images'), FORCE = args.includes('--force');
+const BASE = args.includes('--base') ? args[args.indexOf('--base') + 1] : 'http://localhost:8080/';
+
+const read = p => JSON.parse(readFileSync(join(ROOT, p), 'utf8'));
+const cfg = read('data/map.json'), cats = read('data/categories.json'), curated = read('data/locations.json');
+const pinData = read(cfg.pins), veh = read(cfg.vehicles), media = read(cfg.media), gameplay = read(cfg.gameplay);
+const all = buildPlaces(pinData, cats, curated, veh);
+const places = all.filter(staticGroup).sort((a, b) => a.title.localeCompare(b.title) || a.id.localeCompare(b.id));
+const slugs = assignSlugs(places);
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const safe = u => /^https?:\/\//i.test(String(u || '')) ? u : '';
+const a = (u, text) => safe(u) ? `<a href="${esc(u)}" rel="noopener">${esc(text)}</a>` : '';
+const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
+const money = n => '$' + Math.round(n).toLocaleString('en-US');
+const mapLink = id => `${SITE}#p=${id}`;
+const pageUrl = id => `${SITE}place/${slugs.get(id)}/`;
+const RATINGS = [['speed', 'Speed'], ['acceleration', 'Acceleration'], ['asphaltHandling', 'Handling'], ['offRoadHandling', 'Off-road'], ['strength', 'Strength']];
+const vName = id => veh.vehicles?.[id]?.name || id;
+const hasImage = l => existsSync(join(ROOT, 'place', slugs.get(l.id), 'map.jpg'));
+
+// What a bot or a person needs about one place, as plain data (also the lookup-file entry).
+function facts(l) {
+  const vp = veh.vehiclePins?.[l.id], v = vp?.vehicleId && veh.vehicles?.[vp.vehicleId];
+  const ver = VERIFY[l.verification];
+  return {
+    id: l.id, name: l.title, kind: l.subName, area: l.zone || l.region, x: Math.round(l.x), y: Math.round(l.y),
+    position: ver ? ver[0] : null, lastChecked: l.lastChecked || null,
+    map: mapLink(l.id), page: pageUrl(l.id), image: hasImage(l) ? pageUrl(l.id) + 'map.jpg' : null,
+    vehicle: v ? { name: v.name, class: v.class || null, ratingsFor: vp.statScope === 'standout_preset' ? 'this car' : 'base model', ratings: v.ratings ? Object.fromEntries(Object.entries(v.ratings).map(([k, n]) => [k, Math.round(n * 10) / 10])) : null } : undefined,
+    source: l.source || null,
+  };
+}
+
+function vehicleHtml(l) {
+  const vp = veh.vehiclePins?.[l.id]; if (!vp) return '';
+  const v = vp.vehicleId && veh.vehicles?.[vp.vehicleId], out = ['<section><h2>The car</h2>'];
+  if (v) {
+    const base = v.baseVehicleId && veh.vehicles[v.baseVehicleId];
+    out.push(`<p><b>${esc(v.name)}</b>${v.class ? `, ${esc(v.class)}` : ''}${base ? `, built on the ${esc(base.name)}` : ''}.</p>`);
+    if (v.ratings) {
+      out.push(`<table class="ratings"><caption>${vp.statScope === 'standout_preset' ? 'Menu ratings for this exact car' : `Menu ratings for the base ${esc(base?.name || v.name)}, for reference`} (out of ${veh.ratingsScale || 10})</caption>`);
+      for (const [k, n] of RATINGS) if (Number.isFinite(v.ratings[k])) out.push(`<tr><th>${n}</th><td><meter min="0" max="${veh.ratingsScale || 10}" value="${v.ratings[k].toFixed(1)}"></meter></td><td>${v.ratings[k].toFixed(1)}</td></tr>`);
+      out.push(`</table><p class="credit">Ratings: ${a(veh.sources?.vehicleMenu, 'LeonidaPedia')} vehicle-menu data${veh.sources?.vehicleMenuBuild ? `, game build ${esc(veh.sources.vehicleMenuBuild)}` : ''}.</p>`);
+    }
+  }
+  if (vp.appearance) out.push(`<p>Look for: ${esc(vp.appearance)}.</p>`);
+  if (vp.locationDetail) out.push(`<p>Found at ${esc(vp.locationDetail)}.</p>`);
+  if (vp.unlock) out.push(`<p>Unlock: ${esc(vp.unlock)}</p>`);
+  if (Number.isFinite(vp.registrationPrice)) out.push(`<p>Registration: ${money(vp.registrationPrice)}</p>`);
+  const cat = media.vehicles?.[vp.vehicleId] || (v?.baseVehicleId && media.vehicles?.[v.baseVehicleId]);
+  const refs = gameplay.vehicleSpawns?.[vp.vehicleId] || [];
+  const links = [
+    cat && `${a(cat.sourceUrl, 'Menu card on LeonidaPedia')}${media.vehicles?.[vp.vehicleId] ? '' : ' (base model)'}`,
+    ...refs.map(r => `${a(r.type === 'video' ? r.url : r.sourceUrl || r.url, r.type === 'video' ? 'Video clip' : r.type === 'image' ? 'Gameplay screenshot' : 'Guide page')}${r.credit ? ` by ${esc(r.credit)}` : ''}`),
+    vp.mediaUrl && a(vp.mediaUrl, 'Photos'), vp.sourceUrl && `${a(vp.sourceUrl, 'Source')} (${esc(host(vp.sourceUrl))})`,
+  ].filter(Boolean);
+  if (links.length) out.push(`<h3>Pictures and sources</h3><ul>${links.map(x => `<li>${x}</li>`).join('')}</ul><p class="credit">Game imagery is &copy; Rockstar Games, so it is linked here, not copied.</p>`);
+  const shop = vp.dedicatedShopPinId && all.find(p => p.id === vp.dedicatedShopPinId);
+  if (shop && slugs.has(shop.id)) out.push(`<p>Its mod shop: <a href="../${slugs.get(shop.id)}/">${esc(shop.title)}</a></p>`);
+  const liv = gameplay.williesLiveries?.[vp.vehicleId] || (v?.baseVehicleId && gameplay.williesLiveries?.[v.baseVehicleId]);
+  if (liv?.length) out.push(`<p>Willie's Mystery Paint Job example${gameplay.williesLiveries?.[vp.vehicleId] ? '' : ` on a stock ${esc(vName(v.baseVehicleId))} (this exact car may not be eligible)`}: ${liv.map(r => a(r.sourceUrl || r.url, r.credit || 'example')).filter(Boolean).join(', ')}</p>`);
+  out.push('</section>');
+  return out.join('');
+}
+
+function shopHtml(l) {
+  const s = veh.shops?.[l.id]; if (!s) return '';
+  const out = [`<section><h2>The shop</h2><p><b>${esc(s.specialty || 'Mod shop')}</b>${s.edition === 'ultimate' ? ' (Ultimate Edition)' : ''}${s.offerHighlights?.length ? `: ${s.offerHighlights.map(esc).join(', ')}` : ''}.</p>`];
+  const obs = (veh.upgradeObservations || []).filter(o => o.shopPinId === l.id);
+  if (obs.length) {
+    out.push('<table class="upgrades"><caption>Upgrades players have seen here</caption><tr><th>Upgrade</th><th>On</th><th>Price</th><th>Effect</th><th>Sources</th></tr>');
+    for (const o of obs) {
+      const delta = Object.entries(o.ratingDelta || {}).map(([k, d]) => `${d > 0 ? '+' : ''}${d} ${(RATINGS.find(r => r[0] === k)?.[1] || k).toLowerCase()}`).join(', ');
+      const price = Number.isFinite(o.observedPrice) ? money(o.observedPrice) + (o.listedPrice && o.listedPrice !== o.observedPrice ? ` (listed ${money(o.listedPrice)})` : '') : '';
+      out.push(`<tr><td>${esc(o.name)}${o.menu ? `<br><small>${esc(o.menu)}</small>` : ''}</td><td>${esc(vName(o.vehicleId))}</td><td>${price}</td><td>${esc(delta)}</td><td>${[a(o.videoUrl, 'Video'), a(o.sourceUrl, 'Source')].filter(Boolean).join(' ')}</td></tr>`);
+    }
+    out.push('</table>');
+  }
+  const w = veh.williesCreations;
+  if (w?.shopPinId === l.id) out.push(`<p><b>${esc(w.name)}</b>${w.menu ? ` in ${esc(w.menu)}` : ''}${Number.isFinite(w.listedPrice) ? `, ${money(w.listedPrice)} before discounts` : ''}, Ultimate Edition.${w.revealedAfterPurchase ? ' The paint is revealed after you buy it.' : ''} ${[a(w.showcaseUrl, 'Showcase'), a(veh.sources?.williesGuide, "Willie's guide")].filter(Boolean).join(' ')}</p>`);
+  if (safe(s.partsFinderUrl)) out.push(`<p>${a(s.partsFinderUrl, 'Parts finder')} (external, by GTA 6 Cars)</p>`);
+  out.push(`<p class="credit">Shop details: ${a(veh.sources?.shopGuide, 'Guías GTA 6')} and ${a(veh.sources?.menus, 'NiaMeowDB')}.</p></section>`);
+  return out.join('');
+}
+
+function animalHtml(l) {
+  const aid = media.animalPins?.[l.id], an = aid && media.animals?.[aid]; if (!an) return '';
+  const refs = gameplay.animalSightings?.[aid] || [];
+  const seen = new Set();
+  const links = [a(an.sourceUrl, 'Wildlife card on LeonidaPedia'), ...refs.map(r => { const u = r.type === 'video' ? r.url : r.sourceUrl || r.url; if (seen.has(u)) return ''; seen.add(u); return `${a(u, r.type === 'video' ? 'Sighting video' : 'Sighting screenshots')}${r.credit ? ` by ${esc(r.credit)}` : ''}`; })].filter(Boolean);
+  return `<section><h2>Where to look</h2><p>This is a search area: the animal can spawn anywhere around here, not only at the pin.</p><ul>${links.map(x => `<li>${x}</li>`).join('')}</ul><p class="credit">Game imagery is &copy; Rockstar Games, so it is linked here, not copied.</p></section>`;
+}
+
+const STYLE = '<link rel="stylesheet" href="../../css/place.css">';
+const FOOT = `<footer><p>Fan-made. Not affiliated with or endorsed by Rockstar Games or Take-Two Interactive.</p>
+<p>Map tiles: GTA VI Map Tiles, YANIS v18, &copy; GTADB.ORG and contributors, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>. Map data: <a href="https://gta6help.com/map/data/" rel="noopener">GTA6Help</a> (CC BY 4.0), GTAVIMap and GTADB. Vehicle data: LeonidaPedia. Full list: Sources &amp; Credits on the <a href="../../">map</a>.</p></footer>`;
+
+function placePage(l) {
+  const f = facts(l), ver = VERIFY[l.verification], group = STATIC_GROUPS[staticGroup(l)];
+  const near = places.filter(p => p.id !== l.id).map(p => [p, distance(l, p)]).sort((x, y) => x[1] - y[1]).slice(0, 4);
+  const desc = `Where to find ${l.title} in GTA VI: ${l.subName || group.name} in ${f.area || 'Leonida'}. Game coordinates x ${f.x}, y ${f.y}, with a map link.`;
+  const ld = { '@context': 'https://schema.org', '@type': 'Place', name: `${l.title} (GTA VI)`, description: desc, url: f.page, hasMap: f.map, ...(f.image ? { image: f.image } : {}) };
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(l.title)}: GTA VI location | Leonida Field Map</title>
+<meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="${esc(f.page)}">
+<meta property="og:title" content="${esc(l.title)}: GTA VI location">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${esc(f.page)}">${f.image ? `\n<meta property="og:image" content="${esc(f.image)}">` : ''}
+<link rel="alternate" type="application/json" href="../../data/lookup/${staticGroup(l)}.json" title="${esc(group.name)} as JSON">
+${STYLE}
+<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
+</head>
+<body>
+<nav class="crumbs"><a href="../../">Leonida Field Map</a> / <a href="../">Places</a> / ${esc(group.name)}</nav>
+<main>
+<h1>${esc(l.title)}</h1>
+<p class="kind">${esc(l.subName || group.name)}${f.area ? ` in ${esc(f.area)}` : ''}</p>
+<p><a class="cta" href="${esc(f.map)}">Open on the map</a></p>
+${f.image ? `<figure><img src="map.jpg" width="960" height="600" alt="Map of ${esc(f.area || 'Leonida')} with ${esc(l.title)} marked"><figcaption>Map tiles: GTADB.ORG and contributors, YANIS v18, CC BY 4.0.</figcaption></figure>` : ''}
+<dl class="facts">
+<dt>Where</dt><dd>${esc(l.region || f.area || 'Leonida')}</dd>
+<dt>Game coordinates</dt><dd>x ${f.x}, y ${f.y} <small>(metres; x grows east, y grows north)</small></dd>
+<dt>Position</dt><dd>${ver ? `${esc(ver[0])}: ${esc(ver[2])}` : 'Curated'}</dd>${l.lastChecked ? `\n<dt>Last checked</dt><dd>${esc(l.lastChecked)}</dd>` : ''}${l.source ? `\n<dt>Source</dt><dd>${a(l.source, host(l.source) || 'source')}</dd>` : ''}
+<dt>Map link</dt><dd><a href="${esc(f.map)}">${esc(f.map)}</a></dd>
+</dl>
+${l.note ? `<p>${esc(l.note)}</p>` : ''}${vehicleHtml(l)}${shopHtml(l)}${animalHtml(l)}
+<section><h2>Nearby</h2><ul>${near.map(([p, d]) => `<li><a href="../${slugs.get(p.id)}/">${esc(p.title)}</a> <small>${esc(p.subName || '')}, ${fmtDistance(d)} away</small></li>`).join('')}</ul></section>
+<p class="wrong"><a href="https://github.com/BattyDev/gta6-map/issues/new?template=correction.yml&amp;title=${encodeURIComponent('[Fix] ' + l.title)}&amp;place=${encodeURIComponent(l.id)}" rel="noopener">Wrong spot or detail? Tell us</a></p>
+</main>
+${FOOT}
+</body>
+</html>
+`;
+}
+
+function indexPage() {
+  const groups = Object.entries(STATIC_GROUPS).map(([gid, g]) => {
+    const list = places.filter(l => staticGroup(l) === gid);
+    return list.length ? `<section><h2>${esc(g.name)} <small>${list.length}</small></h2><p class="credit">As JSON: <a href="../data/lookup/${gid}.json">data/lookup/${gid}.json</a></p><ul class="index">${list.map(l => `<li><a href="${slugs.get(l.id)}/">${esc(l.title)}</a> <small>${esc(l.zone || '')}</small></li>`).join('')}</ul></section>` : '';
+  }).join('\n');
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GTA VI car locations, mod shops and rare wildlife | Leonida Field Map</title>
+<meta name="description" content="Every standout car, contact car, mod shop, Pay 'n' Spray, car meet and rare animal on the Leonida Field Map, each with game coordinates, sources and a map link.">
+<link rel="canonical" href="${SITE}place/">
+<link rel="stylesheet" href="../css/place.css">
+</head>
+<body>
+<nav class="crumbs"><a href="../">Leonida Field Map</a> / Places</nav>
+<main>
+<h1>Places</h1>
+<p>${places.length} car-related places, each with its own page, game coordinates, sources and a link that opens it on the map. Build a printable guide or a route from any of them on the <a href="../guide/">guide page</a>.</p>
+${groups}
+</main>
+${FOOT.replace(/\.\.\/\.\.\//g, '../')}
+</body>
+</html>
+`;
+}
+
+// ---------- write (or check) ----------
+const outputs = new Map();
+for (const l of places) outputs.set(`place/${slugs.get(l.id)}/index.html`, placePage(l));
+outputs.set('place/index.html', indexPage());
+const lookupIndex = { site: SITE, updated: pinData.updated || null, note: 'Small lookup files for the car-related places. Each entry has its map link, its own page and, where captured, a map picture. Full data: data/leonida-pins.json.', groups: [] };
+for (const [gid, g] of Object.entries(STATIC_GROUPS)) {
+  const list = places.filter(l => staticGroup(l) === gid).map(facts);
+  if (!list.length) continue;
+  lookupIndex.groups.push({ id: gid, name: g.name, count: list.length, url: `${SITE}data/lookup/${gid}.json` });
+  outputs.set(`data/lookup/${gid}.json`, JSON.stringify({ group: gid, name: g.name, count: list.length, places: list }, null, 1) + '\n');
+}
+outputs.set('data/lookup/index.json', JSON.stringify(lookupIndex, null, 1) + '\n');
+outputs.set('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[SITE, SITE + 'place/', SITE + 'guide/', SITE + 'llms.txt', ...places.map(l => pageUrl(l.id))].map(u => `<url><loc>${esc(u)}</loc></url>`).join('\n')}\n</urlset>\n`);
+
+// Pages for places that left the set are removed, so links never point at stale facts.
+const keep = new Set(places.map(l => slugs.get(l.id)));
+const stale = existsSync(join(ROOT, 'place')) ? readdirSync(join(ROOT, 'place'), { withFileTypes: true }).filter(d => d.isDirectory() && !keep.has(d.name)).map(d => d.name) : [];
+
+if (CHECK) {
+  const bad = [...outputs].filter(([p, body]) => !existsSync(join(ROOT, p)) || readFileSync(join(ROOT, p), 'utf8') !== body).map(([p]) => p);
+  if (bad.length || stale.length) { console.error(`Out of date: ${[...bad, ...stale.map(s => 'place/' + s + '/ (stale)')].slice(0, 10).join(', ')}${bad.length > 10 ? ' …' : ''}\nRun: node tools/build-pages.mjs`); process.exit(1); }
+  console.log(`Pages up to date: ${places.length} places.`);
+  process.exit(0);
+}
+for (const s of stale) rmSync(join(ROOT, 'place', s), { recursive: true, force: true });
+for (const [p, body] of outputs) { mkdirSync(dirname(join(ROOT, p)), { recursive: true }); writeFileSync(join(ROOT, p), body); }
+console.log(`Wrote ${places.length} place pages, ${lookupIndex.groups.length} lookup files, the index and sitemap.xml${stale.length ? `; removed ${stale.length} stale` : ''}.`);
+
+// ---------- map pictures ----------
+if (IMAGES) {
+  const { chromium } = await import('playwright');
+  const browser = await chromium.launch().catch(() => chromium.launch({ channel: 'chrome' }));
+  const page = await browser.newPage({ viewport: { width: 960, height: 600 } });
+  let made = 0;
+  for (const l of places) {
+    const out = join(ROOT, 'place', slugs.get(l.id), 'map.jpg');
+    if (existsSync(out) && !FORCE) continue;
+    await page.goto('about:blank');
+    await page.goto(`${BASE.replace(/#.*$/, '')}#v=${Math.round(l.x)},${Math.round(l.y)},4&p=${l.id}&shot=1`);
+    await page.waitForSelector('html[data-ready="1"]', { timeout: 60000 });
+    await page.evaluate(() => window.LeonidaMap.idle());
+    await page.screenshot({ path: out, type: 'jpeg', quality: 72 });
+    made++;
+  }
+  await browser.close();
+  console.log(`Captured ${made} map pictures. Run this script again without --images so the pages include them.`);
+}

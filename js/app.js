@@ -2,13 +2,15 @@
 // app, its links and its data is GTA VI game-world metres, x east and y north.
 // Leaflet takes [lat, lng], so toLL/fromLL pass [y, x].
 import { parseState, buildState, searchLocations, MAX_PINS } from './state.js';
+import { VERIFY, buildPlaces, staticGroup, assignSlugs } from './places.js';
 import { gameBounds, makeLeonidaCRS, makeLeonidaTileLayer, oceanColor } from './leonida-basemap.mjs';
 
 const REPO = 'BattyDev/gta6-map';
 // Links point at wherever the page is served (battydev.com in production,
 // localhost while testing, a fork's own Pages site).
 const SITE = location.protocol.startsWith('http') ? location.origin + location.pathname : 'https://battydev.com/gta6-map/';
-const SITE_LABEL = SITE.replace(/^https?:\/\//, '').replace(/\/(index\.html)?$/, '');
+// Captions name the public site, also when the map is served locally to make pictures.
+const SITE_LABEL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'battydev.com/gta6-map' : SITE.replace(/^https?:\/\//, '').replace(/\/(index\.html)?$/, '');
 const MINE_KEY = 'g6map.mine.v2';
 const OLD_MINE_KEY = 'g6map.mine.v1'; // pins kept on the illustrated stand-in map, in its old pixel grid
 const BLIP_LIMIT = 300; // more places than this in view: draw canvas dots instead of icon blips
@@ -26,6 +28,7 @@ const toLL = (x, y) => L.latLng(y, x);
 const fromLL = ll => ({ x: Math.round(ll.lng), y: Math.round(ll.lat) });
 
 let readyResolve; const ready = new Promise(r => (readyResolve = r));
+let pageSlugs = new Map(), lastListIds = [];
 let cfg, cats, catById, veh = null, media = null, gameplay = null, pinData, locations = [], locById = new Map(), catCounts = {}, mine = [];
 let state = parseState('');
 let map, baseLayer, markerLayer, dotRenderer, draftMarker = null, markerMode = null;
@@ -57,17 +60,9 @@ async function copy(text, msg = 'Link copied') {
 // The pin export's 99 categories fold into the legend's chips: a chip's "from" lists
 // export category ids, "fromGroups" whole export groups; "from" wins.
 function buildLocations(curated) {
-  const sub = Object.fromEntries(pinData.categories.map(c => [c.id, c]));
-  const chipFor = {};
-  for (const c of pinData.categories) chipFor[c.id] = (cats.find(k => k.from?.includes(c.id)) || cats.find(k => k.fromGroups?.includes(c.group)) || catById.other).id;
-  const zone = p => p.near || (p.area || '').split(', ').slice(-2).join(', ');
-  const fromExport = pinData.pins.map(p => ({
-    id: p.id, title: p.name, category: chipFor[p.category] || 'other', sub: p.category, subName: sub[p.category]?.name || p.category,
-    x: p.x, y: p.y, region: p.area || p.near || '', zone: zone(p), tags: [sub[p.category]?.name, p.near].filter(Boolean),
-    source: p.mapUrl, origin: p.source, verification: p.verification, lastChecked: p.lastChecked,
-  }));
-  locations = [...curated.map(l => ({ ...l, zone: l.region || '' })), ...fromExport];
+  locations = buildPlaces(pinData, cats, curated, veh);
   locById = new Map(locations.map(l => [l.id, l]));
+  pageSlugs = assignSlugs(locations.filter(staticGroup)); // the car places that have a plain page (place/<slug>/)
   catCounts = {};
   for (const l of locations) { const k = catById[l.category] ? l.category : 'other'; catCounts[k] = (catCounts[k] || 0) + 1; }
 }
@@ -160,12 +155,6 @@ function pinIcon(cat, extra = '') {
 }
 
 // ---------- popups and cards ----------
-const VERIFY = {
-  game_files: ['Game files', 'tag-verified', 'Position from the game files, through GTAVIMap.'],
-  external_dataset: ['GTADB', 'tag-ext', 'Position from the gtadb.org landmarks dataset.'],
-  screenshot_derived: ['Approximate', 'tag-approx', 'Placed from an in-game map screenshot. Accurate to about a city block.'],
-  description_derived: ['Neighbourhood estimate', 'tag-approx', 'Placed from a written description. Only the neighbourhood is reliable.'],
-};
 const RATINGS = [['speed', 'Speed'], ['acceleration', 'Acceleration'], ['asphaltHandling', 'Handling'], ['offRoadHandling', 'Off-road'], ['strength', 'Strength']];
 const vehicleName = id => veh?.vehicles?.[id]?.name || id;
 let shopVehicle = null; // set when a vehicle card opens its mod shop: that shop's card leads with this car's upgrades
@@ -328,9 +317,12 @@ function popupHtml(item, kind, idx) {
   const badge = kind === 'loc' ? (v ? `<span class="tag ${v[1]}" title="${esc(v[2])}">${esc(v[0])}</span>` : item.verified ? '<span class="tag tag-verified">Verified</span>' : '')
     : kind === 'pin' ? '<span class="tag tag-link">Shared</span>' : '<span class="tag tag-mine">My pin</span>';
   const cards = kind === 'loc' ? vehicleCard(item.id) + animalCard(item.id) + weaponCard(item.id) + shopCard(item.id) + placeMedia(item) : '';
+  const page = kind === 'loc' && pageSlugs.get(item.id);
+  const fix = kind === 'loc' ? `https://github.com/${REPO}/issues/new?${new URLSearchParams({ template: 'correction.yml', title: `[Fix] ${item.title}`, place: item.id })}` : '';
+  const extra = kind === 'loc' ? `<p class="links">${page ? `${link(SITE + 'place/' + page + '/', 'Details page')} ` : ''}${link(fix, 'Wrong spot?')}</p>` : '';
   const src = item.source ? `<p class="links">${link(item.source, item.origin ? 'Open the source pin' : 'Where this came from')}${item.lastChecked ? ` <small>Source checked ${esc(item.lastChecked)}</small>` : ''}${v && v[1] === 'tag-approx' ? ` <small>${esc(v[2])}</small>` : ''}</p>` : '';
   return `<div class="pop"><h3>${esc(item.title || 'Dropped pin')}${badge}</h3><div class="meta">${meta}</div>
-    ${item.note ? `<p>${esc(item.note)}</p>` : ''}${cards}${src}
+    ${item.note ? `<p>${esc(item.note)}</p>` : ''}${cards}${src}${extra}
     <div class="row"><button class="btn primary" data-act="copy" data-kind="${kind}" data-idx="${esc(idx)}"><i class="bi bi-link-45deg"></i>Copy link</button>
     ${kind !== 'loc' ? `<button class="btn" data-act="submit" data-kind="${kind}" data-idx="${esc(idx)}"><i class="bi bi-send"></i>Submit</button>` : ''}
     ${kind === 'pin' ? `<button class="btn" data-act="keep" data-idx="${idx}"><i class="bi bi-bookmark"></i>Save</button>` : ''}
@@ -419,6 +411,8 @@ function renderList() {
   const shown = rows.filter(r => r.kind === 'loc' || !q || [r.item.title, r.item.note].join(' ').toLowerCase().includes(q));
   $('#list-count').textContent = `${shown.length.toLocaleString('en-US')} place${shown.length === 1 ? '' : 's'}${q ? '' : ' in view'}`;
   $('#clear-link-pins').hidden = !state.pins.length;
+  lastListIds = shown.filter(r => r.kind === 'loc' && pageSlugs.has(r.idx)).map(r => r.idx);
+  $('#make-guide').hidden = !lastListIds.length;
   const more = shown.length > LIST_LIMIT ? `<li class="empty">Showing the first ${LIST_LIMIT}. ${q ? 'Add a word or turn off categories to narrow it.' : 'Zoom in, search or turn off categories to narrow it.'}</li>` : '';
   $('#list').innerHTML = shown.length ? shown.slice(0, LIST_LIMIT).map(r => {
     const c = catOf(r.item.category);
@@ -506,6 +500,7 @@ function wire() {
   $('#cats-none').onclick = () => setAll(false);
   $('#spoiler-pick').onclick = () => { $('#panel').classList.remove('is-hidden'); map.invalidateSize(); $('#chips .chip')?.focus(); };
   $('#spoiler-all').onclick = () => setAll(true);
+  $('#make-guide').onclick = () => open(`${SITE}guide/?ids=${lastListIds.slice(0, 60).join(',')}${state.q ? '&title=' + encodeURIComponent(state.q) : ''}`, '_blank', 'noopener');
   $('#clear-link-pins').onclick = () => { state.pins = []; renderChips(); renderMarkers(); renderList(); writeHash(); };
   $('#chips').onclick = e => {
     const b = e.target.closest('.chip'); if (!b) return;

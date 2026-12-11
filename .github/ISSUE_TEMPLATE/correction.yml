@@ -1,0 +1,27 @@
+name: Fix a place
+description: A pin is in the wrong spot, or a detail on its card is wrong.
+title: "[Fix] "
+labels: ["correction"]
+body:
+  - type: markdown
+    attributes:
+      value: The map's "Wrong spot?" link fills in the place for you. Screenshots of the in-game map help a lot.
+  - type: input
+    id: place
+    attributes: { label: Place id, description: "From the map link, after p=", placeholder: "game:standout-vehicles-201c05fb" }
+    validations: { required: true }
+  - type: dropdown
+    id: problem
+    attributes:
+      label: What's wrong?
+      options: [It's in the wrong spot, It's gone or never there, A detail on the card is wrong, A picture or link is broken, Something else]
+    validations: { required: true }
+  - type: input
+    id: coords
+    attributes: { label: "Correct game coordinates, if you know them (x,y in metres)", description: "On the map, click the right spot: the waypoint shows x and y.", placeholder: "-6500,4290" }
+  - type: textarea
+    id: details
+    attributes: { label: Details }
+  - type: textarea
+    id: proof
+    attributes: { label: Screenshots or video }

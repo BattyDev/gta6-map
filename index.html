@@ -9,13 +9,16 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <!-- AI agents: the link grammar and JS API are documented in /llms.txt -->
   <link rel="alternate" type="text/plain" href="llms.txt" title="Instructions for AI agents">
+  <link rel="alternate" type="application/json" href="data/lookup/index.json" title="Car places as small JSON lookup files">
+  <link rel="sitemap" type="application/xml" href="sitemap.xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;1,700;1,800;1,900&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="css/map.css?v=8">
+  <link rel="stylesheet" href="css/map.css?v=9">
 </head>
 <body>
+  <noscript><p>The interactive map needs JavaScript. Without it, browse <a href="place/">every car, mod shop and car meet as plain pages</a>, or read <a href="llms.txt">llms.txt</a> for the data files.</p></noscript>
   <!-- The map is the page; everything else floats over it like the game's pause menu. -->
   <div id="map" role="application" aria-label="Map of Leonida. Click to set a waypoint."></div>
 
@@ -32,11 +35,12 @@
     <h2>Legend</h2>
     <div class="chip-tools"><span>Show</span><button type="button" class="textbtn" id="cats-all">All</button><button type="button" class="textbtn" id="cats-none">None</button></div>
     <div class="chips" id="chips" role="group" aria-label="Show or hide categories. Shift-click to show only one."></div>
-    <div class="list-head"><h2 id="list-count">0 places</h2><button type="button" class="textbtn" id="clear-link-pins" hidden>Clear shared pins</button></div>
+    <div class="list-head"><h2 id="list-count">0 places</h2><button type="button" class="textbtn" id="make-guide" hidden title="A printable list of the car places in this list">Make a guide</button><button type="button" class="textbtn" id="clear-link-pins" hidden>Clear shared pins</button></div>
     <ol class="list" id="list"></ol>
     <p class="fineprint" id="legacy-note" hidden></p>
     <p class="fineprint">Base map: GTADB's Yanis v18, a community reconstruction. Small local differences from the game are possible.</p>
     <p class="fineprint">Card images: game imagery &copy; Rockstar Games, credited on each picture. <button type="button" class="textbtn" data-open-credits>Sources and credits</button></p>
+    <p class="fineprint">Every car, mod shop and car meet also has a plain page: <a href="place/">car locations</a>. Make a printable <a href="guide/">guide or route</a>. For bots: <a href="llms.txt">llms.txt</a> and <a href="data/lookup/index.json">lookup files</a>.</p>
     <p class="fineprint">Made by fans. Not affiliated with or endorsed by Rockstar Games or Take-Two.</p>
   </aside>
 
@@ -102,6 +106,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="vendor/leaflet/leaflet.js"></script>
-  <script type="module" src="js/app.js?v=11"></script>
+  <script type="module" src="js/app.js?v=12"></script>
 </body>
 </html>

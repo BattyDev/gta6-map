@@ -1,0 +1,32 @@
+# Mondays: check that the pictures shown inline and the basemap tiles still load.
+# Anything broken opens (or updates) one issue labelled "broken-links".
+name: Link check
+on:
+  schedule:
+    - cron: "17 14 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Check links
+        id: check
+        run: |
+          set +e
+          node tools/check-links.mjs > report.md
+          echo "status=$?" >> "$GITHUB_OUTPUT"
+          cat report.md
+      - name: Report broken links
+        if: steps.check.outputs.status != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create broken-links --color d73a4a --description "Found by the weekly link check" 2>/dev/null || true
+          N=$(gh issue list --label broken-links --state open --json number --jq '.[0].number')
+          if [ -n "$N" ]; then gh issue comment "$N" --body-file report.md; else gh issue create --title "Broken links found by the weekly check" --label broken-links --body-file report.md; fi

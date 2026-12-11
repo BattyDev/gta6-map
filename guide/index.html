@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make a guide: GTA VI car locations | Leonida Field Map</title>
+<meta name="description" content="Pick car-related places from the Leonida Field Map, order them as a route, and print or save the guide as a PDF with map pictures and links.">
+<link rel="canonical" href="https://battydev.com/gta6-map/guide/">
+<link rel="stylesheet" href="../css/place.css">
+</head>
+<body>
+<nav class="crumbs"><a href="../">Leonida Field Map</a> / <a href="../place/">Places</a> / Guide</nav>
+<main>
+<h1 id="title">Guide</h1>
+<p class="kind" id="sub">Pick places, order them as a route, then print or save as PDF.</p>
+<!--
+  Link options (all optional), for people and bots:
+    ?set=vehicles|car-shops|car-meets|wildlife   a whole group (see data/lookup/index.json)
+    ?ids=<id>,<id>,...                           exact places, in this order (ids from the lookup files or the map)
+    ?q=donk                                      only places whose name, kind or area contains this
+    ?route=1                                     reorder as a route, nearest next stop first, with distances
+    ?title=My%20car%20run                        the guide's heading
+-->
+<div class="toolbar">
+  <label>Show <select id="set"></select></label>
+  <input type="search" id="q" placeholder="Filter: donk, Port Gellhorn, Toros" aria-label="Filter places">
+  <label><input type="checkbox" id="route"> Order as a route</label>
+  <button type="button" class="btn primary" id="print">Print or save as PDF</button>
+  <a class="noprint" id="onmap" href="../">Show these on the map</a>
+</div>
+<div id="stops"><p>Loading…</p></div>
+<p class="credit noprint" id="howto">Map pictures show only map tiles and pins. Game imagery is &copy; Rockstar Games, so it is linked from each place's page, not printed here.</p>
+</main>
+<footer><p>Fan-made. Not affiliated with or endorsed by Rockstar Games or Take-Two Interactive.</p>
+<p>Map tiles: GTA VI Map Tiles, YANIS v18, &copy; GTADB.ORG and contributors, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>. Map data: <a href="https://gta6help.com/map/data/" rel="noopener">GTA6Help</a> (CC BY 4.0), GTAVIMap and GTADB. Vehicle data: LeonidaPedia. Made with the <a href="https://battydev.com/gta6-map/">Leonida Field Map</a>.</p></footer>
+<script type="module" src="../js/guide.js"></script>
+</body>
+</html>

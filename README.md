@@ -3,6 +3,9 @@
 An unofficial community map for GTA VI, served at **https://battydev.com/gta6-map/**.
 
 - **Spoiler-free by default.** The map opens empty. Visitors turn on the categories they want, or search for one thing. A link with `p=` shows just that place; add `cat=all` to show everything.
+- **Plain pages for cars.** Every standout and contact car, mod shop, Pay 'n' Spray, car wash, car meet and rare animal has its own page under [`place/`](https://battydev.com/gta6-map/place/) with its facts, sources and a map picture, plus small JSON lookup files in [`data/lookup/`](data/lookup/index.json). Search engines and chatbots that don't run JavaScript can read them.
+- **Printable guides and routes.** [`guide/`](https://battydev.com/gta6-map/guide/?set=vehicles&route=1) turns any set of those places into a list or a nearest-next route you can print or save as a PDF. The map's place list has a **Make a guide** button.
+- **Player reports.** "Submit" on a dropped pin opens a pre-filled issue. Label it `accepted` and a GitHub Action adds it to the map as a player report with its own page. Every card also has a **Wrong spot?** link for fixes.
 - **Quick tour.** [`#demo`](https://battydev.com/gta6-map/#demo), the **Tour** button or the D key flies through the main features in seven stops, then puts the map back.
 - **Share exactly what you see.** The address bar always holds the view: position, zoom, filters, search and any pins you dropped. Find a cool car, click the spot, name it, and the link copies itself. Whoever opens it sees the same spot with your pin and note.
 - **Made for AI agents too.** A plain link grammar, a `shot=1` screenshot mode, a `window.LeonidaMap` JS API and a screenshot script let an assistant answer "where is X?" with a picture and a link. See [`llms.txt`](llms.txt).
@@ -39,6 +42,18 @@ The base map is **GTADB's Yanis v18** community reconstruction of Leonida ([map.
 Every coordinate (data, links, pins) is **GTA VI game-world metres**: `x` grows east, `y` grows north, matching the pin export. Leaflet gets `[y, x]`. Zoom runs 0 (whole state) to 7; zoom 5 is one screen pixel per metre.
 
 The tiles carry their own legend and credits panel east of the playable area; the app covers it with sea colour (`TILE_PANEL_X` in `js/app.js`).
+
+## Plain pages, pictures and checks
+
+```sh
+node tools/build-pages.mjs            # rebuild place/, data/lookup/ and sitemap.xml from the data
+npm run serve & node tools/build-pages.mjs --images   # capture map pictures for new places (--force: all)
+node tools/build-pages.mjs --check    # CI: fails if the pages are out of date
+node tools/smoke.mjs                  # the map, a place link, a place page and a guide in a real browser
+node tools/check-links.mjs            # the inline pictures and basemap tiles still load (weekly in CI)
+```
+
+Rebuild the pages whenever `data/` changes; CI fails otherwise. Workflows in `.github/workflows/`: `ci.yml` (tests, page check, browser smoke test), `links.yml` (Mondays; opens a `broken-links` issue), `accept-location.yml` (turns an issue labelled `location` + `accepted` into a player report).
 
 ## Adding locations
 

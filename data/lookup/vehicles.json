@@ -1,0 +1,2203 @@
+{
+ "group": "vehicles",
+ "name": "Vehicles",
+ "count": 87,
+ "places": [
+  {
+   "id": "gta6help:green-penumbra-ff",
+   "name": "'97 Penumbra FF",
+   "kind": "Standout vehicles",
+   "area": "Rialto Islands",
+   "x": 534,
+   "y": 1302,
+   "position": "Approximate",
+   "lastChecked": "2026-12-07",
+   "map": "https://battydev.com/gta6-map/#p=gta6help:green-penumbra-ff",
+   "page": "https://battydev.com/gta6-map/place/97-penumbra-ff/",
+   "image": "https://battydev.com/gta6-map/place/97-penumbra-ff/map.jpg",
+   "vehicle": {
+    "name": "'97 Maibatsu Penumbra FF",
+    "class": "Coupes",
+    "ratingsFor": "base model",
+    "ratings": {
+     "speed": 5.1,
+     "acceleration": 5.5,
+     "asphaltHandling": 4.4,
+     "offRoadHandling": 4.3,
+     "strength": 3
+    }
+   },
+   "source": "https://gta6help.com/map/?place=gta6help%3Agreen-penumbra-ff"
+  },
+  {
+   "id": "game:standout-vehicles-6903f608",
+   "name": "Andrew Node's Thrax",
+   "kind": "Standout vehicles",
+   "area": "Starfish Island",
+   "x": 814,
+   "y": 428,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:standout-vehicles-6903f608",
+   "page": "https://battydev.com/gta6-map/place/andrew-nodes-thrax/",
+   "image": "https://battydev.com/gta6-map/place/andrew-nodes-thrax/map.jpg",
+   "vehicle": {
+    "name": "Andrew Node's Thrax",
+    "class": "Ultra-Luxe",
+    "ratingsFor": "this car",
+    "ratings": {
+     "speed": 9.2,
+     "acceleration": 8.9,
+     "asphaltHandling": 7.5,
+     "offRoadHandling": 3.8,
+     "strength": 3
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-6903f608"
+  },
+  {
+   "id": "game:standout-vehicles-c4f361a3",
+   "name": "Beer Nuts Yosemite",
+   "kind": "Standout vehicles",
+   "area": "Port Gellhorn",
+   "x": -6288,
+   "y": 4504,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:standout-vehicles-c4f361a3",
+   "page": "https://battydev.com/gta6-map/place/beer-nuts-yosemite/",
+   "image": "https://battydev.com/gta6-map/place/beer-nuts-yosemite/map.jpg",
+   "vehicle": {
+    "name": "Beer Nuts Yosemite",
+    "class": "Leonida Man",
+    "ratingsFor": "this car",
+    "ratings": {
+     "speed": 3.8,
+     "acceleration": 4.3,
+     "asphaltHandling": 3.2,
+     "offRoadHandling": 7.3,
+     "strength": 3.7
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-c4f361a3"
+  },
+  {
+   "id": "game:standout-vehicles-4f9daffe",
+   "name": "Big Cat Furia",
+   "kind": "Standout vehicles",
+   "area": "Starfish Island",
+   "x": 903,
+   "y": 645,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:standout-vehicles-4f9daffe",
+   "page": "https://battydev.com/gta6-map/place/big-cat-furia/",
+   "image": "https://battydev.com/gta6-map/place/big-cat-furia/map.jpg",
+   "vehicle": {
+    "name": "Big Cat Furia",
+    "class": "Leonida Man",
+    "ratingsFor": "this car",
+    "ratings": {
+     "speed": 7.8,
+     "acceleration": 8.2,
+     "asphaltHandling": 7.3,
+     "offRoadHandling": 3.6,
+     "strength": 3
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-4f9daffe"
+  },
+  {
+   "id": "game:standout-vehicles-009b0289",
+   "name": "Black Moth Kamacho",
+   "kind": "Standout vehicles",
+   "area": "Watson Bay",
+   "x": -4586,
+   "y": -2934,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:standout-vehicles-009b0289",
+   "page": "https://battydev.com/gta6-map/place/black-moth-kamacho/",
+   "image": "https://battydev.com/gta6-map/place/black-moth-kamacho/map.jpg",
+   "vehicle": {
+    "name": "Black Moth Kamacho",
+    "class": "All-Terrain",
+    "ratingsFor": "this car",
+    "ratings": {
+     "speed": 5.4,
+     "acceleration": 6.9,
+     "asphaltHandling": 3,
+     "offRoadHandling": 8.3,
+     "strength": 3.7
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-009b0289"
+  },
+  {
+   "id": "game:standout-vehicles-8433253e",
+   "name": "Bloodbath Phoenix",
+   "kind": "Standout vehicles",
+   "area": "Salton, Vice City",
+   "x": -1423,
+   "y": -1341,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:standout-vehicles-8433253e",
+   "page": "https://battydev.com/gta6-map/place/bloodbath-phoenix/",
+   "image": "https://battydev.com/gta6-map/place/bloodbath-phoenix/map.jpg",
+   "vehicle": {
+    "name": "Bloodbath Phoenix",
+    "class": "Ripped & Shredded",
+    "ratingsFor": "this car",
+    "ratings": {
+     "speed": 6.2,
+     "acceleration": 6.7,
+     "asphaltHandling": 3.9,
+     "offRoadHandling": 4.8,
+     "strength": 3
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-8433253e"
+  },
+  {
+   "id": "game:standout-vehicles-f99e8996",
+   "name": "Bloodless Jugular",
+   "kind": "Standout vehicles",
+   "area": "Belville",
+   "x": -1399,
+   "y": 3046,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:standout-vehicles-f99e8996",
+   "page": "https://battydev.com/gta6-map/place/bloodless-jugular/",
+   "image": "https://battydev.com/gta6-map/place/bloodless-jugular/map.jpg",
+   "vehicle": {
+    "name": "Bloodless Jugular",
+    "class": "Street Racer",
+    "ratingsFor": "this car",
+    "ratings": {
+     "speed": 7.4,
+     "acceleration": 8.2,
+     "asphaltHandling": 6.1,
+     "offRoadHandling": 2.6,
+     "strength": 3
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-f99e8996"
+  },
+  {
+   "id": "game:standout-vehicles-f79d7c25",
+   "name": "Bourbon Windsor",
+   "kind": "Standout vehicles",
+   "area": "Stockyard, Vice City",
+   "x": -409,
+   "y": 1929,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:standout-vehicles-f79d7c25",
+   "page": "https://battydev.com/gta6-map/place/bourbon-windsor/",
+   "image": "https://battydev.com/gta6-map/place/bourbon-windsor/map.jpg",
+   "vehicle": {
+    "name": "Bourbon Windsor",
+    "class": "Donks",
+    "ratingsFor": "this car",
+    "ratings": {
+     "speed": 7.3,
+     "acceleration": 7.3,
+     "asphaltHandling": 4,
+     "offRoadHandling": 4.6,
+     "strength": 4.8
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-f79d7c25"
+  },
+  {
+   "id": "game:standout-vehicles-d7747164",
+   "name": "Buttermilk Comet Retro",
+   "kind": "Standout vehicles",
+   "area": "Capri",
+   "x": -7439,
+   "y": 366,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:standout-vehicles-d7747164",
+   "page": "https://battydev.com/gta6-map/place/buttermilk-comet-retro/",
+   "image": "https://battydev.com/gta6-map/place/buttermilk-comet-retro/map.jpg",
+   "vehicle": {
+    "name": "Buttermilk Comet Retro",
+    "class": "Blinged Up",
+    "ratingsFor": "this car",
+    "ratings": {
+     "speed": 6.2,
+     "acceleration": 6.4,
+     "asphaltHandling": 6.1,
+     "offRoadHandling": 4.6,
+     "strength": 3
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-d7747164"
+  },
+  {
+   "id": "game:standout-vehicles-f8702385",
+   "name": "Chameleon Elegy",
+   "kind": "Standout vehicles",
+   "area": "Ocean Beach, Vice Beach",
+   "x": 1488,
+   "y": 1147,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:standout-vehicles-f8702385",
+   "page": "https://battydev.com/gta6-map/place/chameleon-elegy/",
+   "image": "https://battydev.com/gta6-map/place/chameleon-elegy/map.jpg",
+   "vehicle": {
+    "name": "Chameleon Elegy",
+    "class": "Street Racer",
+    "ratingsFor": "this car",
+    "ratings": {
+     "speed": 6.9,
+     "acceleration": 7.8,
+     "asphaltHandling": 4.8,
+     "offRoadHandling": 3.9,
+     "strength": 3
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-f8702385"
+  },
+  {
+   "id": "game:standout-vehicles-201c05fb",
+   "name": "Charred Toros",
+   "kind": "Standout vehicles",
+   "area": "La Perle, Vice City",
+   "x": -771,
+   "y": 1710,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:standout-vehicles-201c05fb",
+   "page": "https://battydev.com/gta6-map/place/charred-toros/",
+   "image": "https://battydev.com/gta6-map/place/charred-toros/map.jpg",
+   "vehicle": {
+    "name": "Charred Toros",
+    "class": "Donks",
+    "ratingsFor": "this car",
+    "ratings": {
+     "speed": 6.8,
+     "acceleration": 7.9,
+     "asphaltHandling": 4.1,
+     "offRoadHandling": 5.2,
+     "strength": 3
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-201c05fb"
+  },
+  {
+   "id": "game:standout-vehicles-70e06f35",
+   "name": "Cherry Bomb Chino",
+   "kind": "Standout vehicles",
+   "area": "Little Cuba, Vice City",
+   "x": -1394,
+   "y": 165,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:standout-vehicles-70e06f35",
+   "page": "https://battydev.com/gta6-map/place/cherry-bomb-chino/",
+   "image": "https://battydev.com/gta6-map/place/cherry-bomb-chino/map.jpg",
+   "vehicle": {
+    "name": "Cherry Bomb Chino",
+    "class": "Ripped & Shredded",
+    "ratingsFor": "this car",
+    "ratings": {
+     "speed": 6,
+     "acceleration": 6.6,
+     "asphaltHandling": 3.6,
+     "offRoadHandling": 4.2,
+     "strength": 3
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-70e06f35"
+  },
+  {
+   "id": "game:standout-vehicles-9f82e4fc",
+   "name": "Cherry Popper Boxville",
+   "kind": "Standout vehicles",
+   "area": "Bayside, Vice City",
+   "x": -431,
+   "y": 835,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:standout-vehicles-9f82e4fc",
+   "page": "https://battydev.com/gta6-map/place/cherry-popper-boxville/",
+   "image": "https://battydev.com/gta6-map/place/cherry-popper-boxville/map.jpg",
+   "vehicle": {
+    "name": "Cherry Popper Boxville",
+    "class": "Topper",
+    "ratingsFor": "this car",
+    "ratings": {
+     "speed": 2.6,
+     "acceleration": 2.7,
+     "asphaltHandling": 2.7,
+     "offRoadHandling": 3.4,
+     "strength": 3
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-9f82e4fc"
+  },
+  {
+   "id": "game:standout-vehicles-2b24ec74",
+   "name": "Citrus Ganado",
+   "kind": "Standout vehicles",
+   "area": "Ocean Beach, Vice Beach",
+   "x": 1368,
+   "y": 1495,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:standout-vehicles-2b24ec74",
+   "page": "https://battydev.com/gta6-map/place/citrus-ganado/",
+   "image": "https://battydev.com/gta6-map/place/citrus-ganado/map.jpg",
+   "vehicle": {
+    "name": "Citrus Ganado",
+    "class": "Ripped & Shredded",
+    "ratingsFor": "this car",
+    "ratings": {
+     "speed": 5,
+     "acceleration": 5.7,
+     "asphaltHandling": 3.6,
+     "offRoadHandling": 3.9,
+     "strength": 3
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-2b24ec74"
+  },
+  {
+   "id": "game:standout-vehicles-6fd2c757",
+   "name": "Cotton Candy Devanity",
+   "kind": "Standout vehicles",
+   "area": "Vinewood Beach",
+   "x": 813,
+   "y": 3506,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:standout-vehicles-6fd2c757",
+   "page": "https://battydev.com/gta6-map/place/cotton-candy-devanity/",
+   "image": "https://battydev.com/gta6-map/place/cotton-candy-devanity/map.jpg",
+   "vehicle": {
+    "name": "Cotton Candy Devanity",
+    "class": "Girlypop",
+    "ratingsFor": "this car",
+    "ratings": {
+     "speed": 4.5,
+     "acceleration": 4.6,
+     "asphaltHandling": 3.2,
+     "offRoadHandling": 4.2,
+     "strength": 3
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-6fd2c757"
+  },
+  {
+   "id": "game:standout-vehicles-8484d4fd",
+   "name": "Cultivator Sandking",
+   "kind": "Standout vehicles",
+   "area": "Mariana County",
+   "x": -5360,
+   "y": -1142,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:standout-vehicles-8484d4fd",
+   "page": "https://battydev.com/gta6-map/place/cultivator-sandking/",
+   "image": "https://battydev.com/gta6-map/place/cultivator-sandking/map.jpg",
+   "vehicle": {
+    "name": "Cultivator Sandking",
+    "class": "All-Terrain",
+    "ratingsFor": "this car",
+    "ratings": {
+     "speed": 3.7,
+     "acceleration": 4.9,
+     "asphaltHandling": 2.9,
+     "offRoadHandling": 7.2,
+     "strength": 4.2
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-8484d4fd"
+  },
+  {
+   "id": "game:standout-vehicles-5188c63f",
+   "name": "Devil's Rope Gauntlet",
+   "kind": "Standout vehicles",
+   "area": "Ambrosia",
+   "x": -2777,
+   "y": 4062,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:standout-vehicles-5188c63f",
+   "page": "https://battydev.com/gta6-map/place/devils-rope-gauntlet/",
+   "image": "https://battydev.com/gta6-map/place/devils-rope-gauntlet/map.jpg",
+   "vehicle": {
+    "name": "Devil's Rope Gauntlet",
+    "class": "Ripped & Shredded",
+    "ratingsFor": "this car",
+    "ratings": {
+     "speed": 8.3,
+     "acceleration": 8.3,
+     "asphaltHandling": 6.4,
+     "offRoadHandling": 2.9,
+     "strength": 3.5
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-5188c63f"
+  },
+  {
+   "id": "game:standout-vehicles-28de45d4",
+   "name": "Diamond Jubilee",
+   "kind": "Standout vehicles",
+   "area": "Leaf Links, Vice Beach",
+   "x": 583,
+   "y": 2850,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:standout-vehicles-28de45d4",
+   "page": "https://battydev.com/gta6-map/place/diamond-jubilee/",
+   "image": "https://battydev.com/gta6-map/place/diamond-jubilee/map.jpg",
+   "vehicle": {
+    "name": "Diamond Jubilee",
+    "class": "Ultra-Luxe",
+    "ratingsFor": "this car",
+    "ratings": {
+     "speed": 5.9,
+     "acceleration": 6.8,
+     "asphaltHandling": 4.5,
+     "offRoadHandling": 4.5,
+     "strength": 3
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-28de45d4"
+  },
+  {
+   "id": "game:standout-vehicles-08d64e5f",
+   "name": "DIY Chavos",
+   "kind": "Standout vehicles",
+   "area": "La Perle, Vice City",
+   "x": -830,
+   "y": 1459,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:standout-vehicles-08d64e5f",
+   "page": "https://battydev.com/gta6-map/place/diy-chavos/",
+   "image": "https://battydev.com/gta6-map/place/diy-chavos/map.jpg",
+   "vehicle": {
+    "name": "DIY Chavos",
+    "class": "Leonida Man",
+    "ratingsFor": "this car",
+    "ratings": {
+     "speed": 5.4,
+     "acceleration": 5.8,
+     "asphaltHandling": 3.9,
+     "offRoadHandling": 4.2,
+     "strength": 3
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-08d64e5f"
+  },
+  {
+   "id": "game:standout-vehicles-e1a71f4a",
+   "name": "Dragon Gate Furia",
+   "kind": "Standout vehicles",
+   "area": "Washington Beach, Vice Beach",
+   "x": 2022,
+   "y": 1577,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:standout-vehicles-e1a71f4a",
+   "page": "https://battydev.com/gta6-map/place/dragon-gate-furia/",
+   "image": "https://battydev.com/gta6-map/place/dragon-gate-furia/map.jpg",
+   "vehicle": {
+    "name": "Dragon Gate Furia",
+    "class": "Ultra-Luxe",
+    "ratingsFor": "this car",
+    "ratings": {
+     "speed": 8.5,
+     "acceleration": 8.6,
+     "asphaltHandling": 7.3,
+     "offRoadHandling": 3.6,
+     "strength": 3
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-e1a71f4a"
+  },
+  {
+   "id": "game:standout-vehicles-d2730f10",
+   "name": "DriveShaft Gauntlet",
+   "kind": "Standout vehicles",
+   "area": "Lummox County",
+   "x": -5388,
+   "y": 6977,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:standout-vehicles-d2730f10",
+   "page": "https://battydev.com/gta6-map/place/driveshaft-gauntlet/",
+   "image": "https://battydev.com/gta6-map/place/driveshaft-gauntlet/map.jpg",
+   "vehicle": {
+    "name": "DriveShaft Gauntlet",
+    "class": "DriveShaft Famous",
+    "ratingsFor": "this car",
+    "ratings": {
+     "speed": 6.3,
+     "acceleration": 6.3,
+     "asphaltHandling": 3.7,
+     "offRoadHandling": 3.9,
+     "strength": 3
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-d2730f10"
+  },
+  {
+   "id": "game:standout-vehicles-97229ebc",
+   "name": "DriveShaft Youga",
+   "kind": "Standout vehicles",
+   "area": "Millport",
+   "x": -1028,
+   "y": 6382,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:standout-vehicles-97229ebc",
+   "page": "https://battydev.com/gta6-map/place/driveshaft-youga/",
+   "image": "https://battydev.com/gta6-map/place/driveshaft-youga/map.jpg",
+   "vehicle": {
+    "name": "DriveShaft Youga",
+    "class": "DriveShaft Famous",
+    "ratingsFor": "this car",
+    "ratings": {
+     "speed": 4.1,
+     "acceleration": 4.2,
+     "asphaltHandling": 3.3,
+     "offRoadHandling": 3.3,
+     "strength": 3
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-97229ebc"
+  },
+  {
+   "id": "game:standout-vehicles-1900e038",
+   "name": "DWNPLY's Schutzen",
+   "kind": "Standout vehicles",
+   "area": "Stockyard, Vice City",
+   "x": -464,
+   "y": 1741,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:standout-vehicles-1900e038",
+   "page": "https://battydev.com/gta6-map/place/dwnplys-schutzen/",
+   "image": "https://battydev.com/gta6-map/place/dwnplys-schutzen/map.jpg",
+   "vehicle": {
+    "name": "DWNPLY's Schutzen",
+    "class": "Clout Chaser",
+    "ratingsFor": "this car",
+    "ratings": {
+     "speed": 6.6,
+     "acceleration": 7.1,
+     "asphaltHandling": 5.8,
+     "offRoadHandling": 4.2,
+     "strength": 3
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-1900e038"
+  },
+  {
+   "id": "game:standout-vehicles-e57326ae",
+   "name": "Emancipator Stallion",
+   "kind": "Standout vehicles",
+   "area": "Ambrosia",
+   "x": -3591,
+   "y": 3992,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:standout-vehicles-e57326ae",
+   "page": "https://battydev.com/gta6-map/place/emancipator-stallion/",
+   "image": "https://battydev.com/gta6-map/place/emancipator-stallion/map.jpg",
+   "vehicle": {
+    "name": "Emancipator Stallion",
+    "class": "Ripped & Shredded",
+    "ratingsFor": "this car",
+    "ratings": {
+     "speed": 6.3,
+     "acceleration": 6.4,
+     "asphaltHandling": 3.8,
+     "offRoadHandling": 4.5,
+     "strength": 5
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-e57326ae"
+  },
+  {
+   "id": "game:standout-vehicles-635b232e",
+   "name": "Fatstaks Dubsta",
+   "kind": "Standout vehicles",
+   "area": "Starfish Island",
+   "x": 705,
+   "y": 337,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:standout-vehicles-635b232e",
+   "page": "https://battydev.com/gta6-map/place/fatstaks-dubsta/",
+   "image": "https://battydev.com/gta6-map/place/fatstaks-dubsta/map.jpg",
+   "vehicle": {
+    "name": "Fatstaks Dubsta",
+    "class": "Ultra-Luxe",
+    "ratingsFor": "this car",
+    "ratings": {
+     "speed": 6.2,
+     "acceleration": 7.2,
+     "asphaltHandling": 4,
+     "offRoadHandling": 4.4,
+     "strength": 3
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-635b232e"
+  },
+  {
+   "id": "game:standout-vehicles-d68e8c69",
+   "name": "Firebug Dominator",
+   "kind": "Standout vehicles",
+   "area": "Port Gellhorn",
+   "x": -6841,
+   "y": 3970,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:standout-vehicles-d68e8c69",
+   "page": "https://battydev.com/gta6-map/place/firebug-dominator/",
+   "image": "https://battydev.com/gta6-map/place/firebug-dominator/map.jpg",
+   "vehicle": {
+    "name": "Firebug Dominator",
+    "class": "Ripped & Shredded",
+    "ratingsFor": "this car",
+    "ratings": {
+     "speed": 6.5,
+     "acceleration": 7.2,
+     "asphaltHandling": 5.2,
+     "offRoadHandling": 4.1,
+     "strength": 3
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-d68e8c69"
+  },
+  {
+   "id": "game:standout-vehicles-24894dab",
+   "name": "Flamingo Bobcat",
+   "kind": "Standout vehicles",
+   "area": "Belpoint",
+   "x": -7946,
+   "y": -554,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:standout-vehicles-24894dab",
+   "page": "https://battydev.com/gta6-map/place/flamingo-bobcat/",
+   "image": "https://battydev.com/gta6-map/place/flamingo-bobcat/map.jpg",
+   "vehicle": {
+    "name": "Flamingo Bobcat",
+    "class": "Leonida Man",
+    "ratingsFor": "this car",
+    "ratings": {
+     "speed": 4.2,
+     "acceleration": 4.7,
+     "asphaltHandling": 3.2,
+     "offRoadHandling": 4.9,
+     "strength": 3
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-24894dab"
+  },
+  {
+   "id": "game:standout-vehicles-3a367ca9",
+   "name": "Freddie's Dubsta",
+   "kind": "Standout vehicles",
+   "area": "Kelly County",
+   "x": -2534,
+   "y": 5453,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:standout-vehicles-3a367ca9",
+   "page": "https://battydev.com/gta6-map/place/freddies-dubsta/",
+   "image": "https://battydev.com/gta6-map/place/freddies-dubsta/map.jpg",
+   "vehicle": {
+    "name": "Freddie's Dubsta",
+    "class": "Blinged Up",
+    "ratingsFor": "this car",
+    "ratings": {
+     "speed": 6.5,
+     "acceleration": 7.6,
+     "asphaltHandling": 3.9,
+     "offRoadHandling": 5,
+     "strength": 3
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-3a367ca9"
+  },
+  {
+   "id": "gta6help:free-sports-bike-container",
+   "name": "Free sports bike in a container",
+   "kind": "Standout vehicles",
+   "area": "Port Gellhorn",
+   "x": -6220,
+   "y": 3700,
+   "position": "Approximate",
+   "lastChecked": "2026-12-07",
+   "map": "https://battydev.com/gta6-map/#p=gta6help:free-sports-bike-container",
+   "page": "https://battydev.com/gta6-map/place/free-sports-bike-in-a-container/",
+   "image": "https://battydev.com/gta6-map/place/free-sports-bike-in-a-container/map.jpg",
+   "source": "https://gta6help.com/map/?place=gta6help%3Afree-sports-bike-container"
+  },
+  {
+   "id": "game:standout-vehicles-58895f49",
+   "name": "Fruit Outlet Walton",
+   "kind": "Standout vehicles",
+   "area": "Port Gellhorn",
+   "x": -6564,
+   "y": 3615,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:standout-vehicles-58895f49",
+   "page": "https://battydev.com/gta6-map/place/fruit-outlet-walton/",
+   "image": "https://battydev.com/gta6-map/place/fruit-outlet-walton/map.jpg",
+   "vehicle": {
+    "name": "Fruit Outlet Walton",
+    "class": "Topper",
+    "ratingsFor": "this car",
+    "ratings": {
+     "speed": 3.8,
+     "acceleration": 3.8,
+     "asphaltHandling": 3.6,
+     "offRoadHandling": 4.2,
+     "strength": 3
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-58895f49"
+  },
+  {
+   "id": "game:standout-vehicles-f0b40401",
+   "name": "Gator Shack Bison",
+   "kind": "Standout vehicles",
+   "area": "Mariana County",
+   "x": -5584,
+   "y": -1411,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:standout-vehicles-f0b40401",
+   "page": "https://battydev.com/gta6-map/place/gator-shack-bison/",
+   "image": "https://battydev.com/gta6-map/place/gator-shack-bison/map.jpg",
+   "vehicle": {
+    "name": "Gator Shack Bison",
+    "class": "Swamp Style",
+    "ratingsFor": "this car",
+    "ratings": {
+     "speed": 4.1,
+     "acceleration": 4.6,
+     "asphaltHandling": 2.8,
+     "offRoadHandling": 6.7,
+     "strength": 3
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-f0b40401"
+  },
+  {
+   "id": "game:standout-vehicles-711a0152",
+   "name": "Gentrifier Comet",
+   "kind": "Standout vehicles",
+   "area": "Salton, Vice City",
+   "x": -1460,
+   "y": -1295,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:standout-vehicles-711a0152",
+   "page": "https://battydev.com/gta6-map/place/gentrifier-comet/",
+   "image": "https://battydev.com/gta6-map/place/gentrifier-comet/map.jpg",
+   "vehicle": {
+    "name": "Gentrifier Comet",
+    "class": "Ultra-Luxe",
+    "ratingsFor": "this car",
+    "ratings": {
+     "speed": 7.7,
+     "acceleration": 8,
+     "asphaltHandling": 7.5,
+     "offRoadHandling": 3.6,
+     "strength": 3
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-711a0152"
+  },
+  {
+   "id": "game:standout-vehicles-a0556844",
+   "name": "Ghosts Exposed Parkland",
+   "kind": "Standout vehicles",
+   "area": "Capri",
+   "x": -6656,
+   "y": 41,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:standout-vehicles-a0556844",
+   "page": "https://battydev.com/gta6-map/place/ghosts-exposed-parkland/",
+   "image": "https://battydev.com/gta6-map/place/ghosts-exposed-parkland/map.jpg",
+   "vehicle": {
+    "name": "Ghosts Exposed Parkland",
+    "class": "Leonida Man",
+    "ratingsFor": "this car",
+    "ratings": {
+     "speed": 4.8,
+     "acceleration": 5.1,
+     "asphaltHandling": 4.6,
+     "offRoadHandling": 2.9,
+     "strength": 3
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-a0556844"
+  },
+  {
+   "id": "game:standout-vehicles-4825b273",
+   "name": "Glitterbomb APOC",
+   "kind": "Standout vehicles",
+   "area": "Belville",
+   "x": -1467,
+   "y": 2744,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:standout-vehicles-4825b273",
+   "page": "https://battydev.com/gta6-map/place/glitterbomb-apoc/",
+   "image": "https://battydev.com/gta6-map/place/glitterbomb-apoc/map.jpg",
+   "vehicle": {
+    "name": "Glitterbomb APOC",
+    "class": "Girlypop",
+    "ratingsFor": "this car",
+    "ratings": {
+     "speed": 4.8,
+     "acceleration": 5.4,
+     "asphaltHandling": 4.3,
+     "offRoadHandling": 4.1,
+     "strength": 3
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-4825b273"
+  },
+  {
+   "id": "game:standout-vehicles-df90a3b0",
+   "name": "Gunrunner Kamacho",
+   "kind": "Standout vehicles",
+   "area": "Balsero, Vice City",
+   "x": -2318,
+   "y": 680,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:standout-vehicles-df90a3b0",
+   "page": "https://battydev.com/gta6-map/place/gunrunner-kamacho/",
+   "image": "https://battydev.com/gta6-map/place/gunrunner-kamacho/map.jpg",
+   "vehicle": {
+    "name": "Gunrunner Kamacho",
+    "class": "All-Terrain",
+    "ratingsFor": "this car",
+    "ratings": {
+     "speed": 5,
+     "acceleration": 6.2,
+     "asphaltHandling": 3.3,
+     "offRoadHandling": 7.2,
+     "strength": 5.4
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-df90a3b0"
+  },
+  {
+   "id": "game:standout-vehicles-fec86d10",
+   "name": "Hornet Growler",
+   "kind": "Standout vehicles",
+   "area": "Ocean Beach, Vice Beach",
+   "x": 1639,
+   "y": -235,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:standout-vehicles-fec86d10",
+   "page": "https://battydev.com/gta6-map/place/hornet-growler/",
+   "image": "https://battydev.com/gta6-map/place/hornet-growler/map.jpg",
+   "vehicle": {
+    "name": "Hornet Growler",
+    "class": "Street Racer",
+    "ratingsFor": "this car",
+    "ratings": {
+     "speed": 6.6,
+     "acceleration": 7.6,
+     "asphaltHandling": 7,
+     "offRoadHandling": 3.8,
+     "strength": 3
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-fec86d10"
+  },
+  {
+   "id": "game:standout-vehicles-d6ca7df9",
+   "name": "Independence Boomazoom",
+   "kind": "Standout vehicles",
+   "area": "Ambrosia",
+   "x": -2431,
+   "y": 4174,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:standout-vehicles-d6ca7df9",
+   "page": "https://battydev.com/gta6-map/place/independence-boomazoom/",
+   "image": "https://battydev.com/gta6-map/place/independence-boomazoom/map.jpg",
+   "vehicle": {
+    "name": "Independence Boomazoom",
+    "class": "Patriot",
+    "ratingsFor": "this car",
+    "ratings": {
+     "speed": 0.3,
+     "acceleration": 0.1,
+     "asphaltHandling": 0.3,
+     "offRoadHandling": 0.4,
+     "strength": 4
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-d6ca7df9"
+  },
+  {
+   "id": "game:standout-vehicles-0015b34d",
+   "name": "Interdimensional Youga",
+   "kind": "Standout vehicles",
+   "area": "Lummox County",
+   "x": -4704,
+   "y": 5895,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:standout-vehicles-0015b34d",
+   "page": "https://battydev.com/gta6-map/place/interdimensional-youga/",
+   "image": "https://battydev.com/gta6-map/place/interdimensional-youga/map.jpg",
+   "vehicle": {
+    "name": "Interdimensional Youga",
+    "class": "Fine Art",
+    "ratingsFor": "this car",
+    "ratings": {
+     "speed": 3,
+     "acceleration": 2.6,
+     "asphaltHandling": 3.2,
+     "offRoadHandling": 3.1,
+     "strength": 3
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-0015b34d"
+  },
+  {
+   "id": "game:standout-vehicles-13ad47a3",
+   "name": "Kinetic Dominator",
+   "kind": "Standout vehicles",
+   "area": "Rockridge, Vice City",
+   "x": -1187,
+   "y": 990,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:standout-vehicles-13ad47a3",
+   "page": "https://battydev.com/gta6-map/place/kinetic-dominator/",
+   "image": "https://battydev.com/gta6-map/place/kinetic-dominator/map.jpg",
+   "vehicle": {
+    "name": "Kinetic Dominator",
+    "class": "Street Racer",
+    "ratingsFor": "this car",
+    "ratings": {
+     "speed": 6.4,
+     "acceleration": 7,
+     "asphaltHandling": 4.9,
+     "offRoadHandling": 3.9,
+     "strength": 3
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-13ad47a3"
+  },
+  {
+   "id": "game:standout-vehicles-aa83005a",
+   "name": "Lowrider Boomazoom",
+   "kind": "Standout vehicles",
+   "area": "Waning Sands",
+   "x": 550,
+   "y": 3945,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:standout-vehicles-aa83005a",
+   "page": "https://battydev.com/gta6-map/place/lowrider-boomazoom/",
+   "image": "https://battydev.com/gta6-map/place/lowrider-boomazoom/map.jpg",
+   "vehicle": {
+    "name": "Lowrider Boomazoom",
+    "class": "Leonida Man",
+    "ratingsFor": "this car",
+    "ratings": {
+     "speed": 0.2,
+     "acceleration": 0.1,
+     "asphaltHandling": 0.2,
+     "offRoadHandling": 0.7,
+     "strength": 4
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-aa83005a"
+  },
+  {
+   "id": "game:standout-vehicles-74db8ef7",
+   "name": "Malibu Zombie Bobber",
+   "kind": "Standout vehicles",
+   "area": "Vice Beach",
+   "x": 1835,
+   "y": 1569,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:standout-vehicles-74db8ef7",
+   "page": "https://battydev.com/gta6-map/place/malibu-zombie-bobber/",
+   "image": "https://battydev.com/gta6-map/place/malibu-zombie-bobber/map.jpg",
+   "vehicle": {
+    "name": "Malibu Zombie Bobber",
+    "class": "Throwback",
+    "ratingsFor": "this car",
+    "ratings": {
+     "speed": 5.7,
+     "acceleration": 6.4,
+     "asphaltHandling": 5.5,
+     "offRoadHandling": 3.3,
+     "strength": 4
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-74db8ef7"
+  },
+  {
+   "id": "game:standout-vehicles-7cd6bae8",
+   "name": "Memorial Sanchez",
+   "kind": "Standout vehicles",
+   "area": "Waning Sands",
+   "x": -76,
+   "y": 3599,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:standout-vehicles-7cd6bae8",
+   "page": "https://battydev.com/gta6-map/place/memorial-sanchez/",
+   "image": "https://battydev.com/gta6-map/place/memorial-sanchez/map.jpg",
+   "vehicle": {
+    "name": "Memorial Sanchez",
+    "class": "Race Bikes",
+    "ratingsFor": "this car",
+    "ratings": {
+     "speed": 4.2,
+     "acceleration": 6.3,
+     "asphaltHandling": 5.2,
+     "offRoadHandling": 7.7,
+     "strength": 4
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-7cd6bae8"
+  },
+  {
+   "id": "game:standout-vehicles-5df3ba66",
+   "name": "Mojito Tempesta",
+   "kind": "Standout vehicles",
+   "area": "Tequesta Retreat, Vice City",
+   "x": -361,
+   "y": -1212,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:standout-vehicles-5df3ba66",
+   "page": "https://battydev.com/gta6-map/place/mojito-tempesta/",
+   "image": "https://battydev.com/gta6-map/place/mojito-tempesta/map.jpg",
+   "vehicle": {
+    "name": "Mojito Tempesta",
+    "class": "Street Racer",
+    "ratingsFor": "this car",
+    "ratings": {
+     "speed": 8.2,
+     "acceleration": 8.6,
+     "asphaltHandling": 7.3,
+     "offRoadHandling": 3.8,
+     "strength": 3.7
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-5df3ba66"
+  },
+  {
+   "id": "game:standout-vehicles-88cff063",
+   "name": "Monarch Avarus",
+   "kind": "Standout vehicles",
+   "area": "Ambrosia",
+   "x": -2029,
+   "y": 3930,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:standout-vehicles-88cff063",
+   "page": "https://battydev.com/gta6-map/place/monarch-avarus/",
+   "image": "https://battydev.com/gta6-map/place/monarch-avarus/map.jpg",
+   "vehicle": {
+    "name": "Monarch Avarus",
+    "class": "Chopper",
+    "ratingsFor": "this car",
+    "ratings": {
+     "speed": 4.9,
+     "acceleration": 5.4,
+     "asphaltHandling": 4.8,
+     "offRoadHandling": 3.1,
+     "strength": 4
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-88cff063"
+  },
+  {
+   "id": "game:contact-cars-2b522061",
+   "name": "Moses Vehicle: '74 Declasse Vamos",
+   "kind": "Cars for Randy, Moses and Wyman",
+   "area": "Lummox County",
+   "x": -5070,
+   "y": 7066,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:contact-cars-2b522061",
+   "page": "https://battydev.com/gta6-map/place/moses-vehicle-74-declasse-vamos/",
+   "image": "https://battydev.com/gta6-map/place/moses-vehicle-74-declasse-vamos/map.jpg",
+   "vehicle": {
+    "name": "'74 Declasse Vamos",
+    "class": "Muscle Cars",
+    "ratingsFor": "base model",
+    "ratings": {
+     "speed": 4.4,
+     "acceleration": 3.9,
+     "asphaltHandling": 3.3,
+     "offRoadHandling": 3.7,
+     "strength": 3
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Acontact-cars-2b522061"
+  },
+  {
+   "id": "game:contact-cars-7cb0aec1",
+   "name": "Moses Vehicle: '77 BF Bandito",
+   "kind": "Cars for Randy, Moses and Wyman",
+   "area": "",
+   "x": -3659,
+   "y": 1701,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:contact-cars-7cb0aec1",
+   "page": "https://battydev.com/gta6-map/place/moses-vehicle-77-bf-bandito/",
+   "image": "https://battydev.com/gta6-map/place/moses-vehicle-77-bf-bandito/map.jpg",
+   "vehicle": {
+    "name": "'77 BF Bandito",
+    "class": "Off-Road Vehicles",
+    "ratingsFor": "base model",
+    "ratings": {
+     "speed": 3.6,
+     "acceleration": 6,
+     "asphaltHandling": 3.5,
+     "offRoadHandling": 7.6,
+     "strength": 3.5
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Acontact-cars-7cb0aec1"
+  },
+  {
+   "id": "game:contact-cars-45c085df",
+   "name": "Moses Vehicle: '82 Canis Crawler",
+   "kind": "Cars for Randy, Moses and Wyman",
+   "area": "Port Gellhorn",
+   "x": -6344,
+   "y": 4500,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:contact-cars-45c085df",
+   "page": "https://battydev.com/gta6-map/place/moses-vehicle-82-canis-crawler/",
+   "image": "https://battydev.com/gta6-map/place/moses-vehicle-82-canis-crawler/map.jpg",
+   "vehicle": {
+    "name": "'82 Canis Crawler",
+    "class": "SUVs",
+    "ratingsFor": "base model",
+    "ratings": {
+     "speed": 2.7,
+     "acceleration": 3,
+     "asphaltHandling": 3.3,
+     "offRoadHandling": 6.6,
+     "strength": 3
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Acontact-cars-45c085df"
+  },
+  {
+   "id": "game:contact-cars-aebfada1",
+   "name": "Moses Vehicle: '85 Karin Futo",
+   "kind": "Cars for Randy, Moses and Wyman",
+   "area": "Port Gellhorn",
+   "x": -7667,
+   "y": 4677,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:contact-cars-aebfada1",
+   "page": "https://battydev.com/gta6-map/place/moses-vehicle-85-karin-futo/",
+   "image": "https://battydev.com/gta6-map/place/moses-vehicle-85-karin-futo/map.jpg",
+   "vehicle": {
+    "name": "'85 Karin Futo",
+    "class": "Coupes",
+    "ratingsFor": "base model",
+    "ratings": {
+     "speed": 4.3,
+     "acceleration": 4.5,
+     "asphaltHandling": 3.5,
+     "offRoadHandling": 4.2,
+     "strength": 3
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Acontact-cars-aebfada1"
+  },
+  {
+   "id": "game:contact-cars-5753f26a",
+   "name": "Moses Vehicle: Annis Hellion",
+   "kind": "Cars for Randy, Moses and Wyman",
+   "area": "Port Gellhorn",
+   "x": -6501,
+   "y": 2854,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:contact-cars-5753f26a",
+   "page": "https://battydev.com/gta6-map/place/moses-vehicle-annis-hellion/",
+   "image": "https://battydev.com/gta6-map/place/moses-vehicle-annis-hellion/map.jpg",
+   "vehicle": {
+    "name": "'95 Annis Hellion",
+    "class": "SUVs",
+    "ratingsFor": "base model",
+    "ratings": {
+     "speed": 3.1,
+     "acceleration": 3.4,
+     "asphaltHandling": 3,
+     "offRoadHandling": 6.7,
+     "strength": 3
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Acontact-cars-5753f26a"
+  },
+  {
+   "id": "game:contact-cars-1b996c5b",
+   "name": "Moses Vehicle: Declasse Yosemite 1500",
+   "kind": "Cars for Randy, Moses and Wyman",
+   "area": "Port Gellhorn",
+   "x": -6857,
+   "y": 3767,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:contact-cars-1b996c5b",
+   "page": "https://battydev.com/gta6-map/place/moses-vehicle-declasse-yosemite-1500/",
+   "image": "https://battydev.com/gta6-map/place/moses-vehicle-declasse-yosemite-1500/map.jpg",
+   "vehicle": {
+    "name": "Declasse Yosemite 1500",
+    "class": "Pickups",
+    "ratingsFor": "base model",
+    "ratings": {
+     "speed": 4.3,
+     "acceleration": 4.5,
+     "asphaltHandling": 3.7,
+     "offRoadHandling": 4.7,
+     "strength": 3
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Acontact-cars-1b996c5b"
+  },
+  {
+   "id": "game:contact-cars-28c5b496",
+   "name": "Moses Vehicle: Western Nightblade",
+   "kind": "Cars for Randy, Moses and Wyman",
+   "area": "Ambrosia",
+   "x": -3030,
+   "y": 3959,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:contact-cars-28c5b496",
+   "page": "https://battydev.com/gta6-map/place/moses-vehicle-western-nightblade/",
+   "image": "https://battydev.com/gta6-map/place/moses-vehicle-western-nightblade/map.jpg",
+   "vehicle": {
+    "name": "Western Nightblade",
+    "class": "Bikes",
+    "ratingsFor": "base model",
+    "ratings": {
+     "speed": 4.4,
+     "acceleration": 5.9,
+     "asphaltHandling": 5.8,
+     "offRoadHandling": 3,
+     "strength": 4
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Acontact-cars-28c5b496"
+  },
+  {
+   "id": "player:mud-crasher-rancher",
+   "name": "Mud Crasher Rancher",
+   "kind": "Player reports",
+   "area": "Port Gellhorn, Kelly County",
+   "x": -6500,
+   "y": 4290,
+   "position": "Player report",
+   "lastChecked": "2026-12-11",
+   "map": "https://battydev.com/gta6-map/#p=player:mud-crasher-rancher",
+   "page": "https://battydev.com/gta6-map/place/mud-crasher-rancher/",
+   "image": "https://battydev.com/gta6-map/place/mud-crasher-rancher/map.jpg",
+   "source": null
+  },
+  {
+   "id": "game:standout-vehicles-242574ed",
+   "name": "Nightlight Schafter",
+   "kind": "Standout vehicles",
+   "area": "Little Cuba, Vice City",
+   "x": -1122,
+   "y": 416,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:standout-vehicles-242574ed",
+   "page": "https://battydev.com/gta6-map/place/nightlight-schafter/",
+   "image": "https://battydev.com/gta6-map/place/nightlight-schafter/map.jpg",
+   "vehicle": {
+    "name": "Nightlight Schafter",
+    "class": "Street Racer",
+    "ratingsFor": "this car",
+    "ratings": {
+     "speed": 7.2,
+     "acceleration": 7.5,
+     "asphaltHandling": 6.2,
+     "offRoadHandling": 2.9,
+     "strength": 3
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-242574ed"
+  },
+  {
+   "id": "game:standout-vehicles-516e5948",
+   "name": "Ocelot Jugular",
+   "kind": "Standout vehicles",
+   "area": "Ocean Beach, Vice Beach",
+   "x": 1851,
+   "y": 1131,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:standout-vehicles-516e5948",
+   "page": "https://battydev.com/gta6-map/place/ocelot-jugular-1w1j2/",
+   "image": "https://battydev.com/gta6-map/place/ocelot-jugular-1w1j2/map.jpg",
+   "vehicle": {
+    "name": "Ocelot Jugular",
+    "class": "Sedans",
+    "ratingsFor": "base model",
+    "ratings": {
+     "speed": 6.5,
+     "acceleration": 7.3,
+     "asphaltHandling": 5.8,
+     "offRoadHandling": 4.5,
+     "strength": 3
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-516e5948"
+  },
+  {
+   "id": "game:standout-vehicles-ffb363ec",
+   "name": "Ocelot Jugular",
+   "kind": "Standout vehicles",
+   "area": "Waning Sands",
+   "x": -242,
+   "y": 3739,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:standout-vehicles-ffb363ec",
+   "page": "https://battydev.com/gta6-map/place/ocelot-jugular-13s2f/",
+   "image": "https://battydev.com/gta6-map/place/ocelot-jugular-13s2f/map.jpg",
+   "vehicle": {
+    "name": "Ocelot Jugular",
+    "class": "Sedans",
+    "ratingsFor": "base model",
+    "ratings": {
+     "speed": 6.5,
+     "acceleration": 7.3,
+     "asphaltHandling": 5.8,
+     "offRoadHandling": 4.5,
+     "strength": 3
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-ffb363ec"
+  },
+  {
+   "id": "game:standout-vehicles-8474a09a",
+   "name": "Old Glory Caracara",
+   "kind": "Standout vehicles",
+   "area": "Allied Crystal, Ambrosia",
+   "x": -2765,
+   "y": 4003,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:standout-vehicles-8474a09a",
+   "page": "https://battydev.com/gta6-map/place/old-glory-caracara/",
+   "image": "https://battydev.com/gta6-map/place/old-glory-caracara/map.jpg",
+   "vehicle": {
+    "name": "Old Glory Caracara",
+    "class": "Patriot",
+    "ratingsFor": "this car",
+    "ratings": {
+     "speed": 4.3,
+     "acceleration": 5.3,
+     "asphaltHandling": 3.3,
+     "offRoadHandling": 6.7,
+     "strength": 3.7
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-8474a09a"
+  },
+  {
+   "id": "game:standout-vehicles-729e96c2",
+   "name": "Pink Gin Tulip",
+   "kind": "Standout vehicles",
+   "area": "La Perle, Vice City",
+   "x": -1270,
+   "y": 1205,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:standout-vehicles-729e96c2",
+   "page": "https://battydev.com/gta6-map/place/pink-gin-tulip/",
+   "image": "https://battydev.com/gta6-map/place/pink-gin-tulip/map.jpg",
+   "vehicle": {
+    "name": "Pink Gin Tulip",
+    "class": "Donks",
+    "ratingsFor": "this car",
+    "ratings": {
+     "speed": 4.6,
+     "acceleration": 5.4,
+     "asphaltHandling": 2.6,
+     "offRoadHandling": 4.8,
+     "strength": 3
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-729e96c2"
+  },
+  {
+   "id": "game:standout-vehicles-5916fd6f",
+   "name": "Pop Art Cypher",
+   "kind": "Standout vehicles",
+   "area": "Bayside, Vice City",
+   "x": -303,
+   "y": 718,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:standout-vehicles-5916fd6f",
+   "page": "https://battydev.com/gta6-map/place/pop-art-cypher/",
+   "image": "https://battydev.com/gta6-map/place/pop-art-cypher/map.jpg",
+   "vehicle": {
+    "name": "Pop Art Cypher",
+    "class": "Fine Art",
+    "ratingsFor": "this car",
+    "ratings": {
+     "speed": 7.1,
+     "acceleration": 7.8,
+     "asphaltHandling": 5.2,
+     "offRoadHandling": 3.9,
+     "strength": 3
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-5916fd6f"
+  },
+  {
+   "id": "game:standout-vehicles-998022ee",
+   "name": "Purple Drank Emerus",
+   "kind": "Standout vehicles",
+   "area": "Vice-Dale County",
+   "x": 97,
+   "y": 368,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:standout-vehicles-998022ee",
+   "page": "https://battydev.com/gta6-map/place/purple-drank-emerus/",
+   "image": "https://battydev.com/gta6-map/place/purple-drank-emerus/map.jpg",
+   "vehicle": {
+    "name": "Purple Drank Emerus",
+    "class": "Ultra-Luxe",
+    "ratingsFor": "this car",
+    "ratings": {
+     "speed": 8.5,
+     "acceleration": 8.4,
+     "asphaltHandling": 8.8,
+     "offRoadHandling": 2.8,
+     "strength": 3
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-998022ee"
+  },
+  {
+   "id": "game:standout-vehicles-9816c67a",
+   "name": "Queen Bee Paragon",
+   "kind": "Standout vehicles",
+   "area": "Vinewood Beach",
+   "x": 775,
+   "y": 3553,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:standout-vehicles-9816c67a",
+   "page": "https://battydev.com/gta6-map/place/queen-bee-paragon/",
+   "image": "https://battydev.com/gta6-map/place/queen-bee-paragon/map.jpg",
+   "vehicle": {
+    "name": "Queen Bee Paragon",
+    "class": "Blinged Up",
+    "ratingsFor": "this car",
+    "ratings": {
+     "speed": 6.2,
+     "acceleration": 7.2,
+     "asphaltHandling": 5.9,
+     "offRoadHandling": 3.9,
+     "strength": 3
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-9816c67a"
+  },
+  {
+   "id": "game:contact-cars-c3ea0266",
+   "name": "Randy Vehicle: '96 Pegassi Infernus",
+   "kind": "Cars for Randy, Moses and Wyman",
+   "area": "Crosstown, Vice City",
+   "x": -834,
+   "y": 783,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:contact-cars-c3ea0266",
+   "page": "https://battydev.com/gta6-map/place/randy-vehicle-96-pegassi-infernus/",
+   "image": "https://battydev.com/gta6-map/place/randy-vehicle-96-pegassi-infernus/map.jpg",
+   "vehicle": {
+    "name": "'96 Pegassi Infernus",
+    "class": "Supercars",
+    "ratingsFor": "base model",
+    "ratings": {
+     "speed": 7.1,
+     "acceleration": 7.3,
+     "asphaltHandling": 6.5,
+     "offRoadHandling": 4.3,
+     "strength": 3
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Acontact-cars-c3ea0266"
+  },
+  {
+   "id": "game:contact-cars-431a269a",
+   "name": "Randy Vehicle: Ascot Paragon",
+   "kind": "Cars for Randy, Moses and Wyman",
+   "area": "Leonard County",
+   "x": -1633,
+   "y": 3499,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:contact-cars-431a269a",
+   "page": "https://battydev.com/gta6-map/place/randy-vehicle-ascot-paragon/",
+   "image": "https://battydev.com/gta6-map/place/randy-vehicle-ascot-paragon/map.jpg",
+   "vehicle": {
+    "name": "Ascot Paragon",
+    "class": "Coupes",
+    "ratingsFor": "base model",
+    "ratings": {
+     "speed": 6.2,
+     "acceleration": 7.2,
+     "asphaltHandling": 5.8,
+     "offRoadHandling": 3.9,
+     "strength": 3
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Acontact-cars-431a269a"
+  },
+  {
+   "id": "game:contact-cars-7c474b15",
+   "name": "Randy Vehicle: Bravado Banshee",
+   "kind": "Cars for Randy, Moses and Wyman",
+   "area": "Southside, Vice City",
+   "x": -1639,
+   "y": -1800,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:contact-cars-7c474b15",
+   "page": "https://battydev.com/gta6-map/place/randy-vehicle-bravado-banshee/",
+   "image": "https://battydev.com/gta6-map/place/randy-vehicle-bravado-banshee/map.jpg",
+   "vehicle": {
+    "name": "Bravado Banshee",
+    "class": "Sports Cars",
+    "ratingsFor": "base model",
+    "ratings": {
+     "speed": 6,
+     "acceleration": 6.3,
+     "asphaltHandling": 5.8,
+     "offRoadHandling": 3.8,
+     "strength": 3
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Acontact-cars-7c474b15"
+  },
+  {
+   "id": "game:contact-cars-eb82c18b",
+   "name": "Randy Vehicle: Bravado Gauntlet Hellfire",
+   "kind": "Cars for Randy, Moses and Wyman",
+   "area": "Hamlet",
+   "x": -2487,
+   "y": -3412,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:contact-cars-eb82c18b",
+   "page": "https://battydev.com/gta6-map/place/randy-vehicle-bravado-gauntlet-hellfire/",
+   "image": "https://battydev.com/gta6-map/place/randy-vehicle-bravado-gauntlet-hellfire/map.jpg",
+   "vehicle": {
+    "name": "Bravado Gauntlet Hellfire",
+    "class": "Muscle Cars",
+    "ratingsFor": "base model",
+    "ratings": {
+     "speed": 7.8,
+     "acceleration": 7.8,
+     "asphaltHandling": 5.7,
+     "offRoadHandling": 3.6,
+     "strength": 3
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Acontact-cars-eb82c18b"
+  },
+  {
+   "id": "game:contact-cars-63e8a84f",
+   "name": "Randy Vehicle: Granforma Zorrusso",
+   "kind": "Cars for Randy, Moses and Wyman",
+   "area": "Ocean Beach, Vice Beach",
+   "x": 2011,
+   "y": 122,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:contact-cars-63e8a84f",
+   "page": "https://battydev.com/gta6-map/place/randy-vehicle-granforma-zorrusso/",
+   "image": "https://battydev.com/gta6-map/place/randy-vehicle-granforma-zorrusso/map.jpg",
+   "vehicle": {
+    "name": "Granforma Zorrusso",
+    "class": "Supercars",
+    "ratingsFor": "base model",
+    "ratings": {
+     "speed": 7.5,
+     "acceleration": 7.8,
+     "asphaltHandling": 7.1,
+     "offRoadHandling": 3.8,
+     "strength": 3
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Acontact-cars-63e8a84f"
+  },
+  {
+   "id": "game:contact-cars-57cdb1b5",
+   "name": "Randy Vehicle: Invetero Coquette D10",
+   "kind": "Cars for Randy, Moses and Wyman",
+   "area": "Vice-Dale County",
+   "x": 103,
+   "y": 338,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:contact-cars-57cdb1b5",
+   "page": "https://battydev.com/gta6-map/place/randy-vehicle-invetero-coquette-d10/",
+   "image": "https://battydev.com/gta6-map/place/randy-vehicle-invetero-coquette-d10/map.jpg",
+   "vehicle": {
+    "name": "Invetero Coquette D10",
+    "class": "Sports Cars",
+    "ratingsFor": "base model",
+    "ratings": {
+     "speed": 7,
+     "acceleration": 7.5,
+     "asphaltHandling": 6.5,
+     "offRoadHandling": 3.6,
+     "strength": 3
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Acontact-cars-57cdb1b5"
+  },
+  {
+   "id": "game:contact-cars-c64a3f35",
+   "name": "Randy Vehicle: Pegassi Tempesta",
+   "kind": "Cars for Randy, Moses and Wyman",
+   "area": "Lummox County",
+   "x": -1970,
+   "y": 7035,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:contact-cars-c64a3f35",
+   "page": "https://battydev.com/gta6-map/place/randy-vehicle-pegassi-tempesta/",
+   "image": "https://battydev.com/gta6-map/place/randy-vehicle-pegassi-tempesta/map.jpg",
+   "vehicle": {
+    "name": "Pegassi Tempesta",
+    "class": "Supercars",
+    "ratingsFor": "base model",
+    "ratings": {
+     "speed": 7.6,
+     "acceleration": 7.8,
+     "asphaltHandling": 6.9,
+     "offRoadHandling": 3.8,
+     "strength": 3
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Acontact-cars-c64a3f35"
+  },
+  {
+   "id": "game:contact-cars-1ca1f2c5",
+   "name": "Randy Vehicle: Pegassi Vitello",
+   "kind": "Cars for Randy, Moses and Wyman",
+   "area": "Vinewood Beach",
+   "x": 648,
+   "y": 3772,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:contact-cars-1ca1f2c5",
+   "page": "https://battydev.com/gta6-map/place/randy-vehicle-pegassi-vitello/",
+   "image": "https://battydev.com/gta6-map/place/randy-vehicle-pegassi-vitello/map.jpg",
+   "vehicle": {
+    "name": "Pegassi Vitello",
+    "class": "Supercars",
+    "ratingsFor": "base model",
+    "ratings": {
+     "speed": 8.2,
+     "acceleration": 8.4,
+     "asphaltHandling": 8.2,
+     "offRoadHandling": 3.8,
+     "strength": 3
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Acontact-cars-1ca1f2c5"
+  },
+  {
+   "id": "game:contact-cars-e4a55625",
+   "name": "Randy Vehicle: Piccia Furia",
+   "kind": "Cars for Randy, Moses and Wyman",
+   "area": "Vice City",
+   "x": -1099,
+   "y": -2779,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:contact-cars-e4a55625",
+   "page": "https://battydev.com/gta6-map/place/randy-vehicle-piccia-furia/",
+   "image": "https://battydev.com/gta6-map/place/randy-vehicle-piccia-furia/map.jpg",
+   "vehicle": {
+    "name": "Piccia Furia",
+    "class": "Supercars",
+    "ratingsFor": "base model",
+    "ratings": {
+     "speed": 7.8,
+     "acceleration": 8.2,
+     "asphaltHandling": 7.3,
+     "offRoadHandling": 3.6,
+     "strength": 3
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Acontact-cars-e4a55625"
+  },
+  {
+   "id": "game:standout-vehicles-20f6849b",
+   "name": "Raul's Tempesta",
+   "kind": "Standout vehicles",
+   "area": "Balsero, Vice City",
+   "x": -1825,
+   "y": 442,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:standout-vehicles-20f6849b",
+   "page": "https://battydev.com/gta6-map/place/rauls-tempesta/",
+   "image": "https://battydev.com/gta6-map/place/rauls-tempesta/map.jpg",
+   "vehicle": {
+    "name": "Raul's Tempesta",
+    "class": "Ultra-Luxe",
+    "ratingsFor": "this car",
+    "ratings": {
+     "speed": 8.1,
+     "acceleration": 8.5,
+     "asphaltHandling": 6.3,
+     "offRoadHandling": 5.8,
+     "strength": 3
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-20f6849b"
+  },
+  {
+   "id": "game:standout-vehicles-6fd32714",
+   "name": "Revenant Gauntlet",
+   "kind": "Standout vehicles",
+   "area": "Kelly County",
+   "x": -3784,
+   "y": 4263,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:standout-vehicles-6fd32714",
+   "page": "https://battydev.com/gta6-map/place/revenant-gauntlet/",
+   "image": "https://battydev.com/gta6-map/place/revenant-gauntlet/map.jpg",
+   "vehicle": {
+    "name": "Revenant Gauntlet",
+    "class": "Ripped & Shredded",
+    "ratingsFor": "this car",
+    "ratings": {
+     "speed": 6.3,
+     "acceleration": 6.2,
+     "asphaltHandling": 3.7,
+     "offRoadHandling": 3.9,
+     "strength": 3
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-6fd32714"
+  },
+  {
+   "id": "game:standout-vehicles-793afb33",
+   "name": "Royal Ruby Emerus",
+   "kind": "Standout vehicles",
+   "area": "Rialto Islands",
+   "x": 502,
+   "y": 1212,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:standout-vehicles-793afb33",
+   "page": "https://battydev.com/gta6-map/place/royal-ruby-emerus/",
+   "image": "https://battydev.com/gta6-map/place/royal-ruby-emerus/map.jpg",
+   "vehicle": {
+    "name": "Royal Ruby Emerus",
+    "class": "Ultra-Luxe",
+    "ratingsFor": "this car",
+    "ratings": {
+     "speed": 8.6,
+     "acceleration": 8.4,
+     "asphaltHandling": 8.4,
+     "offRoadHandling": 3.4,
+     "strength": 3.6
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-793afb33"
+  },
+  {
+   "id": "game:standout-vehicles-1a37883b",
+   "name": "Seafoam Picador",
+   "kind": "Standout vehicles",
+   "area": "Ocean Beach, Vice Beach",
+   "x": 1784,
+   "y": 1223,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:standout-vehicles-1a37883b",
+   "page": "https://battydev.com/gta6-map/place/seafoam-picador/",
+   "image": "https://battydev.com/gta6-map/place/seafoam-picador/map.jpg",
+   "vehicle": {
+    "name": "Seafoam Picador",
+    "class": "Lowriders",
+    "ratingsFor": "this car",
+    "ratings": {
+     "speed": 6,
+     "acceleration": 5.8,
+     "asphaltHandling": 3.4,
+     "offRoadHandling": 4.4,
+     "strength": 3
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-1a37883b"
+  },
+  {
+   "id": "game:standout-vehicles-a833ae8a",
+   "name": "Searing Zombie Bobber",
+   "kind": "Standout vehicles",
+   "area": "Leonard County",
+   "x": -1179,
+   "y": 3741,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:standout-vehicles-a833ae8a",
+   "page": "https://battydev.com/gta6-map/place/searing-zombie-bobber/",
+   "image": "https://battydev.com/gta6-map/place/searing-zombie-bobber/map.jpg",
+   "vehicle": {
+    "name": "Searing Zombie Bobber",
+    "class": "Chopper",
+    "ratingsFor": "this car",
+    "ratings": {
+     "speed": 5.6,
+     "acceleration": 6.3,
+     "asphaltHandling": 5.5,
+     "offRoadHandling": 3.3,
+     "strength": 4
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-a833ae8a"
+  },
+  {
+   "id": "game:standout-vehicles-6a7d3360",
+   "name": "Shining Sea Squalo",
+   "kind": "Standout vehicles",
+   "area": "Port Gellhorn",
+   "x": -6564,
+   "y": 4370,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:standout-vehicles-6a7d3360",
+   "page": "https://battydev.com/gta6-map/place/shining-sea-squalo/",
+   "image": "https://battydev.com/gta6-map/place/shining-sea-squalo/map.jpg",
+   "vehicle": {
+    "name": "Shining Sea Squalo",
+    "class": "Patriot",
+    "ratingsFor": "this car",
+    "ratings": null
+   },
+   "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-6a7d3360"
+  },
+  {
+   "id": "game:standout-vehicles-1515dede",
+   "name": "Smuggler Caracara",
+   "kind": "Standout vehicles",
+   "area": "Port Gellhorn",
+   "x": -6554,
+   "y": 4288,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:standout-vehicles-1515dede",
+   "page": "https://battydev.com/gta6-map/place/smuggler-caracara/",
+   "image": "https://battydev.com/gta6-map/place/smuggler-caracara/map.jpg",
+   "vehicle": {
+    "name": "Smuggler Caracara",
+    "class": "All-Terrain",
+    "ratingsFor": "this car",
+    "ratings": {
+     "speed": 5.9,
+     "acceleration": 7.3,
+     "asphaltHandling": 3,
+     "offRoadHandling": 7.6,
+     "strength": 4.2
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-1515dede"
+  },
+  {
+   "id": "game:standout-vehicles-b4a28727",
+   "name": "Spec Ops Boomazoom",
+   "kind": "Standout vehicles",
+   "area": "Kelly County",
+   "x": -4739,
+   "y": 5466,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:standout-vehicles-b4a28727",
+   "page": "https://battydev.com/gta6-map/place/spec-ops-boomazoom/",
+   "image": "https://battydev.com/gta6-map/place/spec-ops-boomazoom/map.jpg",
+   "vehicle": {
+    "name": "Spec Ops Boomazoom",
+    "class": "Swamp Style",
+    "ratingsFor": "this car",
+    "ratings": {
+     "speed": 0.2,
+     "acceleration": 0.1,
+     "asphaltHandling": 0.2,
+     "offRoadHandling": 0.7,
+     "strength": 4
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-b4a28727"
+  },
+  {
+   "id": "game:standout-vehicles-6e88b59c",
+   "name": "Springtime Sungrazer",
+   "kind": "Standout vehicles",
+   "area": "Capri",
+   "x": -6857,
+   "y": 196,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:standout-vehicles-6e88b59c",
+   "page": "https://battydev.com/gta6-map/place/springtime-sungrazer/",
+   "image": "https://battydev.com/gta6-map/place/springtime-sungrazer/map.jpg",
+   "vehicle": {
+    "name": "Springtime Sungrazer",
+    "class": "Retro",
+    "ratingsFor": "this car",
+    "ratings": {
+     "speed": 4.7,
+     "acceleration": 5.2,
+     "asphaltHandling": 3.3,
+     "offRoadHandling": 4.5,
+     "strength": 3
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-6e88b59c"
+  },
+  {
+   "id": "game:standout-vehicles-7600d735",
+   "name": "Stockyard Speedshop Rentals",
+   "kind": "Standout vehicles",
+   "area": "Stockyard, Vice City",
+   "x": -424,
+   "y": 1779,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:standout-vehicles-7600d735",
+   "page": "https://battydev.com/gta6-map/place/stockyard-speedshop-rentals/",
+   "image": "https://battydev.com/gta6-map/place/stockyard-speedshop-rentals/map.jpg",
+   "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-7600d735"
+  },
+  {
+   "id": "game:standout-vehicles-0d8fe5df",
+   "name": "Sunrise Emperor",
+   "kind": "Standout vehicles",
+   "area": "Stockyard, Vice City",
+   "x": -285,
+   "y": 1773,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:standout-vehicles-0d8fe5df",
+   "page": "https://battydev.com/gta6-map/place/sunrise-emperor/",
+   "image": "https://battydev.com/gta6-map/place/sunrise-emperor/map.jpg",
+   "vehicle": {
+    "name": "Sunrise Emperor",
+    "class": "Lowriders",
+    "ratingsFor": "this car",
+    "ratings": {
+     "speed": 4,
+     "acceleration": 4.1,
+     "asphaltHandling": 2.7,
+     "offRoadHandling": 3.8,
+     "strength": 3
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-0d8fe5df"
+  },
+  {
+   "id": "game:standout-vehicles-8558930b",
+   "name": "Teniente Manana",
+   "kind": "Standout vehicles",
+   "area": "Hamlet",
+   "x": -2487,
+   "y": -3411,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:standout-vehicles-8558930b",
+   "page": "https://battydev.com/gta6-map/place/teniente-manana/",
+   "image": "https://battydev.com/gta6-map/place/teniente-manana/map.jpg",
+   "vehicle": {
+    "name": "Teniente Manana",
+    "class": "Lowriders",
+    "ratingsFor": "this car",
+    "ratings": {
+     "speed": 4.8,
+     "acceleration": 5.2,
+     "asphaltHandling": 4,
+     "offRoadHandling": 2.6,
+     "strength": 3
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-8558930b"
+  },
+  {
+   "id": "game:standout-vehicles-926701ab",
+   "name": "Thrillbilly Mud Club Rentals",
+   "kind": "Standout vehicles",
+   "area": "Kelly County",
+   "x": -3988,
+   "y": 4844,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:standout-vehicles-926701ab",
+   "page": "https://battydev.com/gta6-map/place/thrillbilly-mud-club-rentals/",
+   "image": "https://battydev.com/gta6-map/place/thrillbilly-mud-club-rentals/map.jpg",
+   "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-926701ab"
+  },
+  {
+   "id": "game:standout-vehicles-33983cef",
+   "name": "Trippin' Picador",
+   "kind": "Standout vehicles",
+   "area": "Kelly County",
+   "x": -5160,
+   "y": 4094,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:standout-vehicles-33983cef",
+   "page": "https://battydev.com/gta6-map/place/trippin-picador/",
+   "image": "https://battydev.com/gta6-map/place/trippin-picador/map.jpg",
+   "vehicle": {
+    "name": "Trippin' Picador",
+    "class": "Fine Art",
+    "ratingsFor": "this car",
+    "ratings": {
+     "speed": 5.1,
+     "acceleration": 4.8,
+     "asphaltHandling": 3.4,
+     "offRoadHandling": 4.4,
+     "strength": 3
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-33983cef"
+  },
+  {
+   "id": "game:standout-vehicles-d884c93e",
+   "name": "Truth & Justice Caracara",
+   "kind": "Standout vehicles",
+   "area": "Port Gellhorn",
+   "x": -6475,
+   "y": 3558,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:standout-vehicles-d884c93e",
+   "page": "https://battydev.com/gta6-map/place/truth-justice-caracara/",
+   "image": "https://battydev.com/gta6-map/place/truth-justice-caracara/map.jpg",
+   "vehicle": {
+    "name": "Truth & Justice Caracara",
+    "class": "Patriot",
+    "ratingsFor": "this car",
+    "ratings": {
+     "speed": 5,
+     "acceleration": 6.1,
+     "asphaltHandling": 2.9,
+     "offRoadHandling": 8.4,
+     "strength": 6.3
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-d884c93e"
+  },
+  {
+   "id": "game:standout-vehicles-df76b8be",
+   "name": "Verdant Buccaneer",
+   "kind": "Standout vehicles",
+   "area": "Lummox County",
+   "x": -1383,
+   "y": 7119,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:standout-vehicles-df76b8be",
+   "page": "https://battydev.com/gta6-map/place/verdant-buccaneer/",
+   "image": "https://battydev.com/gta6-map/place/verdant-buccaneer/map.jpg",
+   "vehicle": {
+    "name": "Verdant Buccaneer",
+    "class": "Lowriders",
+    "ratingsFor": "this car",
+    "ratings": {
+     "speed": 5.7,
+     "acceleration": 6.3,
+     "asphaltHandling": 3.2,
+     "offRoadHandling": 4.5,
+     "strength": 3
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-df76b8be"
+  },
+  {
+   "id": "game:contact-cars-c398195f",
+   "name": "Wyman's Cars: Wyman's Scrapyard",
+   "kind": "Cars for Randy, Moses and Wyman",
+   "area": "Mariana County",
+   "x": -5973,
+   "y": -167,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:contact-cars-c398195f",
+   "page": "https://battydev.com/gta6-map/place/wymans-cars-wymans-scrapyard/",
+   "image": "https://battydev.com/gta6-map/place/wymans-cars-wymans-scrapyard/map.jpg",
+   "source": "https://gta6help.com/map/?place=game%3Acontact-cars-c398195f"
+  },
+  {
+   "id": "game:standout-vehicles-291008df",
+   "name": "Yesteryear Boomazoom",
+   "kind": "Standout vehicles",
+   "area": "Port Gellhorn",
+   "x": -6386,
+   "y": 2763,
+   "position": "Game files",
+   "lastChecked": "2026-11-30",
+   "map": "https://battydev.com/gta6-map/#p=game:standout-vehicles-291008df",
+   "page": "https://battydev.com/gta6-map/place/yesteryear-boomazoom/",
+   "image": "https://battydev.com/gta6-map/place/yesteryear-boomazoom/map.jpg",
+   "vehicle": {
+    "name": "Yesteryear Boomazoom",
+    "class": "Leonida Man",
+    "ratingsFor": "this car",
+    "ratings": {
+     "speed": 0.3,
+     "acceleration": 0.1,
+     "asphaltHandling": 0.3,
+     "offRoadHandling": 0.4,
+     "strength": 4
+    }
+   },
+   "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-291008df"
+  }
+ ]
+}

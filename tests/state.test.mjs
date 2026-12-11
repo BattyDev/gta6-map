@@ -45,7 +45,7 @@ test('data files are valid and consistent', () => {
   // Game metres: the world grid is -16384..16384 on both axes.
   const onMap = (x, y) => Math.abs(x) <= 16384 && Math.abs(y) <= 16384;
   for (const l of locs) {
-    assert.match(l.id, /^[a-z0-9]+(-[a-z0-9]+)*$/, 'kebab-case id: ' + l.id);
+    assert.match(l.id, /^(player:)?[a-z0-9]+(-[a-z0-9]+)*$/, 'kebab-case id: ' + l.id);
     assert.ok(!ids.has(l.id), 'duplicate id ' + l.id); ids.add(l.id);
     assert.ok(catIds.has(l.category), `${l.id}: unknown category ${l.category}`);
     assert.ok(onMap(l.x, l.y), `${l.id}: off the map`);

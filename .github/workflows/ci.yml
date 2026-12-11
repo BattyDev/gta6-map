@@ -1,0 +1,23 @@
+# Every push and pull request: unit and data tests, the plain pages are up to date, and the map
+# works end to end in a real browser.
+name: CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm test
+      - name: Plain pages match the data
+        run: node tools/build-pages.mjs --check
+      - name: Map works in a browser
+        run: |
+          npx playwright install --with-deps chromium
+          node tools/smoke.mjs

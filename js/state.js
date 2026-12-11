@@ -62,17 +62,46 @@ export function buildState(st) {
   return qs.toString().replace(/%2C/g, ',').replace(/%7C/g, '|').replace(/%3A/g, ':');
 }
 
-// Case-insensitive search over title, category, tags and notes; title hits first.
+// Within `max` edits (insert, delete, swap a letter)? Bounded, so it stays fast over 10,000 places.
+function near(a, b, max) {
+  if (Math.abs(a.length - b.length) > max) return false;
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i]; let best = i;
+    for (let j = 1; j <= b.length; j++) {
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (cur[j] < best) best = cur[j];
+    }
+    if (best > max) return false;
+    prev = cur;
+  }
+  return prev[b.length] <= max;
+}
+const fold = s => String(s || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+// Case- and accent-insensitive search over title, category, tags and notes. Exact title hits come
+// first, then other exact hits; near misses only when there are no exact hits ("toroz" finds
+// Toros; words of 4+ letters allow one typo, 8+ letters two).
 export function searchLocations(list, text) {
-  const t = String(text || '').trim().toLowerCase();
+  const t = fold(text).trim();
   if (!t) return list.slice();
   const words = t.split(/\s+/);
   const scored = [];
   for (const loc of list) {
-    const title = (loc.title || '').toLowerCase();
-    const hay = [title, loc.category, loc.region, ...(loc.tags || []), loc.note].join(' ').toLowerCase();
-    if (!words.every(w => hay.includes(w))) continue;
-    scored.push([words.every(w => title.includes(w)) ? 0 : 1, loc]);
+    const title = fold(loc.title);
+    const hay = fold([loc.title, loc.category, loc.subName, loc.region, ...(loc.tags || []), loc.note].join(' '));
+    let rank;
+    if (words.every(w => title.includes(w))) rank = 0;
+    else if (words.every(w => hay.includes(w))) rank = 1;
+    else {
+      const tokens = hay.split(/[^a-z0-9]+/).filter(Boolean);
+      const ok = words.every(w => hay.includes(w) || (w.length >= 4 && tokens.some(k => near(w, k, w.length >= 8 ? 2 : 1))));
+      if (!ok) continue;
+      rank = 2;
+    }
+    scored.push([rank, loc]);
   }
-  return scored.sort((a, b) => a[0] - b[0]).map(s => s[1]);
+  // Near misses only when nothing matched exactly: "donk" should not also list every "dock".
+  const exact = scored.some(s => s[0] < 2);
+  return scored.filter(s => !exact || s[0] < 2).sort((a, b) => a[0] - b[0]).map(s => s[1]);
 }

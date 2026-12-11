@@ -1,0 +1,35 @@
+{
+ "group": "wildlife",
+ "name": "Rare wildlife",
+ "count": 2,
+ "places": [
+  {
+   "id": "gta6help:albino-american-alligator",
+   "name": "Albino American Alligator",
+   "kind": "Rare animals",
+   "area": "Buckskin Swamp",
+   "x": -4068,
+   "y": 1492,
+   "position": "Approximate",
+   "lastChecked": "2026-12-07",
+   "map": "https://battydev.com/gta6-map/#p=gta6help:albino-american-alligator",
+   "page": "https://battydev.com/gta6-map/place/albino-american-alligator/",
+   "image": "https://battydev.com/gta6-map/place/albino-american-alligator/map.jpg",
+   "source": "https://gta6help.com/map/?place=gta6help%3Aalbino-american-alligator"
+  },
+  {
+   "id": "gta6help:unique-swamp-alligator",
+   "name": "Unique Swamp Alligator",
+   "kind": "Rare animals",
+   "area": "Buckskin Swamp",
+   "x": -3770,
+   "y": 1380,
+   "position": "Approximate",
+   "lastChecked": "2026-12-07",
+   "map": "https://battydev.com/gta6-map/#p=gta6help:unique-swamp-alligator",
+   "page": "https://battydev.com/gta6-map/place/unique-swamp-alligator/",
+   "image": "https://battydev.com/gta6-map/place/unique-swamp-alligator/map.jpg",
+   "source": "https://gta6help.com/map/?place=gta6help%3Aunique-swamp-alligator"
+  }
+ ]
+}

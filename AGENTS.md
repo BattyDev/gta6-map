@@ -11,3 +11,11 @@ For coding agents working in this repo. Agents *using* the live map should read 
 - Places from `data/leonida-pins.json` are linked by their stable `id` (`p=<id>`); never rewrite ids in a refresh.
 - Don't ship other Rockstar artwork, logos or map images unless the owner says they have the right to. Keep the "unofficial, not affiliated" notice.
 - Check your work: `npm test`, then `npm run serve` and `node tools/screenshot.mjs --base http://localhost:8080/ ...` and look at the PNG.
+
+## Plain pages and player reports (added 2026-12-11)
+- `js/places.js` is shared by the map, `tools/build-pages.mjs`, the guide and the tests: place list, verification labels, which places get static pages (`STATIC_GROUPS`), slugs, route order. Change it there, not in copies.
+- After any change under `data/`, run `node tools/build-pages.mjs` (and `--images` against a local server for new places). CI runs `--check`.
+- Player reports live in `data/locations.json` with ids `player:<slug>-<issue>` and `verification: "player_report"`. `tools/accept-issue.mjs` treats the issue body as untrusted: keep it in env vars, validate, write only JSON.
+- Search (`searchLocations` in `js/state.js`) uses near-miss matches only when nothing matches exactly.
+- Map pictures (`place/*/map.jpg`) show tiles and pins only, never the Rockstar card art (screenshot mode opens no popups).
+

@@ -62,6 +62,7 @@ kbd { display: inline-grid; place-items: center; min-width: 22px; height: 22px; 
 .empty { color: var(--muted); padding: 4px 14px; }
 .list-head h2 { margin-left: 0 !important; }
 .fineprint { color: #8c848b; font-size: 13px; margin-top: 14px; margin-bottom: 0; }
+.fineprint a { color: #d9d2d8; }
 
 /* Category icon: round with a white ring, sized by --s. */
 .blip { --s: 26px; width: var(--s); height: var(--s); flex: none; border-radius: 50%; display: grid; place-items: center;

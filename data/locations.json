@@ -1,1 +1,18 @@
-[]
+[
+  {
+    "id": "player:mud-crasher-rancher",
+    "title": "Mud Crasher Rancher",
+    "category": "vehicles",
+    "x": -6500,
+    "y": 4290,
+    "region": "Port Gellhorn, Kelly County",
+    "note": "1980s classic pickup (off-road), found in the garage of a house on the north waterfront of Port Gellhorn, just east of the Route 9 causeway. Spot matched from an in-game map screenshot.",
+    "tags": [
+      "Pickup",
+      "Off-road",
+      "Mud Crasher"
+    ],
+    "verification": "player_report",
+    "lastChecked": "2026-12-11"
+  }
+]

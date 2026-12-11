@@ -3,6 +3,22 @@
 Unofficial community map for GTA VI at https://battydev.com/gta6-map/
 Not affiliated with Rockstar Games. Data is community-submitted; say so when you cite it.
 
+## Fastest answers (no JavaScript needed)
+"Where is <car>?" fetch one small file and answer with its `map` link:
+  https://battydev.com/gta6-map/data/lookup/index.json   lists the groups:
+    vehicles.json (standout and contact cars, player reports), car-shops.json (mod shops,
+    Pay 'n' Spray, car washes), car-meets.json, wildlife.json (rare animals)
+  Each entry: { id, name, kind, area, x, y, position, lastChecked, map, page, image, vehicle?, source }
+    map    link that opens the place on the map (give this to the user)
+    page   a plain HTML page with every fact and source, readable without JavaScript
+    image  a ready-made map picture (JPEG, 960x600): map tiles and the pin only, safe to put in a guide
+  Browse them all: https://battydev.com/gta6-map/place/   Sitemap: https://battydev.com/gta6-map/sitemap.xml
+A printable guide or route from any of them (the address is the guide; open it and print to PDF):
+  https://battydev.com/gta6-map/guide/?set=vehicles&q=donk&route=1
+  https://battydev.com/gta6-map/guide/?ids=<id>,<id>,<id>&route=1&title=My%20car%20run
+  set=vehicles|car-shops|car-meets|wildlife, ids= exact places in order, q= filter, route=1 nearest-next order.
+For anything else (collectibles, landmarks, 10,000+ places), use the full data or the map API below.
+
 ## Coordinates
 GTA VI game-world metres: x grows east, y grows north (the same numbers as GTA6Help, GTADB and
 GTAVIMap). The base map is GTADB's Yanis v18 community reconstruction (tiles CC BY 4.0), so the
@@ -13,7 +29,8 @@ Zoom: 0 (whole state) .. 7. Useful zooms: 1 whole state, 3 a city, 5 a street (o
 - data/leonida-pins.json  10,255 places from the GTA6Help export (7 Dec 2026):
     { id, name, category, x, y, area, near, source, verification, lastChecked, mapUrl }
     verification: game_files (exact), external_dataset (GTADB landmarks),
-    screenshot_derived (about a city block), description_derived (neighbourhood only).
+    screenshot_derived (about a city block), description_derived (neighbourhood only),
+    player_report (a player's find through the map; not checked against the game files).
     Say which when you cite a position. `attribution` and `sources` hold the credit lines.
 - data/leonida-vehicles.json  vehicle ratings and mod shops, keyed by pin id:
     vehiclePins[pinId] -> vehicles[vehicleId]; shops[pinId]; upgradeObservations[].shopPinId
@@ -23,7 +40,8 @@ Zoom: 0 (whole state) .. 7. Useful zooms: 1 whole state, 3 a city, 5 a street (o
     vehicleSpawns[vehicleId], animalSightings[animalId] (search references, not exact spawns),
     williesLiveries[vehicleId] (stock-model examples), approaches[pinId], categoryGuides[category]
   Game imagery is (c) Rockstar Games; credit the creator and link the source when you show one.
-- data/locations.json   extra curated places: { id, title, category, x, y, region?, note?, tags?, source?, verified?, added? }
+- data/locations.json   curated places and player reports (ids start with player:):
+    { id, title, category, x, y, region?, note?, tags?, verification?, source?, lastChecked? }
 - data/categories.json  legend chips: vehicles, weapons, collectibles, events, spawns, shops, missions,
                         stunts, activities, crime, travel, landmarks, other. "from"/"fromGroups" say which
                         export categories each chip holds.

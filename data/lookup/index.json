@@ -1,0 +1,31 @@
+{
+ "site": "https://battydev.com/gta6-map/",
+ "updated": "2026-12-07",
+ "note": "Small lookup files for the car-related places. Each entry has its map link, its own page and, where captured, a map picture. Full data: data/leonida-pins.json.",
+ "groups": [
+  {
+   "id": "vehicles",
+   "name": "Vehicles",
+   "count": 87,
+   "url": "https://battydev.com/gta6-map/data/lookup/vehicles.json"
+  },
+  {
+   "id": "car-shops",
+   "name": "Mod shops, Pay ’n’ Spray and car washes",
+   "count": 39,
+   "url": "https://battydev.com/gta6-map/data/lookup/car-shops.json"
+  },
+  {
+   "id": "car-meets",
+   "name": "Car meets",
+   "count": 7,
+   "url": "https://battydev.com/gta6-map/data/lookup/car-meets.json"
+  },
+  {
+   "id": "wildlife",
+   "name": "Rare wildlife",
+   "count": 2,
+   "url": "https://battydev.com/gta6-map/data/lookup/wildlife.json"
+  }
+ ]
+}
