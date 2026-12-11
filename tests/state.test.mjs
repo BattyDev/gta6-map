@@ -74,3 +74,21 @@ test('stable ids with spaces, commas and colons survive a link', () => {
   assert.equal(parseState(buildState({ select: id })).select, id);
   assert.equal(buildState({ select: 'game:mod-shops-6effa1d1' }), 'p=game:mod-shops-6effa1d1');
 });
+
+test('card images resolve through the documented joins', () => {
+  const read = p => JSON.parse(readFileSync(new URL('../data/' + p, import.meta.url), 'utf8'));
+  const veh = read('leonida-vehicles.json'), media = read('leonida-media.json'), gp = read('leonida-gameplay-media.json');
+  const vid = pin => veh.vehiclePins[pin].vehicleId;
+  // Named standouts keep their own images, not the stock model's.
+  for (const pin of ['game:standout-vehicles-201c05fb', 'game:standout-vehicles-6903f608']) {
+    assert.match(media.vehicles[vid(pin)].imageUrl, new RegExp(vid(pin)));
+    assert.ok(gp.vehicleSpawns[vid(pin)]?.length, pin + ' has gameplay views');
+  }
+  assert.ok(!gp.williesLiveries[vid('game:standout-vehicles-201c05fb')] && gp.williesLiveries.toros, 'Charred Toros only has the stock Toros livery');
+  for (const pin of ['gta6help:unique-swamp-alligator', 'gta6help:albino-american-alligator']) {
+    const aid = media.animalPins[pin];
+    assert.ok(media.animals[aid]?.imageUrl && gp.animalSightings[aid]?.length, pin);
+  }
+  assert.ok(gp.approaches['game:garages-930e5970']?.length, 'Southside Storage approach');
+  for (const v of Object.values(veh.vehiclePins)) if (v.vehicleId && veh.vehicles[v.vehicleId]) assert.ok(media.vehicles[v.vehicleId], 'image for ' + v.vehicleId);
+});

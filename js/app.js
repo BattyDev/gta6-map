@@ -26,7 +26,7 @@ const toLL = (x, y) => L.latLng(y, x);
 const fromLL = ll => ({ x: Math.round(ll.lng), y: Math.round(ll.lat) });
 
 let readyResolve; const ready = new Promise(r => (readyResolve = r));
-let cfg, cats, catById, veh = null, pinData, locations = [], locById = new Map(), catCounts = {}, mine = [];
+let cfg, cats, catById, veh = null, media = null, gameplay = null, pinData, locations = [], locById = new Map(), catCounts = {}, mine = [];
 let state = parseState('');
 let map, baseLayer, markerLayer, dotRenderer, draftMarker = null, markerMode = null;
 const markers = new Map(); // key -> marker; keys are 'loc:<id>', 'pin:<i>', 'mine:<i>'
@@ -38,7 +38,13 @@ function loadMine(key = MINE_KEY) { try { return JSON.parse(localStorage.getItem
 function saveMine() { try { localStorage.setItem(MINE_KEY, JSON.stringify(mine)); } catch { /* private mode */ } }
 
 function catOf(id) { return catById[id] || catById.other; }
-function catVisible(id) { return !state.cats || state.cats.includes(id) || (!catById[id] && state.cats.includes('other')); }
+// Spoiler-free by default: with no cat= in the link nothing is shown until the visitor picks
+// categories. cat=all shows everything. A selected place, link pins and the visitor's own pins
+// always show, and a search looks everywhere, because the visitor asked for those.
+const allOn = () => !!state.cats?.includes('all');
+function catVisible(id) { const c = state.cats || []; return c.includes('all') || c.includes(id) || (!catById[id] && c.includes('other')); }
+const onCats = () => allOn() ? cats.map(c => c.id) : (state.cats || []).filter(id => catById[id]);
+function setCats(ids) { state.cats = !ids.length ? null : ids.length === cats.length ? ['all'] : ids; }
 const focusZoom = () => cfg.focusZoom ?? 5;
 
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 1800); }
@@ -116,10 +122,8 @@ function buildMap() {
   });
   map.getContainer().style.backgroundColor = oceanColor;
   map.attributionControl.setPrefix(false).addAttribution('Fan-made, unofficial. <a href="https://github.com/' + REPO + '">Source on GitHub</a>');
-  // Pin and vehicle data credits, from the export's own source list.
-  const credits = (pinData.sources || []).map(s => link(s.url, s.name) + (s.licence === 'CC BY 4.0' ? ' (CC BY 4.0)' : '')).filter(Boolean);
-  if (credits.length) map.attributionControl.addAttribution('Pins: ' + credits.join(', '));
-  if (veh?.sources?.vehicleMenu) map.attributionControl.addAttribution('Vehicles: ' + link(veh.sources.vehicleMenu, 'Leonidapedia'));
+  // The tile layer adds the GTADB / YANIS v18 CC BY 4.0 credit itself; the full list is in the credits sheet.
+  map.attributionControl.addAttribution('Pins: GTA6Help (CC BY 4.0), GTAVIMap, GTADB. Images &copy; Rockstar Games. <button type="button" data-open-credits>Sources &amp; Credits</button>');
   baseLayer = makeLeonidaTileLayer(L, cfg.tiles?.root ? { root: cfg.tiles.root } : {}).addTo(map);
   map.createPane('mask').style.zIndex = 250; // over the tiles, under every marker
   L.rectangle([[-16384, TILE_PANEL_X], [16384, 16384]], { pane: 'mask', stroke: false, fillColor: oceanColor, fillOpacity: 1, interactive: false }).addTo(map);
@@ -171,36 +175,116 @@ function statBars(r) {
     `<div class="stat"><span>${n}</span><i style="--v:${Math.max(0, Math.min(100, r[k] / scale * 100)).toFixed(0)}%"></i><b>${r[k].toFixed(1)}</b></div>`).join('') + '</div>';
 }
 
+// ---------- images ----------
+// Pictures are linked from where they were published, never copied. A host listed in map.json
+// images.embed is shown inline (lazy <img> inside popup HTML that is only built when the popup
+// opens); any other host, where the right to embed is unclear, becomes a credited link to the
+// original page. Every picture carries "(c) Rockstar Games", its publisher or recorder, and its
+// source link; a broken image turns into a source link (see the error listener in wire()).
+const hostOf = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
+const embeddable = u => (cfg.images?.embed || []).some(h => hostOf(u) === h || hostOf(u).endsWith('.' + h));
+const rights = by => `Game imagery &copy; Rockstar Games${by ? '. ' + esc(by) : ''}.`;
+
+function figure(url, { label, by, source, kind = 'shot', what = 'picture' }) {
+  const src = safeUrl(source) || safeUrl(url);
+  const cap = `<figcaption>${esc(label)}<small>${rights(by)}</small>${link(src, 'Original page')}</figcaption>`;
+  if (!safeUrl(url)) return src ? `<figure class="media media-${kind}"><a class="media-missing" href="${esc(src)}" target="_blank" rel="noopener noreferrer">No image here. Open the source</a>${cap}</figure>` : '';
+  if (!embeddable(url)) return `<figure class="media media-linked"><a class="media-link" href="${esc(src)}" target="_blank" rel="noopener noreferrer">View the ${esc(what)} on <b>${esc(hostOf(src))}</b></a>${cap}</figure>`;
+  return `<figure class="media media-${kind}"><img src="${esc(url)}" alt="${esc(label)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-source="${esc(src)}">${cap}</figure>`;
+}
+
+// Linked (not embedded) shots that share a page and credit collapse into one link: [ref, count].
+function dedupeLinked(shots) {
+  const out = [], seen = new Map();
+  for (const r of shots) {
+    if (embeddable(r.url)) { out.push([r, 1]); continue; }
+    const k = (r.sourceUrl || r.url) + '|' + (r.credit || '');
+    if (seen.has(k)) seen.get(k)[1]++; else { const e = [r, 1]; seen.set(k, e); out.push(e); }
+  }
+  return out;
+}
+
+// Gameplay references: images as pictures (or links, per the embed policy), clips and pages as links.
+function refsHtml(list, label, note = '') {
+  if (!list?.length) return '';
+  const shots = list.filter(r => r.type === 'image' && safeUrl(r.url));
+  const inline = shots.filter(r => embeddable(r.url)).length;
+  const links = list.filter(r => r.type !== 'image' && safeUrl(r.url)).map(r => {
+    const orig = safeUrl(r.sourceUrl) && r.sourceUrl !== r.url ? ` ${link(r.sourceUrl, 'Original page')}` : '';
+    return `${link(r.url, r.type === 'video' ? 'Video clip' : 'Source page')}${r.credit ? ` by ${esc(r.credit)}` : ''}${orig}`;
+  });
+  const evidence = r => r.evidence ? r.evidence.replace(/_/g, ' ').replace(/^./, c => c.toUpperCase()) : label;
+  return `<div class="scope">${esc(label)}</div>${note ? `<p class="note">${esc(note)}</p>` : ''}`
+    + (shots.length ? `<div class="gallery${inline > 1 ? ' two' : ''}">${dedupeLinked(shots).map(([r, n]) => figure(r.url, { label: evidence(r), by: r.credit ? 'Captured by ' + r.credit : '', source: r.sourceUrl, what: n > 1 ? `${n} screenshots` : 'screenshot' })).join('')}</div>` : '')
+    + (links.length ? `<p class="links">${links.join('<br>')}<small>${rights('')}</small></p>` : '');
+}
+
+const catalogBy = 'Published by LeonidaPedia';
+
+// Willie's Mystery Paint Job, finished, by exact vehicle id; else the stock model's example, labelled as such.
+function willieHtml(vehicleId, baseId) {
+  const lib = gameplay?.williesLiveries || {};
+  const exact = lib[vehicleId], base = !exact && baseId && lib[baseId];
+  if (!exact && !base) return '';
+  const w = veh?.williesCreations, shop = w && locById.get(w.shopPinId);
+  const name = vehicleName(exact ? vehicleId : baseId);
+  return `<div class="card willie">${refsHtml(exact || base, exact ? `Willie's Mystery Paint Job, finished on the ${name}` : `Willie's Mystery Paint Job on a stock ${name}`,
+    exact ? '' : 'A base-model example: this exact car may not be eligible, and every paint job is a surprise.')}
+    ${shop ? `<p class="links"><button type="button" class="textlink" data-act="goto" data-id="${esc(shop.id)}">${esc(shop.title)}</button></p>` : ''}</div>`;
+}
+
 function vehicleCard(id) {
   const vp = veh?.vehiclePins?.[id]; if (!vp) return '';
   const v = vp.vehicleId && veh.vehicles?.[vp.vehicleId];
   const out = ['<div class="card">'];
+  // Catalog card: the exact id's own image (a named standout shows its variant). Base-model ids, or a
+  // standout without its own image, are labelled as base-model references.
+  const isBase = vp.statScope === 'base_model_reference';
+  const own = media?.vehicles?.[vp.vehicleId], baseImg = !own && v?.baseVehicleId && media?.vehicles?.[v.baseVehicleId];
+  const img = own || baseImg;
+  if (img) out.push(figure(img.imageUrl, { kind: 'card', label: isBase || baseImg ? `Base-model reference: ${img.name}` : `Menu card: ${img.name}`, by: catalogBy, what: 'catalog card', source: img.sourceUrl }));
   if (v) {
     out.push(`<h4>${esc(v.name)}${v.class ? `<small>${esc(v.class)}</small>` : ''}</h4>`);
     if (v.ratings) {
       const base = v.baseVehicleId && veh.vehicles[v.baseVehicleId];
-      out.push(`<div class="scope">${vp.statScope === 'standout_preset' ? 'Menu ratings for this exact car' : `Menu ratings for the base ${esc(base?.name || 'model')}, for reference`}</div>`, statBars(v.ratings));
+      out.push(`<div class="scope">${vp.statScope === 'standout_preset' ? 'Menu ratings for this exact car' : `Menu ratings for the base ${esc(base?.name || 'model')}, for reference`}</div>`, statBars(v.ratings), `<p class="credit-line">Ratings: ${link(veh.sources?.vehicleMenu, 'LeonidaPedia')} vehicle-menu data${veh.sources?.vehicleMenuBuild ? `, game build ${esc(veh.sources.vehicleMenuBuild)}` : ''}.</p>`);
     }
   }
   if (vp.appearance) out.push(`<p>${esc(vp.appearance)}</p>`);
   if (vp.locationDetail) out.push(`<p>Found at ${esc(vp.locationDetail)}.</p>`);
   if (vp.unlock) out.push(`<p>Unlock: ${esc(vp.unlock)}</p>`);
   if (Number.isFinite(vp.registrationPrice)) out.push(`<p>Registration ${money(vp.registrationPrice)}</p>`);
-  // Willie's Mystery Paint Job previews exist per base model; the exact standout's eligibility can differ.
-  const w = veh.williesCreations, baseId = v?.baseVehicleId || vp.vehicleId;
-  const pv = (w?.previews || []).filter(p => p.vehicleId === baseId && safeUrl(p.mediaUrl));
-  if (pv.length) {
-    const wshop = locById.get(w.shopPinId);
-    out.push(`<p class="links">${esc(w.name || "Willie's paint")}: ${pv.map(p => link(p.mediaUrl, 'example on a base ' + vehicleName(p.vehicleId))).join(' ')}
-      ${wshop ? `<button type="button" class="textlink" data-act="goto" data-id="${esc(wshop.id)}">${esc(wshop.title)}</button>` : ''}
-      <small>A base-model example; this exact car may not be eligible.</small></p>`);
-  }
-  const links = [link(vp.mediaUrl, 'Photos'), link(vp.sourceUrl, 'Vehicle source')].filter(Boolean);
+  // Gameplay views by exact vehicle id only, so a named standout never borrows another car's shots.
+  out.push(refsHtml(gameplay?.vehicleSpawns?.[vp.vehicleId], 'Where it turns up'));
+  const links = [link(vp.mediaUrl, 'Photos'), vp.sourceUrl ? `${link(vp.sourceUrl, 'Source')} <small>${esc(hostOf(vp.sourceUrl))}</small>` : ''].filter(Boolean);
   const shop = vp.dedicatedShopPinId && locById.get(vp.dedicatedShopPinId);
   if (shop) links.unshift(`<button type="button" class="textlink" data-act="goto" data-id="${esc(shop.id)}" data-vehicle="${esc(vp.vehicleId || '')}">Its mod shop: ${esc(shop.title)}</button>`);
   if (links.length) out.push(`<p class="links">${links.join(' ')}</p>`);
-  out.push('</div>');
+  out.push('</div>', willieHtml(vp.vehicleId, v?.baseVehicleId));
   return out.join('');
+}
+
+// Wildlife pins: catalog card plus sightings, which are search references for the area.
+function animalCard(id) {
+  const aid = media?.animalPins?.[id], a = aid && media.animals?.[aid]; if (!a) return '';
+  return `<div class="card">${figure(a.imageUrl, { kind: 'card', label: `Wildlife card: ${a.name}`, by: catalogBy, what: 'catalog card', source: a.sourceUrl })}
+    ${refsHtml(gameplay?.animalSightings?.[aid], 'Sightings', 'Search references: it can spawn anywhere in this area, not only at this pin.')}</div>`;
+}
+
+function weaponCard(id) {
+  const wid = media?.weaponPins?.[id], w = wid && media.weapons?.[wid]; if (!w) return '';
+  return `<div class="card">${figure(w.imageUrl, { kind: 'card', label: `Weapon card: ${w.name}`, by: catalogBy, what: 'catalog card', source: w.sourceUrl })}</div>`;
+}
+
+// Any place: its location screenshot, an approach reference, and a guide for its whole category.
+function placeMedia(item) {
+  const photo = media?.pinPhotos?.[item.id];
+  const out = [];
+  if (photo) out.push(figure(photo.imageUrl, { label: 'Location screenshot', by: 'Published by GTA6Help', source: photo.sourceUrl, what: 'screenshot' }));
+  out.push(refsHtml(gameplay?.approaches?.[item.id], 'How to get there'));
+  out.push(refsHtml(gameplay?.categoryGuides?.[item.sub], `Guide to all ${(item.subName || 'of these').toLowerCase()}`));
+  const html = out.join('');
+  return html ? `<div class="card">${html}</div>` : '';
 }
 
 function shopCard(id) {
@@ -218,17 +302,20 @@ function shopCard(id) {
     for (const o of obs) {
       const delta = Object.entries(o.ratingDelta || {}).map(([k, d]) => `${d > 0 ? '+' : ''}${d} ${(RATINGS.find(r => r[0] === k)?.[1] || k).toLowerCase()}`).join(', ');
       const price = Number.isFinite(o.observedPrice) ? money(o.observedPrice) + (o.listedPrice && o.listedPrice !== o.observedPrice ? ` (listed ${money(o.listedPrice)})` : '') : '';
-      out.push(`<li><b>${esc(o.name)}</b> on the ${esc(vehicleName(o.vehicleId))}${price ? ', ' + price : ''}${delta ? `<br><small>${esc(delta)}${o.menu ? ', ' + esc(o.menu) : ''}</small>` : ''} ${link(o.videoUrl, 'Video')}</li>`);
+      out.push(`<li><b>${esc(o.name)}</b> on the ${esc(vehicleName(o.vehicleId))}${price ? ', ' + price : ''}${delta ? `<br><small>${esc(delta)}${o.menu ? ', ' + esc(o.menu) : ''}</small>` : ''} ${link(o.videoUrl, 'Video')} ${link(o.sourceUrl, 'Source')}</li>`);
     }
     out.push('</ul>');
   }
   const w = veh.williesCreations;
   if (w && w.shopPinId === id) {
-    out.push(`<p><b>${esc(w.name)}</b>${w.menu ? ` in ${esc(w.menu)}` : ''}${Number.isFinite(w.listedPrice) ? `, ${money(w.listedPrice)} before discounts` : ''}, Ultimate Edition. ${w.revealedAfterPurchase ? 'The paint is revealed after you buy it.' : ''} ${link(w.showcaseUrl, 'Showcase')}</p>`);
-    const pv = (w.previews || []).map(p => link(p.mediaUrl, vehicleName(p.vehicleId))).filter(Boolean);
-    if (pv.length) out.push(`<p class="links">Base-model examples: ${pv.join(' ')}</p>`);
+    out.push(`<p><b>${esc(w.name)}</b>${w.menu ? ` in ${esc(w.menu)}` : ''}${Number.isFinite(w.listedPrice) ? `, ${money(w.listedPrice)} before discounts` : ''}, Ultimate Edition. ${w.revealedAfterPurchase ? 'The paint is revealed after you buy it.' : ''} ${link(w.showcaseUrl, 'Showcase')} ${link(veh.sources?.ultimateEdition, 'Ultimate Edition')} ${link(veh.sources?.williesGuide, "Willie's guide")}</p>`);
+    // Finished liveries, each shown on the stock model it was captured on.
+    for (const [vid, list] of Object.entries(gameplay?.williesLiveries || {})) out.push(refsHtml(list, `Finished on a stock ${vehicleName(vid)}`));
+    out.push(refsHtml(gameplay?.williesGallery, 'More liveries'));
+    if (!gameplay) { const pv = (w.previews || []).map(p => link(p.mediaUrl, vehicleName(p.vehicleId))).filter(Boolean); if (pv.length) out.push(`<p class="links">Base-model examples: ${pv.join(' ')}</p>`); }
   }
-  if (safeUrl(s.partsFinderUrl)) out.push(`<p class="links">${link(s.partsFinderUrl, 'Parts finder')}</p>`);
+  if (safeUrl(s.partsFinderUrl)) out.push(`<p class="links">${link(s.partsFinderUrl, 'Parts finder')} <small>External, by GTA 6 Cars</small></p>`);
+  out.push(`<p class="credit-line">Shop details: ${link(veh.sources?.shopGuide, 'Guías GTA 6')} and ${link(veh.sources?.menus, 'NiaMeowDB')}; each upgrade links its own source.</p>`);
   out.push('</div>');
   return out.join('');
 }
@@ -239,7 +326,7 @@ function popupHtml(item, kind, idx) {
   const v = kind === 'loc' && VERIFY[item.verification];
   const badge = kind === 'loc' ? (v ? `<span class="tag ${v[1]}" title="${esc(v[2])}">${esc(v[0])}</span>` : item.verified ? '<span class="tag tag-verified">Verified</span>' : '')
     : kind === 'pin' ? '<span class="tag tag-link">Shared</span>' : '<span class="tag tag-mine">My pin</span>';
-  const cards = kind === 'loc' ? vehicleCard(item.id) + shopCard(item.id) : '';
+  const cards = kind === 'loc' ? vehicleCard(item.id) + animalCard(item.id) + weaponCard(item.id) + shopCard(item.id) + placeMedia(item) : '';
   const src = item.source ? `<p class="links">${link(item.source, item.origin ? 'Open the source pin' : 'Where this came from')}${item.lastChecked ? ` <small>Source checked ${esc(item.lastChecked)}</small>` : ''}${v && v[1] === 'tag-approx' ? ` <small>${esc(v[2])}</small>` : ''}</p>` : '';
   return `<div class="pop"><h3>${esc(item.title || 'Dropped pin')}${badge}</h3><div class="meta">${meta}</div>
     ${item.note ? `<p>${esc(item.note)}</p>` : ''}${cards}${src}
@@ -261,9 +348,11 @@ function itemFor(kind, idx) {
 function wantedMarkers() {
   const b = map.getBounds().pad(0.25), want = new Map();
   let locCount = 0;
-  for (const l of locations) if (catVisible(l.category) && b.contains(toLL(l.x, l.y))) { want.set('loc:' + l.id, ['loc', l, l.id]); locCount++; }
-  mine.forEach((p, i) => catVisible(p.category) && want.set('mine:' + i, ['mine', p, i]));
-  state.pins.forEach((p, i) => catVisible(p.cat) && want.set('pin:' + i, ['pin', { ...p, category: p.cat }, i]));
+  if (state.cats) for (const l of locations) if (catVisible(l.category) && b.contains(toLL(l.x, l.y))) { want.set('loc:' + l.id, ['loc', l, l.id]); locCount++; }
+  const sel = state.select && locById.get(state.select);
+  if (sel && !want.has('loc:' + sel.id)) { want.set('loc:' + sel.id, ['loc', sel, sel.id]); locCount++; }
+  mine.forEach((p, i) => want.set('mine:' + i, ['mine', p, i]));
+  state.pins.forEach((p, i) => want.set('pin:' + i, ['pin', { ...p, category: p.cat }, i]));
   return { want, locCount };
 }
 
@@ -273,7 +362,7 @@ function makeMarker(kind, item, idx, mode) {
   const m = kind === 'loc' && mode !== 'blip' && !sel
     ? L.circleMarker(toLL(item.x, item.y), { renderer: dotRenderer, radius: mode === 'dot-far' ? 2.75 : 4.5, color: '#08060a', weight: 1, opacity: 0.8, fillColor: c.color, fillOpacity: 0.95 })
     : L.marker(toLL(item.x, item.y), { icon: pinIcon(item.category, (kind === 'pin' ? 'link-pin' : '') + (sel ? ' is-selected' : '')), title: item.title || 'Pin', riseOnHover: true, zIndexOffset: sel ? 1000 : kind === 'loc' ? 0 : 500 });
-  m.bindPopup(() => popupHtml(item, kind, idx), { maxWidth: 320, maxHeight: 440 }).addTo(markerLayer);
+  m.bindPopup(() => popupHtml(item, kind, idx), { maxWidth: 320, maxHeight: 440, autoPanPaddingTopLeft: L.point(10, 80), autoPanPaddingBottomRight: L.point(10, 70) }).addTo(markerLayer);
   m.on('popupopen', e => e.popup.getElement().style.setProperty('--c', c.color));
   if (kind === 'loc') m.on('click', () => { shopVehicle = null; state.select = idx; writeHashSoon(); renderList(); });
   return m;
@@ -298,7 +387,8 @@ function syncMarkers(rebuild = false) {
 // so a tall vehicle card scrolls instead of running off the top of the screen.
 function openPopupInPlace(m, autoPan = false) {
   const o = m.getPopup().options;
-  o.maxHeight = Math.max(160, Math.min(440, map.latLngToContainerPoint(m.getLatLng()).y - 150));
+  // Phones may pan (autoPan), so give the card most of the screen; otherwise fit the room above the pin.
+  o.maxHeight = autoPan ? Math.max(240, Math.min(520, innerHeight - 220)) : Math.max(160, Math.min(440, map.latLngToContainerPoint(m.getLatLng()).y - 150));
   o.autoPan = autoPan; m.openPopup(); o.autoPan = true;
 }
 const renderMarkers = () => syncMarkers(true);
@@ -321,11 +411,11 @@ function renderList() {
   if (q) locs = searchLocations(locations, state.q);
   else {
     const b = map.getBounds(), c = fromLL(map.getCenter());
-    locs = locations.filter(l => catVisible(l.category) && b.contains(toLL(l.x, l.y)))
+    locs = locations.filter(l => (catVisible(l.category) || l.id === state.select) && b.contains(toLL(l.x, l.y)))
       .sort((a, z) => ((a.x - c.x) ** 2 + (a.y - c.y) ** 2) - ((z.x - c.x) ** 2 + (z.y - c.y) ** 2));
   }
   locs.forEach(l => push(l, 'loc', l.id, l.zone || ''));
-  const shown = rows.filter(r => catVisible(r.item.category) && (r.kind === 'loc' || !q || [r.item.title, r.item.note].join(' ').toLowerCase().includes(q)));
+  const shown = rows.filter(r => r.kind === 'loc' || !q || [r.item.title, r.item.note].join(' ').toLowerCase().includes(q));
   $('#list-count').textContent = `${shown.length.toLocaleString('en-US')} place${shown.length === 1 ? '' : 's'}${q ? '' : ' in view'}`;
   $('#clear-link-pins').hidden = !state.pins.length;
   const more = shown.length > LIST_LIMIT ? `<li class="empty">Showing the first ${LIST_LIMIT}. ${q ? 'Add a word or turn off categories to narrow it.' : 'Zoom in, search or turn off categories to narrow it.'}</li>` : '';
@@ -335,7 +425,14 @@ function renderList() {
     const kind = (r.item.subName || c.name).toLowerCase();
     return `<li><button type="button" class="${sel}" data-kind="${r.kind}" data-idx="${esc(r.idx)}" >${blipHtml(c, r.kind === 'pin' ? 'link-pin' : '')}
       <span><b>${esc(r.item.title || 'Dropped pin')}</b><small>${esc(r.label ? r.label + ', ' + kind : kind)}</small></span></button></li>`;
-  }).join('') + more : `<li class="empty">${q ? 'Nothing matches.' : 'Nothing logged in view. Click where you found something to set a waypoint, then send the link or submit it.'}</li>`;
+  }).join('') + more : `<li class="empty">${q ? 'Nothing matches.' : !state.cats ? 'Spoiler-free: nothing is shown yet. Pick categories above, or search for one thing.' : 'Nothing logged in view. Click where you found something to set a waypoint, then send the link or submit it.'}</li>`;
+  renderSpoilerNote();
+}
+
+// The first-visit note: the map starts empty on purpose, so say so and offer the filters.
+function renderSpoilerNote() {
+  const show = !state.cats && !state.select && !state.pins.length && !state.q && !state.shot && !mine.length;
+  $('#spoiler-note').hidden = !show;
 }
 
 function renderCaption() {
@@ -392,7 +489,6 @@ function submitUrl(item) {
 function goToLoc(id) {
   const l = locById.get(id); if (!l) return;
   state.select = id;
-  if (!catVisible(l.category)) state.cats = [...state.cats, l.category];
   map.closePopup();
   map.flyTo(toLL(l.x, l.y), Math.max(map.getZoom(), focusZoom()), { duration: 0.6 });
   map.once('moveend', () => { renderChips(); renderMarkers(); renderList(); const m = markers.get('loc:' + id); if (m) openPopupInPlace(m); });
@@ -404,12 +500,17 @@ function wire() {
   $('#toggle-panel').onclick = () => { $('#panel').classList.toggle('is-hidden'); map.invalidateSize(); };
   if (matchMedia('(max-width: 760px)').matches) $('#panel').classList.add('is-hidden');
   $('#search').oninput = e => { state.q = e.target.value; renderList(); writeHashSoon(); };
+  const setAll = on => { setCats(on ? cats.map(c => c.id) : []); renderChips(); renderMarkers(); renderList(); writeHash(); };
+  $('#cats-all').onclick = () => setAll(true);
+  $('#cats-none').onclick = () => setAll(false);
+  $('#spoiler-pick').onclick = () => { $('#panel').classList.remove('is-hidden'); map.invalidateSize(); $('#chips .chip')?.focus(); };
+  $('#spoiler-all').onclick = () => setAll(true);
   $('#clear-link-pins').onclick = () => { state.pins = []; renderChips(); renderMarkers(); renderList(); writeHash(); };
   $('#chips').onclick = e => {
     const b = e.target.closest('.chip'); if (!b) return;
-    const id = b.dataset.cat, on = new Set(state.cats || cats.map(c => c.id));
+    const id = b.dataset.cat, on = new Set(onCats());
     if (e.shiftKey || e.altKey) { on.clear(); on.add(id); } else on.has(id) ? on.delete(id) : on.add(id);
-    state.cats = on.size === cats.length ? null : [...on];
+    setCats([...on]);
     renderChips(); renderMarkers(); renderList(); writeHash();
   };
   $('#list').onclick = e => {
@@ -422,6 +523,16 @@ function wire() {
     }
     if (matchMedia('(max-width: 760px)').matches) $('#panel').classList.add('is-hidden');
   };
+  // A card image that fails to load becomes a link to where it came from.
+  document.addEventListener('error', e => {
+    const img = e.target;
+    if (img.tagName !== 'IMG' || !img.closest('figure.media')) return;
+    const a = document.createElement('a');
+    a.className = 'media-missing'; a.target = '_blank'; a.rel = 'noopener noreferrer';
+    a.href = safeUrl(img.dataset.source) || '#'; a.textContent = "Image didn't load. Open the source";
+    img.replaceWith(a);
+  }, true);
+  document.addEventListener('click', e => { if (e.target.closest('[data-open-credits]')) { e.preventDefault(); $('#credits').showModal(); } });
   document.addEventListener('submit', e => {
     if (e.target.id !== 'draft') return;
     e.preventDefault();
@@ -452,6 +563,7 @@ function wire() {
     const k = e.key.toLowerCase();
     if (k === 'c') $('#share-view').click();
     else if (k === 'l') $('#toggle-panel').click();
+    else if (k === 'i') $('#credits').open ? $('#credits').close() : $('#credits').showModal();
     else if (k === '+' || k === '=') map.zoomIn();
     else if (k === '-') map.zoomOut();
     else if (k === 'escape') map.closePopup();
@@ -485,7 +597,14 @@ function exposeApi() {
   window.LeonidaMap = {
     version: 2, ready,
     locations: () => locations.map(pub),
-    location: id => { const l = locById.get(id); return l ? { ...pub(l), vehicle: veh?.vehiclePins?.[id] || null, shop: veh?.shops?.[id] || null } : null; },
+    location: id => {
+      const l = locById.get(id); if (!l) return null;
+      const vid = veh?.vehiclePins?.[id]?.vehicleId, aid = media?.animalPins?.[id];
+      return { ...pub(l), vehicle: veh?.vehiclePins?.[id] || null, shop: veh?.shops?.[id] || null,
+        images: { vehicle: vid ? media?.vehicles?.[vid] || null : null, vehicleViews: vid ? gameplay?.vehicleSpawns?.[vid] || [] : [],
+          animal: aid ? media?.animals?.[aid] || null : null, sightings: aid ? gameplay?.animalSightings?.[aid] || [] : [],
+          photo: media?.pinPhotos?.[id] || null, approaches: gameplay?.approaches?.[id] || [] } };
+    },
     categories: () => cats.map(c => ({ id: c.id, name: c.name, count: catCounts[c.id] || 0 })),
     regions: () => [], // hand-placed district labels were retired with the stand-in map
     search: text => searchLocations(locations, text).map(pub),
@@ -496,7 +615,7 @@ function exposeApi() {
     select: (id, z = focusZoom()) => { const l = locById.get(id); if (!l) throw new Error('Unknown location id: ' + id); return view({ ...state, select: id, view: { x: l.x, y: l.y, z } }); },
     addPin: pin => { addPin(pin); return idle(); },
     clearPins: () => view({ ...state, pins: [] }),
-    setCategories: ids => view({ ...state, cats: ids && ids.length ? ids : null }),
+    setCategories: ids => view({ ...state, cats: ids && ids.length ? ids : null }), // [] or null: spoiler-free; ['all']: everything
     setShot: on => view({ ...state, shot: !!on }),
     setState: st => view(parseState(typeof st === 'string' ? st : buildState(st))),
     idle,
@@ -506,7 +625,10 @@ function exposeApi() {
 async function main() {
   let curated;
   [cfg, cats, curated] = await Promise.all([loadJson('data/map.json'), loadJson('data/categories.json'), loadJson('data/locations.json')]);
-  [pinData, veh] = await Promise.all([loadJson(cfg.pins), cfg.vehicles ? loadJson(cfg.vehicles).catch(e => { console.warn(e); return null; }) : null]);
+  const optional = path => (path ? loadJson(path).catch(e => { console.warn(e); return null; }) : null);
+  // Card images are only needed once a popup opens, so their indexes load after the map is up.
+  const mediaReady = Promise.all([optional(cfg.media), optional(cfg.gameplay)]);
+  [pinData, veh] = await Promise.all([loadJson(cfg.pins), optional(cfg.vehicles)]);
   catById = Object.fromEntries(cats.map(c => [c.id, c]));
   buildLocations(curated);
   mine = loadMine();
@@ -519,6 +641,7 @@ async function main() {
   buildMap(); wire(); exposeApi();
   applyState(parseState(location.hash || location.search));
   await idle();
+  [media, gameplay] = await mediaReady;
   document.documentElement.dataset.ready = '1'; // lets screenshot tools wait on a selector
   readyResolve(window.LeonidaMap);
 }
