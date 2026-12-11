@@ -4,19 +4,28 @@ Unofficial community map for GTA VI at https://battydev.com/gta6-map/
 Not affiliated with Rockstar Games. Data is community-submitted; say so when you cite it.
 
 ## Coordinates
-"Map units": x grows to the right, y grows downward, both 0..8192 (see data/map.json
-for the live width/height). Zoom: -4 (whole map) .. 2 (close). 0 = one map unit per pixel.
-Useful zooms: -3 whole state, -1 a city, 0 a neighbourhood, 1 a street.
+GTA VI game-world metres: x grows east, y grows north (the same numbers as GTA6Help, GTADB and
+GTAVIMap). The base map is GTADB's Yanis v18 community reconstruction (tiles CC BY 4.0), so the
+imagery can differ slightly from the shipped game; the coordinates do not depend on it.
+Zoom: 0 (whole state) .. 7. Useful zooms: 1 whole state, 3 a city, 5 a street (one pixel per metre).
 
 ## Data (plain JSON, fetch directly)
-- data/locations.json   curated, reviewed places:
-    { id, title, category, x, y, region?, note?, tags?, source?, verified?, added? }
-- data/categories.json  category ids: vehicles, weapons, collectibles, events, spawns, shops, missions, other
-- data/map.json         base map size, zoom range and named regions with x/y
+- data/leonida-pins.json  10,255 places from the GTA6Help export (7 Dec 2026):
+    { id, name, category, x, y, area, near, source, verification, lastChecked, mapUrl }
+    verification: game_files (exact), external_dataset (GTADB landmarks),
+    screenshot_derived (about a city block), description_derived (neighbourhood only).
+    Say which when you cite a position. `attribution` and `sources` hold the credit lines.
+- data/leonida-vehicles.json  vehicle ratings and mod shops, keyed by pin id:
+    vehiclePins[pinId] -> vehicles[vehicleId]; shops[pinId]; upgradeObservations[].shopPinId
+- data/locations.json   extra curated places: { id, title, category, x, y, region?, note?, tags?, source?, verified?, added? }
+- data/categories.json  legend chips: vehicles, weapons, collectibles, events, spawns, shops, missions,
+                        stunts, activities, crime, travel, landmarks, other. "from"/"fromGroups" say which
+                        export categories each chip holds.
+- data/map.json         zoom range and tile settings
 
 ## Link grammar (everything after #, joined with &)
-  v=x,y,z                 centre and zoom             v=5650,5900,0
-  p=<id>                  open a curated location     p=vice-beach-banshee
+  v=x,y,z                 centre and zoom             v=1946,649,5
+  p=<id>                  open a place by its id      p=game:standout-vehicles-1515dede
   pin=x,y|Title|cat|Note  a pin carried in the link; repeat for more (max 25)
   cat=a,b                 only show these categories
   q=text                  pre-fill the search
@@ -25,9 +34,11 @@ URL-encode each value (spaces as %20). Pipes and commas may be left literal.
 
 Examples
   A spot someone found a car:
-    https://battydev.com/gta6-map/#v=5650,5900,0&pin=5650,5900|Red%20sports%20car|vehicles|Parked%20behind%20the%20diner%20at%20night
+    https://battydev.com/gta6-map/#v=1946,649,5&pin=1946,649|Red%20sports%20car|vehicles|Parked%20behind%20the%20hotel%20at%20night
+  A known place (Smuggler Caracara, Port Gellhorn):
+    https://battydev.com/gta6-map/#p=game:standout-vehicles-1515dede
   Only events, whole map:
-    https://battydev.com/gta6-map/#v=4096,4096,-3&cat=events
+    https://battydev.com/gta6-map/#v=-3600,1100,1&cat=events
   A clean picture for a reply:
     https://battydev.com/gta6-map/#p=<id>&shot=1
 
@@ -39,23 +50,24 @@ Option A, any headless browser: open a link with shot=1, wait for the selector
 html[data-ready="1"], then call `await window.LeonidaMap.idle()` and capture the viewport.
 
 Option B, this repo's script (needs Node 18+ and Playwright):
-  node tools/screenshot.mjs --at 5650,5900 --zoom 0 --pin "5650,5900|Car|vehicles" -o car.png
+  node tools/screenshot.mjs --at 1946,649 --zoom 5 --pin "1946,649|Car|vehicles" -o car.png
   node tools/screenshot.mjs --select <id> -o spot.png
   node tools/screenshot.mjs --url "<any map link>" -o out.png
 It prints JSON with the PNG path and the share link.
 
 ## In-page JS API (window.LeonidaMap, after `await window.LeonidaMap.ready`)
-  locations()            curated places, each with a ready-made share `url`
-  categories(), regions()
-  search(text)           curated places matching every word, title hits first
-  goTo(x, y, z?)         -> Promise, resolves when drawn
+  locations()            every place: { id, title, category, kind, x, y, region, verification, source, url }
+  location(id)           one place, plus its vehicle or mod-shop record when it has one
+  categories()           legend chips with counts; regions() is always [] (no hand-placed labels)
+  search(text)           places matching every word, title hits first
+  goTo(x, y, z = 5)      -> Promise, resolves when drawn
   select(id, z?)         -> Promise
   addPin({x, y, title, category, note}) -> Promise
   clearPins(), setCategories([ids] | null), setShot(bool), setState(hashString | stateObject)
   getState(), shareUrl(), urlFor({view:{x,y,z}, select, pins:[{x,y,title,cat,note}], cats, q, shot})
-  idle()                 resolves once the view and base image have settled
+  idle()                 resolves once the view has settled and visible tiles have loaded
 
 ## Adding a place to the curated list
 Open an issue with the "New location" form on github.com/BattyDev/gta6-map, or a pull request
-that appends an entry to data/locations.json (keep ids kebab-case and unique; never reuse or rename one,
+that appends an entry (game metres) to data/locations.json (keep ids kebab-case and unique; never reuse or rename one,
 old links point at them).

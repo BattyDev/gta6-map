@@ -5,9 +5,9 @@
 // page and GitHub Pages never sees the parameters. A ?query works too, for
 // tools that strip hashes.
 //
-//   v=x,y,z            view centre in map units (x right, y down) and zoom
-//   p=<id>             select a curated location from data/locations.json
-//   pin=x,y|Title|cat|Note   a pin carried by the link itself; repeatable
+//   v=x,y,z            view centre in GTA VI game metres (x east, y north) and zoom (0..7)
+//   p=<id>             select a place by its stable id (data/leonida-pins.json or data/locations.json)
+//   pin=x,y|Title|cat|Note   a pin carried by the link itself, game metres; repeatable
 //   cat=a,b            only show these categories
 //   q=text             search box text
 //   shot=1             screenshot mode: no panels, caption bar only
@@ -58,8 +58,8 @@ export function buildState(st) {
   if (st.cats) qs.set('cat', st.cats.join(','));
   if (st.q) qs.set('q', st.q);
   if (st.shot) qs.set('shot', '1');
-  // URLSearchParams escapes commas and pipes; put them back so links stay readable.
-  return qs.toString().replace(/%2C/g, ',').replace(/%7C/g, '|');
+  // URLSearchParams escapes commas, pipes and colons (place ids use them); put them back so links stay readable.
+  return qs.toString().replace(/%2C/g, ',').replace(/%7C/g, '|').replace(/%3A/g, ':');
 }
 
 // Case-insensitive search over title, category, tags and notes; title hits first.

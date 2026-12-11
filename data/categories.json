@@ -1,10 +1,15 @@
 [
-  { "id": "vehicles", "name": "Vehicles", "icon": "bi-car-front-fill", "color": "#ff4fa3" },
-  { "id": "weapons", "name": "Weapons", "icon": "bi-crosshair", "color": "#ff6b4a" },
-  { "id": "collectibles", "name": "Collectibles", "icon": "bi-gem", "color": "#ffd23f" },
-  { "id": "events", "name": "Events", "icon": "bi-lightning-charge-fill", "color": "#b388ff" },
+  { "id": "vehicles", "name": "Vehicles", "icon": "bi-car-front-fill", "color": "#ff4fa3", "from": ["standout-vehicles", "contact-cars"] },
+  { "id": "weapons", "name": "Weapons", "icon": "bi-crosshair", "color": "#ff6b4a", "from": ["unique-weapons", "gun-stores", "shooting-ranges"] },
+  { "id": "collectibles", "name": "Collectibles", "icon": "bi-gem", "color": "#ffd23f", "fromGroups": ["Collectibles", "Collectible cards"] },
+  { "id": "events", "name": "Events", "icon": "bi-lightning-charge-fill", "color": "#b388ff", "from": ["random-events", "car-meets", "easter-eggs", "rare-animals"] },
   { "id": "spawns", "name": "Spawns", "icon": "bi-arrow-repeat", "color": "#3ee6c4" },
-  { "id": "shops", "name": "Shops", "icon": "bi-shop", "color": "#4ab8ff" },
+  { "id": "shops", "name": "Shops", "icon": "bi-shop", "color": "#4ab8ff", "from": ["mod-shops", "pay-n-spray", "car-washes"], "fromGroups": ["Clothing and shoe stores", "Food and drink", "Shops and services"] },
   { "id": "missions", "name": "Missions", "icon": "bi-flag-fill", "color": "#ffffff" },
-  { "id": "other", "name": "Other", "icon": "bi-geo-alt-fill", "color": "#9fb6bf" }
+  { "id": "stunts", "name": "Stunts", "icon": "bi-speedometer2", "color": "#ff9f1c", "fromGroups": ["Stunts and races"] },
+  { "id": "activities", "name": "Activities", "icon": "bi-dribbble", "color": "#8be04e", "fromGroups": ["Activities"] },
+  { "id": "crime", "name": "Crime", "icon": "bi-safe2-fill", "color": "#e63946", "fromGroups": ["Crime"] },
+  { "id": "travel", "name": "Travel", "icon": "bi-fuel-pump-fill", "color": "#c9a227", "from": ["gas-stations", "ev-chargers", "garages", "train-stations", "ferry-terminals", "bus-stops"] },
+  { "id": "landmarks", "name": "Landmarks", "icon": "bi-building", "color": "#9fb6bf", "fromGroups": ["Landmarks"] },
+  { "id": "other", "name": "Other", "icon": "bi-geo-alt-fill", "color": "#d9d2d8" }
 ]

@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;1,700;1,800;1,900&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="css/map.css?v=2">
+  <link rel="stylesheet" href="css/map.css?v=3">
 </head>
 <body>
   <!-- The map is the page; everything else floats over it like the game's pause menu. -->
@@ -33,7 +33,8 @@
     <div class="chips" id="chips" role="group" aria-label="Show or hide categories. Shift-click to show only one."></div>
     <div class="list-head"><h2 id="list-count">0 places</h2><button type="button" class="textbtn" id="clear-link-pins" hidden>Clear shared pins</button></div>
     <ol class="list" id="list"></ol>
-    <p class="fineprint" id="placeholder-note" hidden>Stand-in map. District names sit roughly where they are until the real map goes in.</p>
+    <p class="fineprint" id="legacy-note" hidden></p>
+    <p class="fineprint">Base map: GTADB's Yanis v18, a community reconstruction. Small local differences from the game are possible.</p>
     <p class="fineprint">Made by fans. Not affiliated with or endorsed by Rockstar Games or Take-Two.</p>
   </aside>
 
@@ -50,6 +51,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="vendor/leaflet/leaflet.js"></script>
-  <script type="module" src="js/app.js?v=2"></script>
+  <script type="module" src="js/app.js?v=4"></script>
 </body>
 </html>

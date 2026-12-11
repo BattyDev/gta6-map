@@ -41,8 +41,10 @@ kbd { display: inline-grid; place-items: center; min-width: 22px; height: 22px; 
 .search:focus-within { border-bottom-color: var(--sun-2); }
 .search input { flex: 1; min-width: 0; background: none; border: 0; color: #fff; font: 600 17px var(--font); outline: none; }
 .search input::placeholder { color: var(--muted); }
-.chips { display: grid; grid-template-columns: 1fr 1fr; margin: 0 !important; }
-.chip { display: flex; white-space: nowrap; align-items: center; gap: 8px; padding: 5px 14px; border: 0; background: none; cursor: pointer; text-align: left; font-size: 16px; }
+.chips { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin: 0 !important; }
+.chip { display: flex; white-space: nowrap; align-items: center; gap: 8px; padding: 5px 10px 5px 14px; border: 0; background: none; cursor: pointer; text-align: left; font-size: 16px; min-width: 0; }
+.chip .n { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.chip .blip, .chip small { flex-shrink: 0; }
 .chip .blip { --s: 20px; }
 .chip small { margin-left: auto; color: var(--muted); }
 .chip[aria-pressed="false"] { color: #6f676e; }
@@ -76,9 +78,6 @@ kbd { display: inline-grid; place-items: center; min-width: 22px; height: 22px; 
 @media (prefers-reduced-motion: reduce) { .blip::after { animation: none !important; } }
 .waypoint { width: 22px; height: 22px; background: var(--way); border: 3px solid #fff; transform: rotate(45deg); box-shadow: 0 1px 4px rgba(0,0,0,.6); }
 
-.region-label span { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; pointer-events: none;
-  font: italic 800 20px var(--font); color: #fff; text-shadow: 0 0 3px #000, 0 1px 6px rgba(0,0,0,.8); opacity: .9; }
-.region-label em { font-style: normal; color: var(--muted); font-weight: 600; }
 
 /* Hovered district name, big, bottom left, as the game shows it. */
 .zone { position: fixed; left: 18px; bottom: 14px; z-index: 900; pointer-events: none; text-shadow: 0 0 3px #000, 0 2px 8px rgba(0,0,0,.9); }
@@ -100,6 +99,24 @@ kbd { display: inline-grid; place-items: center; min-width: 22px; height: 22px; 
 .tag-link { background: var(--way); color: #fff; }
 .tag-mine { background: #fff; color: #000; }
 .tag-verified { background: #3ad18a; color: #000; }
+.tag-ext { background: #4ab8ff; color: #000; }
+.tag-approx { background: #ffb020; color: #000; }
+/* Vehicle and mod-shop cards inside a place's popup. */
+.pop .card { border-left: 3px solid var(--c, #fff); padding: 2px 0 2px 10px; margin: 8px 0; }
+.pop .card h4 { margin: 0; font: italic 800 19px/1.1 var(--font); }
+.pop .card h4 small { font: 600 14px var(--font); color: var(--muted); margin-left: 8px; font-style: normal; }
+.pop .card p { font-size: 15px; margin: 4px 0; }
+.pop .scope { color: var(--muted); font-size: 13px; margin: 4px 0 2px; }
+.pop .stats { display: grid; gap: 2px; }
+.pop .stat { display: grid; grid-template-columns: 84px 1fr 30px; align-items: center; gap: 6px; font-size: 14px; }
+.pop .stat i { height: 6px; background: linear-gradient(90deg, var(--c, #fff) var(--v), #333 var(--v)); }
+.pop .stat b { text-align: right; }
+.pop .upgrades { margin: 2px 0; padding-left: 16px; font-size: 14px; }
+.pop .upgrades small { color: var(--muted); }
+.pop .links { font-size: 15px; }
+.pop .links a, .pop .textlink { margin-right: 10px; }
+.pop .links small { display: block; color: var(--muted); font-size: 13px; }
+.pop .textlink { background: none; border: 0; padding: 0; color: var(--sun-1); font: inherit; text-decoration: underline; cursor: pointer; }
 .pop .row { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 10px; }
 .pop label { display: block; font-size: 14px; color: var(--muted); margin-top: 8px; }
 .pop input, .pop select, .pop textarea { width: 100%; margin-top: 2px; padding: 6px 8px; border: 0; border-bottom: 2px solid #444; border-radius: 0;
@@ -139,3 +156,6 @@ body.shot .leaflet-bottom.leaflet-right { bottom: 0; }
   .zone { bottom: 10px; left: 10px; }
   .caption b { font-size: 34px; }
 }
+
+/* Covers the legend and credits panel that the Yanis tiles carry east of the map (see js/app.js). */
+.leaflet-mask-pane path { pointer-events: none; }

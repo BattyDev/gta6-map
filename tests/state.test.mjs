@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { parseState, buildState, searchLocations, MAX_PINS } from '../js/state.js';
 
 test('round-trips a full state', () => {
-  const st = { view: { x: 5650, y: 5900, z: -1.5 }, select: 'abc', pins: [{ x: 1, y: 2, title: 'Red car', cat: 'vehicles', note: 'Nights' }], cats: ['vehicles', 'events'], q: 'car', shot: true };
+  const st = { view: { x: -6554, y: 4288, z: 5.5 }, select: 'game:standout-vehicles-1515dede', pins: [{ x: 1, y: 2, title: 'Red car', cat: 'vehicles', note: 'Nights' }], cats: ['vehicles', 'events'], q: 'car', shot: true };
   assert.deepEqual(parseState(buildState(st)), st);
 });
 
@@ -39,14 +39,38 @@ test('search ranks title hits first', () => {
 
 test('data files are valid and consistent', () => {
   const read = p => JSON.parse(readFileSync(new URL('../' + p, import.meta.url), 'utf8'));
-  const map = read('data/map.json'), cats = read('data/categories.json'), locs = read('data/locations.json');
+  const map = read('data/map.json'), cats = read('data/categories.json'), locs = read('data/locations.json'), pins = read(map.pins);
   const catIds = new Set(cats.map(c => c.id)), ids = new Set();
   assert.ok(catIds.has('other'));
+  // Game metres: the world grid is -16384..16384 on both axes.
+  const onMap = (x, y) => Math.abs(x) <= 16384 && Math.abs(y) <= 16384;
   for (const l of locs) {
     assert.match(l.id, /^[a-z0-9]+(-[a-z0-9]+)*$/, 'kebab-case id: ' + l.id);
     assert.ok(!ids.has(l.id), 'duplicate id ' + l.id); ids.add(l.id);
     assert.ok(catIds.has(l.category), `${l.id}: unknown category ${l.category}`);
-    assert.ok(l.x >= 0 && l.x <= map.width && l.y >= 0 && l.y <= map.height, `${l.id}: off the map`);
+    assert.ok(onMap(l.x, l.y), `${l.id}: off the map`);
     assert.ok(l.title, `${l.id}: needs a title`);
   }
+  for (const p of pins.pins) {
+    assert.ok(p.id && !ids.has(p.id), 'missing or duplicate pin id ' + p.id); ids.add(p.id);
+    assert.ok(Number.isFinite(p.x) && Number.isFinite(p.y) && onMap(p.x, p.y), `${p.id}: bad coordinates`);
+  }
+  // Every export category lands on a legend chip, and no export category is claimed twice by "from".
+  const claimed = cats.flatMap(c => c.from || []);
+  assert.equal(new Set(claimed).size, claimed.length);
+  for (const c of pins.categories) assert.ok(claimed.includes(c.id) || cats.some(k => k.fromGroups?.includes(c.group)), 'unmapped export category ' + c.id);
+});
+
+test('spot-check pins keep their game coordinates', () => {
+  const pins = JSON.parse(readFileSync(new URL('../data/leonida-pins.json', import.meta.url), 'utf8')).pins;
+  const at = id => { const p = pins.find(q => q.id === id); return p && [p.x, p.y]; };
+  assert.deepEqual(at('gtadb:L36'), [1946, 649]); // Ocean View Hotel, Vice City
+  assert.deepEqual(at('game:standout-vehicles-1515dede'), [-6554, 4288]); // Smuggler Caracara, Port Gellhorn
+  assert.deepEqual(at('game:mod-shops-6effa1d1'), [-3088, -6610]); // Coastal Auto Care, Leonida Keys
+});
+
+test('stable ids with spaces, commas and colons survive a link', () => {
+  const id = 'casual-street:Slinger, Southside';
+  assert.equal(parseState(buildState({ select: id })).select, id);
+  assert.equal(buildState({ select: 'game:mod-shops-6effa1d1' }), 'p=game:mod-shops-6effa1d1');
 });

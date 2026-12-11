@@ -14,11 +14,11 @@ body:
     id: category
     attributes:
       label: Category
-      options: [Vehicles, Weapons, Collectibles, Events, Spawns, Shops, Missions, Other]
+      options: [Vehicles, Weapons, Collectibles, Events, Spawns, Shops, Missions, Stunts, Activities, Crime, Travel, Landmarks, Other]
     validations: { required: true }
   - type: input
     id: coords
-    attributes: { label: Map coordinates (x,y), placeholder: "5650,5900" }
+    attributes: { label: "Game coordinates in metres (x east, y north)", placeholder: "1946,649" }
     validations: { required: true }
   - type: textarea
     id: note

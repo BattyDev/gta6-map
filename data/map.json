@@ -1,18 +1,10 @@
 {
-  "_readme": "Base map config. Coordinates everywhere are 'map units': x grows right, y grows down, 0..width and 0..height. Swap 'image' for a real map with the same width/height ratio and set width/height to its pixel size. 'tiles' (optional) takes a {z}/{x}/{y} template instead of a single image. Region positions are approximate until a real map is in.",
+  "_readme": "Coordinates everywhere are GTA VI game-world metres: x grows east, y grows north (Leaflet gets [y, x]). The basemap is GTADB's Yanis v18 community reconstruction, built by js/leonida-basemap.mjs. 'tiles.root' overrides where the tiles are fetched from (same {z}/{z},{y},{x}.jpg layout); null uses the module's pinned GitHub revision. Zoom 5 is one screen pixel per game metre; 6 and 7 enlarge level 5.",
   "title": "Leonida",
-  "width": 8192,
-  "height": 8192,
-  "image": "assets/placeholder-map.svg",
-  "placeholder": true,
-  "minZoom": -4,
-  "maxZoom": 2,
-  "regions": [
-    { "id": "vice-city", "name": "Vice City", "x": 5650, "y": 5900, "approx": true },
-    { "id": "leonida-keys", "name": "Leonida Keys", "x": 4300, "y": 7450, "approx": true },
-    { "id": "grassrivers", "name": "Grassrivers", "x": 4450, "y": 5850, "approx": true },
-    { "id": "port-gellhorn", "name": "Port Gellhorn", "x": 2150, "y": 2350, "approx": true },
-    { "id": "ambrosia", "name": "Ambrosia", "x": 4500, "y": 3300, "approx": true },
-    { "id": "mount-kalaga", "name": "Mount Kalaga National Park", "x": 5150, "y": 1500, "approx": true }
-  ]
+  "tiles": { "root": null },
+  "minZoom": 0,
+  "maxZoom": 7,
+  "focusZoom": 5,
+  "pins": "data/leonida-pins.json",
+  "vehicles": "data/leonida-vehicles.json"
 }
