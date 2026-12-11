@@ -18,7 +18,7 @@ body:
     validations: { required: true }
   - type: input
     id: coords
-    attributes: { label: "Correct game coordinates, if you know them (x,y in metres)", description: "On the map, click the right spot: the waypoint shows x and y.", placeholder: "-6500,4290" }
+    attributes: { label: "Correct game coordinates, if you know them (x,y in metres)", description: "On the map, double-click the right spot: the new pin shows x and y.", placeholder: "-6500,4290" }
   - type: textarea
     id: details
     attributes: { label: Details }

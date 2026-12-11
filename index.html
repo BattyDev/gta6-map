@@ -20,7 +20,7 @@
 <body>
   <noscript><p>The interactive map needs JavaScript. Without it, browse <a href="place/">every car, mod shop and car meet as plain pages</a>, or read <a href="llms.txt">llms.txt</a> for the data files.</p></noscript>
   <!-- The map is the page; everything else floats over it like the game's pause menu. -->
-  <div id="map" role="application" aria-label="Map of Leonida. Click to set a waypoint."></div>
+  <div id="map" role="application" aria-label="Map of Leonida. Double-click to drop a pin."></div>
 
   <header class="topbar">
     <a class="title" href="https://battydev.com/" aria-label="Leonida Field Map, back to battydev.com">
@@ -47,7 +47,7 @@
   <div class="zone" id="zone" aria-live="off"><b id="zone-name"></b><span id="coords">x —, y —</span></div>
 
   <nav class="prompts" aria-label="Controls">
-    <span><kbd><i class="bi bi-mouse2"></i></kbd>Set waypoint</span>
+    <span><kbd><i class="bi bi-mouse2"></i></kbd>Double-click: drop pin</span>
     <span><kbd><i class="bi bi-mouse3"></i></kbd>Zoom</span>
     <button type="button" id="demo-btn" class="prompt"><kbd>D</kbd>Tour</button>
     <button type="button" id="open-credits" class="prompt" data-open-credits aria-haspopup="dialog"><kbd>I</kbd>Sources &amp; Credits</button>
@@ -106,6 +106,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="vendor/leaflet/leaflet.js"></script>
-  <script type="module" src="js/app.js?v=12"></script>
+  <script type="module" src="js/app.js?v=13"></script>
 </body>
 </html>

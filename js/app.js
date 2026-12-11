@@ -114,7 +114,7 @@ function buildMap() {
   const bounds = L.latLngBounds(gameBounds);
   map = L.map('map', {
     crs: makeLeonidaCRS(L), minZoom: cfg.minZoom ?? 0, maxZoom: cfg.maxZoom ?? 7, zoomSnap: 0.25, zoomDelta: 0.5,
-    wheelPxPerZoomLevel: 90, attributionControl: true, maxBounds: bounds.pad(0.25), maxBoundsViscosity: 0.8,
+    wheelPxPerZoomLevel: 90, attributionControl: true, doubleClickZoom: false, // double-click drops a pin instead maxBounds: bounds.pad(0.25), maxBoundsViscosity: 0.8,
   });
   map.getContainer().style.backgroundColor = oceanColor;
   map.attributionControl.setPrefix(false).addAttribution('Fan-made, unofficial. <a href="https://github.com/' + REPO + '">Source on GitHub</a>');
@@ -132,8 +132,16 @@ function buildMap() {
     if (hover) return;
     hover = requestAnimationFrame(() => { hover = null; const p = fromLL(e.latlng); $('#coords').textContent = `x ${p.x}, y ${p.y}`; $('#zone-name').textContent = zoneAt(p); });
   });
-  map.on('click', e => openDraft(fromLL(e.latlng)));
-  map.on('contextmenu', e => openDraft(fromLL(e.latlng))); // long-press on touch
+  // A new pin needs a double click or double tap, so a stray click or tap while panning drops nothing.
+  // A lone click on open map hints at that, unless it was only closing a card (or is half of a double).
+  let hintTimer = 0, popupClosedAt = 0, hints = 0;
+  map.on('popupclose', () => { popupClosedAt = Date.now(); });
+  map.on('click', () => {
+    if (Date.now() - popupClosedAt < 400 || hints >= 3) return;
+    clearTimeout(hintTimer);
+    hintTimer = setTimeout(() => { hints++; toast(matchMedia('(pointer: coarse)').matches ? 'Double-tap to drop a pin' : 'Double-click to drop a pin'); }, 350);
+  });
+  map.on('dblclick', e => { clearTimeout(hintTimer); openDraft(fromLL(e.latlng)); });
 }
 
 function blipHtml(c, extra = '') { return `<span class="blip ${extra}" style="--c:${c.color}"><i class="bi ${c.icon}"></i></span>`; }
@@ -420,7 +428,7 @@ function renderList() {
     const kind = (r.item.subName || c.name).toLowerCase();
     return `<li><button type="button" class="${sel}" data-kind="${r.kind}" data-idx="${esc(r.idx)}" >${blipHtml(c, r.kind === 'pin' ? 'link-pin' : '')}
       <span><b>${esc(r.item.title || 'Dropped pin')}</b><small>${esc(r.label ? r.label + ', ' + kind : kind)}</small></span></button></li>`;
-  }).join('') + more : `<li class="empty">${q ? 'Nothing matches.' : !state.cats ? 'Spoiler-free: nothing is shown yet. Pick categories above, or search for one thing.' : 'Nothing logged in view. Click where you found something to set a waypoint, then send the link or submit it.'}</li>`;
+  }).join('') + more : `<li class="empty">${q ? 'Nothing matches.' : !state.cats ? 'Spoiler-free: nothing is shown yet. Pick categories above, or search for one thing.' : 'Nothing logged in view. Double-click (or double-tap) where you found something to drop a pin, then send the link or submit it.'}</li>`;
   renderSpoilerNote();
 }
 
@@ -587,7 +595,7 @@ const DEMO_STEPS = [
     run: () => { setCats(['vehicles', 'shops']); goToLoc('game:mod-shops-8012a216'); } },
   { text: '<b>Wildlife</b>Rare animals, with where to look for them.',
     run: () => goToLoc('gta6help:unique-swamp-alligator') },
-  { text: '<b>Share a find</b>Click where you found something, name it, and the link copies itself. Whoever opens it lands on your pin.',
+  { text: '<b>Share a find</b>Double-click or double-tap where you found something, name it, and the link copies itself. Whoever opens it lands on your pin.',
     run: () => { map.closePopup(); state.select = null; setCats([]); state.pins = [{ x: -6500, y: 4290, title: 'Mud Crasher Rancher', cat: 'vehicles', note: 'A dropped pin: garage on the north waterfront of Port Gellhorn.' }]; redraw();
       map.flyTo(toLL(-6500, 4290), 4, { duration: 1 }); map.once('moveend', () => markers.get('pin:0')?.openPopup()); } },
   { text: '<b>Your turn</b>Choose categories, search for one thing, or press C to copy a link to what you see.', last: true },
