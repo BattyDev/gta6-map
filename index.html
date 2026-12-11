@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;1,700;1,800;1,900&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="css/map.css?v=3">
+  <link rel="stylesheet" href="css/map.css?v=7">
 </head>
 <body>
   <!-- The map is the page; everything else floats over it like the game's pause menu. -->
@@ -30,11 +30,13 @@
   <aside class="legend" id="panel" aria-label="Legend and places">
     <label class="search"><i class="bi bi-search" aria-hidden="true"></i><input id="search" type="search" placeholder="Find a car, event, spawn" autocomplete="off"></label>
     <h2>Legend</h2>
+    <div class="chip-tools"><span>Show</span><button type="button" class="textbtn" id="cats-all">All</button><button type="button" class="textbtn" id="cats-none">None</button></div>
     <div class="chips" id="chips" role="group" aria-label="Show or hide categories. Shift-click to show only one."></div>
     <div class="list-head"><h2 id="list-count">0 places</h2><button type="button" class="textbtn" id="clear-link-pins" hidden>Clear shared pins</button></div>
     <ol class="list" id="list"></ol>
     <p class="fineprint" id="legacy-note" hidden></p>
     <p class="fineprint">Base map: GTADB's Yanis v18, a community reconstruction. Small local differences from the game are possible.</p>
+    <p class="fineprint">Card images: game imagery &copy; Rockstar Games, credited on each picture. <button type="button" class="textbtn" data-open-credits>Sources and credits</button></p>
     <p class="fineprint">Made by fans. Not affiliated with or endorsed by Rockstar Games or Take-Two.</p>
   </aside>
 
@@ -43,14 +45,57 @@
   <nav class="prompts" aria-label="Controls">
     <span><kbd><i class="bi bi-mouse2"></i></kbd>Set waypoint</span>
     <span><kbd><i class="bi bi-mouse3"></i></kbd>Zoom</span>
+    <button type="button" id="open-credits" class="prompt" data-open-credits aria-haspopup="dialog"><kbd>I</kbd>Sources &amp; Credits</button>
     <button type="button" id="toggle-panel" class="prompt" aria-controls="panel"><kbd>L</kbd>Legend</button>
   </nav>
 
   <!-- Screenshot mode (#shot=1): only this caption is drawn over the map. -->
   <div class="caption" id="caption" hidden></div>
+
+  <!-- Sources and credits. Mirrors CREDITS.md from the data export; keep the per-source terms when editing. -->
+  <dialog class="credits" id="credits" aria-labelledby="credits-title">
+    <form method="dialog"><button class="credits-close" aria-label="Close sources and credits"><i class="bi bi-x-lg" aria-hidden="true"></i></button></form>
+    <h2 id="credits-title">Sources &amp; Credits</h2>
+    <p>Made by fans. Not affiliated with or endorsed by Rockstar Games or Take-Two Interactive. The map data below is openly licensed; the game's pictures and video are not, so they keep their own rights (see <a href="#credits-images">Images and video</a>).</p>
+
+    <h3>Basemap</h3>
+    <p>GTA VI Map Tiles, YANIS v18, &copy; 2025&ndash;2026 GTADB.ORG and contributors, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. The tiles are the published JPEGs at a pinned revision, placed with a game-metre coordinate transform.
+      <b>Our change:</b> the tiles carry their own legend, credits and trailer-frame index east of the playable area; this map covers that strip with sea colour. The rest of the imagery is shown as published.</p>
+    <p class="credits-links"><a href="https://map.gtadb.org/" target="_blank" rel="noopener">GTADB</a> <a href="https://github.com/rolux/gtadb.org/blob/2e9e194b497d7a1a7da4f2288c1065dc0b913e80/LICENSE-DATA" target="_blank" rel="noopener">Repository licence</a> <a href="https://gtasauce.com/map/credits" target="_blank" rel="noopener">Yanis v18 credits</a></p>
+
+    <h3>Pins</h3>
+    <p>Map data by <b>GTA6Help</b>, with location data by <b>jeanropke's GTAVIMap</b> and <b>GTA VI Landmarks Data</b> by GTADB.ORG and contributors. Our export restructured the feed into this app's schema and kept each pin's source and coordinate evidence, shown in its popup.</p>
+    <ul>
+      <li><b>GTA6Help</b>'s own fields and pins: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. <a href="https://gta6help.com/map/data/#sources-licences-and-credit" target="_blank" rel="noopener">GTA6Help licensing</a></li>
+      <li><b>GTA VI Landmarks Data</b> (GTADB): <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. <a href="https://map.gtadb.org/" target="_blank" rel="noopener">GTADB</a></li>
+      <li><b>GTAVIMap</b> pins are not CC BY. Its terms: &ldquo;You may reuse the data collected by GTAVIMap, subject to the rights of the game's owners.&rdquo; <a href="https://jeanropke.github.io/GTAVIMap/" target="_blank" rel="noopener">GTAVIMap reuse terms</a></li>
+    </ul>
+
+    <h3>Vehicles and shops</h3>
+    <ul>
+      <li><b>LeonidaPedia</b>: decoded vehicle-menu data and the versioned source archive. Names, classes and menu ratings are joined to pins by stable ids and documented aliases. <a href="https://leonidapedia.wiki/downloads/game-data" target="_blank" rel="noopener">Vehicle dataset</a> <a href="https://leonidapedia.wiki/media/downloads/data/vehicles-af50256f60.zip" target="_blank" rel="noopener">Versioned archive</a></li>
+      <li><b>Gu&iacute;as GTA 6</b> and <b>NiaMeowDB</b>: shop specialties and observed upgrade menus. Each upgrade in a shop card links its own source, and its video where there is one. <a href="https://guiasgta6.com/en/vehicles/car-customization-garages-gta-6/" target="_blank" rel="noopener">Gu&iacute;as GTA 6 shop guide</a> <a href="https://meowdb.com/gta6/mod-shops" target="_blank" rel="noopener">NiaMeowDB menu observations</a></li>
+      <li><b>GTA 6 Cars</b>: the parts finder is an external link, not an imported catalogue. <a href="https://gta6cars.pro/mod-shops" target="_blank" rel="noopener">GTA 6 Cars parts finder</a></li>
+      <li>Individual vehicle facts and Willie's livery examples keep the guide or capture they came from, linked on each card. <a href="https://www.rockstargames.com/VI/add-ons/ultimate-edition" target="_blank" rel="noopener">Rockstar Ultimate Edition</a> <a href="https://thegameswiki.com/gta6/wiki/one-eyed-willies-auto-shop" target="_blank" rel="noopener">The Games Wiki Willie's guide</a></li>
+    </ul>
+
+    <h3 id="credits-images">Images and video</h3>
+    <p>All GTA VI game imagery and footage is <b>&copy; Rockstar Games</b>. The CC BY licences above cover map data only; they grant no right to republish the game's pictures. This site stores no images: every picture and clip is linked from where it was published, with its credit beside it.</p>
+    <ul>
+      <li><b>Catalog cards</b> (vehicles, wildlife, weapons): published by <b>LeonidaPedia</b>, each linked to its page. <a href="https://leonidapedia.wiki/vehicles/" target="_blank" rel="noopener">LeonidaPedia vehicle gallery</a></li>
+      <li><b>Location screenshots</b>: published by <b>GTA6Help</b>, linked to the source pin. <a href="https://gta6help.com/map/data/#sources-licences-and-credit" target="_blank" rel="noopener">GTA6Help screenshot rights</a></li>
+      <li><b>Gameplay screenshots and clips</b>: the recorder or publisher named on each one, linked to its original page.</li>
+    </ul>
+    <p>Where the right to embed a picture is unclear, the card shows its credit and a link to the original page instead of the picture.</p>
+  </dialog>
+  <div class="spoiler-note" id="spoiler-note" hidden>
+    <b>Spoiler-free</b>
+    <p>Nothing is on the map yet. Choose what you want to see, or search for one thing.</p>
+    <div class="row"><button type="button" class="btn primary" id="spoiler-pick">Choose categories</button><button type="button" class="btn" id="spoiler-all">Show everything</button></div>
+  </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="vendor/leaflet/leaflet.js"></script>
-  <script type="module" src="js/app.js?v=4"></script>
+  <script type="module" src="js/app.js?v=9"></script>
 </body>
 </html>

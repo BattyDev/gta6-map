@@ -1,0 +1,652 @@
+{
+  "credit": "Grand Theft Auto VI imagery © Rockstar Games. Capture and publication credits are included per reference.",
+  "vehicleSpawns": {
+    "vehiclepreset_cypher_unique_crosstown_statusauto_preset1": [
+      {
+        "type": "image",
+        "url": "https://gtaplaybook.com/wp-content/uploads/2026/11/gtap-frame-beeld-cypher-player-burning-cypher-container-ea5993c0.webp",
+        "sourceUrl": "https://gtaplaybook.com/gta6/answers/standout-vehicles/",
+        "credit": "Gamer Guru via GTA Playbook"
+      }
+    ],
+    "vehiclepreset_thrax_char_andrewnode_preset1": [
+      {
+        "type": "image",
+        "url": "https://gtaplaybook.com/wp-content/uploads/2026/11/gtap-frame-beeld-thrax-player-andrew-nodes-thrax-garage-4e476db5.webp",
+        "sourceUrl": "https://gtaplaybook.com/gta6/answers/standout-vehicles/",
+        "credit": "Insider Gaming via GTA Playbook"
+      },
+      {
+        "type": "video",
+        "url": "https://www.youtube.com/watch?v=M6g4j8TIFLE&t=380s",
+        "sourceUrl": "https://www.youtube.com/watch?v=M6g4j8TIFLE&t=380s",
+        "credit": "Gamer Guru"
+      }
+    ],
+    "vehiclepreset_vitello_unique_rialtoislands_celebrity_preset1": [
+      {
+        "type": "image",
+        "url": "https://gtaplaybook.com/wp-content/uploads/2026/11/gtap-frame-beeld-vitello-player-dantes-vitello-garage-5f900791.webp",
+        "sourceUrl": "https://gtaplaybook.com/gta6/answers/standout-vehicles/",
+        "credit": "Imack Studios via GTA Playbook"
+      },
+      {
+        "type": "video",
+        "url": "https://www.youtube.com/watch?v=M6g4j8TIFLE&t=907s",
+        "sourceUrl": "https://www.youtube.com/watch?v=M6g4j8TIFLE&t=907s",
+        "credit": "Gamer Guru"
+      }
+    ],
+    "vehiclepreset_emerus_excon_cargo_preset1": [
+      {
+        "type": "image",
+        "url": "https://gtaplaybook.com/wp-content/uploads/2026/11/gtap-frame-beeld-emerus-player-black-widow-emerus-container-e5834781.webp",
+        "sourceUrl": "https://gtaplaybook.com/gta6/answers/standout-vehicles/",
+        "credit": "Perfect Score via GTA Playbook"
+      }
+    ],
+    "vehiclepreset_alvinov1_unique_rialtoislands_polishedmetal_preset1": [
+      {
+        "type": "image",
+        "url": "https://gtaplaybook.com/wp-content/uploads/2026/11/gtap-frame-beeld-burnished-alvino-player-alvino-garage-5c2a8c28.webp",
+        "sourceUrl": "https://gtaplaybook.com/gta6/answers/standout-vehicles/",
+        "credit": "Abseedy via GTA Playbook"
+      }
+    ],
+    "vehiclepreset_marshall_mudclubraces_preset2": [
+      {
+        "type": "image",
+        "url": "https://gtaplaybook.com/wp-content/uploads/2026/12/gtap-frame-beeld-key-cloner-own-venomous-marshall-key-cloner-4cda69bf.webp",
+        "sourceUrl": "https://gtaplaybook.com/gta6/answers/standout-vehicles/",
+        "credit": "GTA Playbook via GTA Playbook"
+      }
+    ],
+    "vehiclepreset_mallard_unique_grassrivers_coolsmallplane_preset1": [
+      {
+        "type": "image",
+        "url": "https://gtaplaybook.com/wp-content/uploads/2026/12/gtap-frame-beeld-planes-player-blazing-mallard-name-panel-a6c085ab.webp",
+        "sourceUrl": "https://gtaplaybook.com/gta6/answers/standout-vehicles/",
+        "credit": "TJRH via GTA Playbook"
+      }
+    ],
+    "vehiclepreset_gauntlet4_cmp_finalchapter_carwash_preset1": [
+      {
+        "type": "image",
+        "url": "https://gtaplaybook.com/wp-content/uploads/2026/11/gtap-frame-beeld-gauntlet-player-devils-rope-gauntlet-garage-c5e13373.webp",
+        "sourceUrl": "https://gtaplaybook.com/gta6/answers/standout-vehicles/",
+        "credit": "WoW Quests via GTA Playbook"
+      }
+    ],
+    "vehiclepreset_cometretro_excon_rarevehicles_preset1": [
+      {
+        "type": "image",
+        "url": "https://gtaplaybook.com/wp-content/uploads/2026/11/gtap-frame-beeld-comet-player-class-act-comet-driveway-097dc4b6.webp",
+        "sourceUrl": "https://gtaplaybook.com/gta6/answers/standout-vehicles/",
+        "credit": "WoW Quests via GTA Playbook"
+      }
+    ],
+    "vehiclepreset_kamacho_cmp_polilla_safehouse_preset1": [
+      {
+        "type": "image",
+        "url": "https://gtaplaybook.com/wp-content/uploads/2026/12/gtap-frame-beeld-kamacho-player-black-moth-kamacho-garage-567d27fc.webp",
+        "sourceUrl": "https://gtaplaybook.com/gta6/answers/standout-vehicles/",
+        "credit": "Joe Iz Gaming via GTA Playbook"
+      },
+      {
+        "type": "video",
+        "url": "https://www.youtube.com/watch?v=rn3Fg3cn-AY&t=273s",
+        "sourceUrl": "https://www.youtube.com/watch?v=rn3Fg3cn-AY&t=273s",
+        "credit": "Gamer Guru"
+      }
+    ],
+    "vehiclepreset_growler_amb_pinkypink_preset1": [
+      {
+        "type": "image",
+        "url": "https://gtaplaybook.com/wp-content/uploads/2026/11/gtap-frame-beeld-la-perle-garage-player-bubblegum-growler-card-91011898.webp",
+        "sourceUrl": "https://gtaplaybook.com/gta6/answers/standout-vehicles/",
+        "credit": "Golden Wombat via GTA Playbook"
+      }
+    ],
+    "vehiclepreset_carbonrs_excon_hangingtree_preset1": [
+      {
+        "type": "image",
+        "url": "https://gtaplaybook.com/wp-content/uploads/2026/11/gtap-frame-beeld-nagasaki-carbon-rs-player-carbon-rs-fall-fb7709d2.webp",
+        "sourceUrl": "https://gtaplaybook.com/gta6/answers/standout-vehicles/",
+        "credit": "Trophy Tom via GTA Playbook"
+      }
+    ],
+    "vehiclepreset_cheetah2_excon_artpuzzle_preset1": [
+      {
+        "type": "video",
+        "url": "https://www.youtube.com/watch?v=M6g4j8TIFLE&t=0s",
+        "sourceUrl": "https://www.youtube.com/watch?v=M6g4j8TIFLE&t=0s",
+        "credit": "Gamer Guru"
+      }
+    ],
+    "vehiclepreset_volatus_unique_airport_bluecamo_preset1": [
+      {
+        "type": "video",
+        "url": "https://www.youtube.com/watch?v=M6g4j8TIFLE&t=742s",
+        "sourceUrl": "https://www.youtube.com/watch?v=M6g4j8TIFLE&t=742s",
+        "credit": "Gamer Guru"
+      }
+    ],
+    "vehiclepreset_supervolito_unique_tequesta_whiteandred_preset1": [
+      {
+        "type": "video",
+        "url": "https://www.youtube.com/watch?v=M6g4j8TIFLE&t=782s",
+        "sourceUrl": "https://www.youtube.com/watch?v=M6g4j8TIFLE&t=782s",
+        "credit": "Gamer Guru"
+      }
+    ],
+    "vehiclepreset_shamal_unique_reward_preset1": [
+      {
+        "type": "video",
+        "url": "https://www.youtube.com/watch?v=M6g4j8TIFLE&t=857s",
+        "sourceUrl": "https://www.youtube.com/watch?v=M6g4j8TIFLE&t=857s",
+        "credit": "Gamer Guru"
+      }
+    ],
+    "vehiclepreset_jubilee_unique_leaflinks_bronze_preset1": [
+      {
+        "type": "video",
+        "url": "https://www.youtube.com/watch?v=M6g4j8TIFLE&t=966s",
+        "sourceUrl": "https://www.youtube.com/watch?v=M6g4j8TIFLE&t=966s",
+        "credit": "Gamer Guru"
+      }
+    ],
+    "vehiclepreset_italirsx_unique_vi_05b_garage_preset1": [
+      {
+        "type": "video",
+        "url": "https://www.youtube.com/watch?v=M6g4j8TIFLE&t=1024s",
+        "sourceUrl": "https://www.youtube.com/watch?v=M6g4j8TIFLE&t=1024s",
+        "credit": "Gamer Guru"
+      }
+    ],
+    "vehiclepreset_volatus_unique_downtown_leonidapoint_preset1": [
+      {
+        "type": "video",
+        "url": "https://www.youtube.com/watch?v=M6g4j8TIFLE&t=1078s",
+        "sourceUrl": "https://www.youtube.com/watch?v=M6g4j8TIFLE&t=1078s",
+        "credit": "Gamer Guru"
+      }
+    ],
+    "vehiclepreset_furia_ie_mistakenvalet_preset1": [
+      {
+        "type": "video",
+        "url": "https://www.youtube.com/watch?v=M6g4j8TIFLE&t=1158s",
+        "sourceUrl": "https://www.youtube.com/watch?v=M6g4j8TIFLE&t=1158s",
+        "credit": "Gamer Guru"
+      }
+    ],
+    "vehiclepreset_dubsta_unique_rialtoislands_red_preset1": [
+      {
+        "type": "video",
+        "url": "https://www.youtube.com/watch?v=M6g4j8TIFLE&t=1194s",
+        "sourceUrl": "https://www.youtube.com/watch?v=M6g4j8TIFLE&t=1194s",
+        "credit": "Gamer Guru"
+      }
+    ],
+    "vehiclepreset_comet7_excon_motel_salton_preset1": [
+      {
+        "type": "video",
+        "url": "https://www.youtube.com/watch?v=M6g4j8TIFLE&t=1275s",
+        "sourceUrl": "https://www.youtube.com/watch?v=M6g4j8TIFLE&t=1275s",
+        "credit": "Gamer Guru"
+      }
+    ],
+    "vehiclepreset_emerus_amb_exotic_cars_preset1": [
+      {
+        "type": "video",
+        "url": "https://www.youtube.com/watch?v=M6g4j8TIFLE&t=1511s",
+        "sourceUrl": "https://www.youtube.com/watch?v=M6g4j8TIFLE&t=1511s",
+        "credit": "Gamer Guru"
+      }
+    ],
+    "vehiclepreset_dibnah_unique_luxury_preset1": [
+      {
+        "type": "video",
+        "url": "https://www.youtube.com/watch?v=M6g4j8TIFLE&t=1562s",
+        "sourceUrl": "https://www.youtube.com/watch?v=M6g4j8TIFLE&t=1562s",
+        "credit": "Gamer Guru"
+      }
+    ],
+    "vehiclepreset_emerus_cmp_cartheftring_preset1": [
+      {
+        "type": "video",
+        "url": "https://www.youtube.com/watch?v=M6g4j8TIFLE&t=1614s",
+        "sourceUrl": "https://www.youtube.com/watch?v=M6g4j8TIFLE&t=1614s",
+        "credit": "Gamer Guru"
+      }
+    ],
+    "vehiclepreset_tempesta_mis_robber_gtvhcl_aftermath_preset1": [
+      {
+        "type": "video",
+        "url": "https://www.youtube.com/watch?v=M6g4j8TIFLE&t=1707s",
+        "sourceUrl": "https://www.youtube.com/watch?v=M6g4j8TIFLE&t=1707s",
+        "credit": "Gamer Guru"
+      }
+    ],
+    "vehiclepreset_emerus_cmp_drug_king_pin_preset1": [
+      {
+        "type": "video",
+        "url": "https://www.youtube.com/watch?v=M6g4j8TIFLE&t=1779s",
+        "sourceUrl": "https://www.youtube.com/watch?v=M6g4j8TIFLE&t=1779s",
+        "credit": "Gamer Guru"
+      }
+    ],
+    "vehiclepreset_bandito_excon_rarevehicles_preset1": [
+      {
+        "type": "video",
+        "url": "https://www.youtube.com/watch?v=rn3Fg3cn-AY&t=0s",
+        "sourceUrl": "https://www.youtube.com/watch?v=rn3Fg3cn-AY&t=0s",
+        "credit": "Gamer Guru"
+      }
+    ],
+    "vehiclepreset_rebel_excon_hunting_preset1": [
+      {
+        "type": "video",
+        "url": "https://www.youtube.com/watch?v=rn3Fg3cn-AY&t=35s",
+        "sourceUrl": "https://www.youtube.com/watch?v=rn3Fg3cn-AY&t=35s",
+        "credit": "Gamer Guru"
+      }
+    ],
+    "vehiclepreset_blazer4_unique_watsonbay_shinyatv_preset1": [
+      {
+        "type": "video",
+        "url": "https://www.youtube.com/watch?v=rn3Fg3cn-AY&t=97s",
+        "sourceUrl": "https://www.youtube.com/watch?v=rn3Fg3cn-AY&t=97s",
+        "credit": "Gamer Guru"
+      }
+    ],
+    "vehiclepreset_sandkingxt_cmp_ind_weed_grow_preset1": [
+      {
+        "type": "video",
+        "url": "https://www.youtube.com/watch?v=rn3Fg3cn-AY&t=141s",
+        "sourceUrl": "https://www.youtube.com/watch?v=rn3Fg3cn-AY&t=141s",
+        "credit": "Gamer Guru"
+      }
+    ],
+    "vehiclepreset_zombieb_unique_lummoxcounty_thicktires_preset1": [
+      {
+        "type": "video",
+        "url": "https://www.youtube.com/watch?v=rn3Fg3cn-AY&t=190s",
+        "sourceUrl": "https://www.youtube.com/watch?v=rn3Fg3cn-AY&t=190s",
+        "credit": "Gamer Guru"
+      }
+    ],
+    "vehiclepreset_enduro_unique_grassrivers_offroadmotorcycle_preset1": [
+      {
+        "type": "video",
+        "url": "https://www.youtube.com/watch?v=rn3Fg3cn-AY&t=230s",
+        "sourceUrl": "https://www.youtube.com/watch?v=rn3Fg3cn-AY&t=230s",
+        "credit": "Gamer Guru"
+      }
+    ],
+    "vehiclepreset_kamacho_cmp_criminal_weaponsexport_preset1": [
+      {
+        "type": "video",
+        "url": "https://www.youtube.com/watch?v=rn3Fg3cn-AY&t=360s",
+        "sourceUrl": "https://www.youtube.com/watch?v=rn3Fg3cn-AY&t=360s",
+        "credit": "Gamer Guru"
+      }
+    ],
+    "vehiclepreset_yosemite_excon_rarevehicles_preset1": [
+      {
+        "type": "video",
+        "url": "https://www.youtube.com/watch?v=rn3Fg3cn-AY&t=438s",
+        "sourceUrl": "https://www.youtube.com/watch?v=rn3Fg3cn-AY&t=438s",
+        "credit": "Gamer Guru"
+      }
+    ],
+    "vehiclepreset_bandito_unique_hamlet_patrioticbuggy_preset1": [
+      {
+        "type": "video",
+        "url": "https://www.youtube.com/watch?v=rn3Fg3cn-AY&t=482s",
+        "sourceUrl": "https://www.youtube.com/watch?v=rn3Fg3cn-AY&t=482s",
+        "credit": "Gamer Guru"
+      }
+    ],
+    "vehiclepreset_crawler_excon_celltower_preset1": [
+      {
+        "type": "video",
+        "url": "https://www.youtube.com/watch?v=rn3Fg3cn-AY&t=527s",
+        "sourceUrl": "https://www.youtube.com/watch?v=rn3Fg3cn-AY&t=527s",
+        "credit": "Gamer Guru"
+      }
+    ],
+    "vehiclepreset_cliffhanger_unique_gellhorn_metal_preset1": [
+      {
+        "type": "video",
+        "url": "https://www.youtube.com/watch?v=rn3Fg3cn-AY&t=663s",
+        "sourceUrl": "https://www.youtube.com/watch?v=rn3Fg3cn-AY&t=663s",
+        "credit": "Gamer Guru"
+      }
+    ],
+    "vehiclepreset_bfinjection4_excon_rarevehicles_preset1": [
+      {
+        "type": "video",
+        "url": "https://www.youtube.com/watch?v=rn3Fg3cn-AY&t=773s",
+        "sourceUrl": "https://www.youtube.com/watch?v=rn3Fg3cn-AY&t=773s",
+        "credit": "Gamer Guru"
+      }
+    ],
+    "vehiclepreset_caracara4x4_cmp_kolt_docks_preset1": [
+      {
+        "type": "video",
+        "url": "https://www.youtube.com/watch?v=rn3Fg3cn-AY&t=807s",
+        "sourceUrl": "https://www.youtube.com/watch?v=rn3Fg3cn-AY&t=807s",
+        "credit": "Gamer Guru"
+      }
+    ],
+    "vehiclepreset_caddy_unique_offroad_preset1": [
+      {
+        "type": "video",
+        "url": "https://www.youtube.com/watch?v=rn3Fg3cn-AY&t=875s",
+        "sourceUrl": "https://www.youtube.com/watch?v=rn3Fg3cn-AY&t=875s",
+        "credit": "Gamer Guru"
+      }
+    ],
+    "vehiclepreset_esskey_unique_southside_thicktires_preset1": [
+      {
+        "type": "video",
+        "url": "https://www.youtube.com/watch?v=rn3Fg3cn-AY&t=912s",
+        "sourceUrl": "https://www.youtube.com/watch?v=rn3Fg3cn-AY&t=912s",
+        "credit": "Gamer Guru"
+      }
+    ],
+    "vehiclepreset_walton_unique_donk_preset1": [
+      {
+        "type": "video",
+        "url": "https://www.youtube.com/watch?v=8UbpHQAIGwM&t=0s",
+        "sourceUrl": "https://www.youtube.com/watch?v=8UbpHQAIGwM&t=0s",
+        "credit": "Trophy Tom"
+      }
+    ],
+    "vehiclepreset_windsor2_cmp_san4san_rec_studio_preset1": [
+      {
+        "type": "video",
+        "url": "https://www.youtube.com/watch?v=8UbpHQAIGwM&t=44s",
+        "sourceUrl": "https://www.youtube.com/watch?v=8UbpHQAIGwM&t=44s",
+        "credit": "Trophy Tom"
+      }
+    ],
+    "vehiclepreset_toros_cmp_san4san_drug_house_preset1": [
+      {
+        "type": "video",
+        "url": "https://www.youtube.com/watch?v=8UbpHQAIGwM&t=79s",
+        "sourceUrl": "https://www.youtube.com/watch?v=8UbpHQAIGwM&t=79s",
+        "credit": "Trophy Tom"
+      }
+    ],
+    "vehiclepreset_stanierg2_unique_donk_preset1": [
+      {
+        "type": "video",
+        "url": "https://www.youtube.com/watch?v=8UbpHQAIGwM&t=122s",
+        "sourceUrl": "https://www.youtube.com/watch?v=8UbpHQAIGwM&t=122s",
+        "credit": "Trophy Tom"
+      }
+    ],
+    "vehiclepreset_tulip2_cmp_s4s_importgarage_preset01": [
+      {
+        "type": "video",
+        "url": "https://www.youtube.com/watch?v=8UbpHQAIGwM&t=163s",
+        "sourceUrl": "https://www.youtube.com/watch?v=8UbpHQAIGwM&t=163s",
+        "credit": "Trophy Tom"
+      }
+    ]
+  },
+  "animalSightings": {
+    "discoverable_name_panther_legendary": [
+      {
+        "type": "image",
+        "url": "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-brets-target-decks-68.jpg",
+        "sourceUrl": "https://www.powerpyx.com/gta-6-all-unique-snapmatic-animal-locations-legendary-animals/",
+        "credit": "HardyBoy / PowerPyx"
+      },
+      {
+        "type": "image",
+        "url": "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-brets-target-decks-69.jpg",
+        "sourceUrl": "https://www.powerpyx.com/gta-6-all-unique-snapmatic-animal-locations-legendary-animals/",
+        "credit": "HardyBoy / PowerPyx"
+      },
+      {
+        "type": "image",
+        "url": "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-brets-target-decks-71.jpg",
+        "sourceUrl": "https://www.powerpyx.com/gta-6-all-unique-snapmatic-animal-locations-legendary-animals/",
+        "credit": "HardyBoy / PowerPyx"
+      }
+    ],
+    "discoverable_name_bear_americanblack_legendary": [
+      {
+        "type": "image",
+        "url": "https://www.powerpyx.com/wp-content/uploads/gta-6-snapmaticblackbear-3.jpg",
+        "sourceUrl": "https://www.powerpyx.com/gta-6-all-unique-snapmatic-animal-locations-legendary-animals/",
+        "credit": "HardyBoy / PowerPyx"
+      },
+      {
+        "type": "image",
+        "url": "https://www.powerpyx.com/wp-content/uploads/gta-6-snapmaticblackbear-2.jpg",
+        "sourceUrl": "https://www.powerpyx.com/gta-6-all-unique-snapmatic-animal-locations-legendary-animals/",
+        "credit": "HardyBoy / PowerPyx"
+      },
+      {
+        "type": "image",
+        "url": "https://www.powerpyx.com/wp-content/uploads/gta-6-snapmaticblackbear-1.jpg",
+        "sourceUrl": "https://www.powerpyx.com/gta-6-all-unique-snapmatic-animal-locations-legendary-animals/",
+        "credit": "HardyBoy / PowerPyx"
+      }
+    ],
+    "discoverable_name_coyote_legendary": [
+      {
+        "type": "image",
+        "url": "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-brets-target-decks-72.jpg",
+        "sourceUrl": "https://www.powerpyx.com/gta-6-all-unique-snapmatic-animal-locations-legendary-animals/",
+        "credit": "HardyBoy / PowerPyx"
+      },
+      {
+        "type": "image",
+        "url": "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-brets-target-decks-73.jpg",
+        "sourceUrl": "https://www.powerpyx.com/gta-6-all-unique-snapmatic-animal-locations-legendary-animals/",
+        "credit": "HardyBoy / PowerPyx"
+      },
+      {
+        "type": "image",
+        "url": "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-brets-target-decks-75.jpg",
+        "sourceUrl": "https://www.powerpyx.com/gta-6-all-unique-snapmatic-animal-locations-legendary-animals/",
+        "credit": "HardyBoy / PowerPyx"
+      }
+    ],
+    "discoverable_name_fox_legendary": [
+      {
+        "type": "image",
+        "url": "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-brets-target-decks-76.jpg",
+        "sourceUrl": "https://www.powerpyx.com/gta-6-all-unique-snapmatic-animal-locations-legendary-animals/",
+        "credit": "HardyBoy / PowerPyx"
+      },
+      {
+        "type": "image",
+        "url": "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-brets-target-decks-77.jpg",
+        "sourceUrl": "https://www.powerpyx.com/gta-6-all-unique-snapmatic-animal-locations-legendary-animals/",
+        "credit": "HardyBoy / PowerPyx"
+      },
+      {
+        "type": "image",
+        "url": "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-brets-target-decks-79.jpg",
+        "sourceUrl": "https://www.powerpyx.com/gta-6-all-unique-snapmatic-animal-locations-legendary-animals/",
+        "credit": "HardyBoy / PowerPyx"
+      }
+    ],
+    "discoverable_name_boar_legendary": [
+      {
+        "type": "image",
+        "url": "https://www.powerpyx.com/wp-content/uploads/gta-6-snapmaticwildboar-3.jpg",
+        "sourceUrl": "https://www.powerpyx.com/gta-6-all-unique-snapmatic-animal-locations-legendary-animals/",
+        "credit": "HardyBoy / PowerPyx"
+      },
+      {
+        "type": "image",
+        "url": "https://www.powerpyx.com/wp-content/uploads/gta-6-snapmaticwildboar-2.jpg",
+        "sourceUrl": "https://www.powerpyx.com/gta-6-all-unique-snapmatic-animal-locations-legendary-animals/",
+        "credit": "HardyBoy / PowerPyx"
+      },
+      {
+        "type": "image",
+        "url": "https://www.powerpyx.com/wp-content/uploads/gta-6-snapmaticwildboar-1.jpg",
+        "sourceUrl": "https://www.powerpyx.com/gta-6-all-unique-snapmatic-animal-locations-legendary-animals/",
+        "credit": "HardyBoy / PowerPyx"
+      }
+    ],
+    "discoverable_name_alligator_legendary_swamp": [
+      {
+        "type": "image",
+        "url": "https://www.powerpyx.com/wp-content/uploads/gta-6-snapmaticswampalligator-2.jpg",
+        "sourceUrl": "https://www.powerpyx.com/gta-6-all-unique-snapmatic-animal-locations-legendary-animals/",
+        "credit": "HardyBoy / PowerPyx"
+      },
+      {
+        "type": "image",
+        "url": "https://www.powerpyx.com/wp-content/uploads/gta-6-snapmaticswampalligator-1.jpg",
+        "sourceUrl": "https://www.powerpyx.com/gta-6-all-unique-snapmatic-animal-locations-legendary-animals/",
+        "credit": "HardyBoy / PowerPyx"
+      },
+      {
+        "type": "image",
+        "url": "https://www.powerpyx.com/wp-content/uploads/gta-6-snapmaticswampalligator-3.jpg",
+        "sourceUrl": "https://www.powerpyx.com/gta-6-all-unique-snapmatic-animal-locations-legendary-animals/",
+        "credit": "HardyBoy / PowerPyx"
+      }
+    ],
+    "discoverable_name_deer_legendary": [
+      {
+        "type": "image",
+        "url": "https://www.powerpyx.com/wp-content/uploads/gta-6-snapmaticbuck-2.jpg",
+        "sourceUrl": "https://www.powerpyx.com/gta-6-all-unique-snapmatic-animal-locations-legendary-animals/",
+        "credit": "HardyBoy / PowerPyx"
+      },
+      {
+        "type": "image",
+        "url": "https://www.powerpyx.com/wp-content/uploads/gta-6-snapmaticbuck-1.jpg",
+        "sourceUrl": "https://www.powerpyx.com/gta-6-all-unique-snapmatic-animal-locations-legendary-animals/",
+        "credit": "HardyBoy / PowerPyx"
+      },
+      {
+        "type": "image",
+        "url": "https://www.powerpyx.com/wp-content/uploads/gta-6-snapmaticbuck-3.jpg",
+        "sourceUrl": "https://www.powerpyx.com/gta-6-all-unique-snapmatic-animal-locations-legendary-animals/",
+        "credit": "HardyBoy / PowerPyx"
+      }
+    ],
+    "discoverable_name_alligator_rare_albino": [
+      {
+        "type": "video",
+        "url": "https://www.youtube.com/watch?v=FSoIf1tmcxg&t=0s",
+        "sourceUrl": "https://www.youtube.com/watch?v=FSoIf1tmcxg&t=0s",
+        "credit": "KingAlexHD"
+      }
+    ]
+  },
+  "williesLiveries": {
+    "toros": [
+      {
+        "type": "image",
+        "url": "https://i.redd.it/t2jpjjnh6x4i1.png",
+        "sourceUrl": "https://www.reddit.com/r/grandtheftauto/comments/1y9zal5/contender_for_worst_livery_ive_ever_seen/",
+        "credit": "u/Brolumbus13",
+        "evidence": "community_screenshot"
+      }
+    ],
+    "walton": [
+      {
+        "type": "image",
+        "url": "https://i.redd.it/bgd6id5r1n6i1.jpeg",
+        "sourceUrl": "https://www.reddit.com/r/GTA6/comments/1yh7077/well_this_may_be_my_favorite_vehicle/",
+        "credit": "u/Starkiller32",
+        "evidence": "community_screenshot_vehicle_identified_in_comments"
+      }
+    ],
+    "sanchez": [
+      {
+        "type": "source_page",
+        "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y7p9e0/comment/19to9go8hrv7p/",
+        "sourceUrl": "https://www.reddit.com/r/GTA6unmoderated/comments/1y7p9e0/comment/19to9go8hrv7p/",
+        "credit": "u/AcanthocephalaNo9893",
+        "evidence": "community_report_additional_cosmetics"
+      }
+    ]
+  },
+  "williesGallery": [
+    {
+      "type": "source_page",
+      "url": "https://www.youtube.com/watch?v=maROflArACw",
+      "sourceUrl": "https://www.youtube.com/watch?v=maROflArACw",
+      "credit": "tato"
+    },
+    {
+      "type": "source_page",
+      "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y7p9e0/",
+      "sourceUrl": "https://www.reddit.com/r/GTA6unmoderated/comments/1y7p9e0/",
+      "credit": "u/AwakenedBeings and contributors"
+    }
+  ],
+  "approaches": {
+    "game:garages-930e5970": [
+      {
+        "type": "video",
+        "url": "https://www.youtube.com/watch?v=goKP2uXgXcY&t=133s",
+        "sourceUrl": "https://www.powerpyx.com/gta-6-all-1010-mural-locations/",
+        "credit": "50k Points"
+      }
+    ],
+    "game:murals-17531d70": [
+      {
+        "type": "video",
+        "url": "https://www.youtube.com/watch?v=goKP2uXgXcY&t=46s",
+        "sourceUrl": "https://www.powerpyx.com/gta-6-all-1010-mural-locations/",
+        "credit": "50k Points"
+      }
+    ],
+    "game:murals-99a7840a": [
+      {
+        "type": "video",
+        "url": "https://www.youtube.com/watch?v=goKP2uXgXcY&t=85s",
+        "sourceUrl": "https://www.powerpyx.com/gta-6-all-1010-mural-locations/",
+        "credit": "50k Points"
+      }
+    ],
+    "game:easter-eggs-9382bdcb": [
+      {
+        "type": "image",
+        "url": "https://cdn.mos.cms.futurecdn.net/ErEaTi8wkKgf9bo7m3FbUe-1200-80.png",
+        "sourceUrl": "https://www.windowscentral.com/gaming/how-to-start-and-complete-the-gta-6-presidential-bunker-and-brainwashing-secret-mission-to-get-a-permanent-max-focus-boost",
+        "credit": "Windows Central"
+      }
+    ],
+    "game:easter-eggs-744f55d4": [
+      {
+        "type": "source_page",
+        "url": "https://www.windowscentral.com/gaming/how-to-start-and-complete-the-gta-6-presidential-bunker-and-brainwashing-secret-mission-to-get-a-permanent-max-focus-boost",
+        "sourceUrl": "https://www.windowscentral.com/gaming/how-to-start-and-complete-the-gta-6-presidential-bunker-and-brainwashing-secret-mission-to-get-a-permanent-max-focus-boost",
+        "credit": "Windows Central"
+      }
+    ]
+  },
+  "categoryGuides": {
+    "murals": [
+      {
+        "type": "video",
+        "url": "https://www.youtube.com/watch?v=mu_VCQKeXvM&t=0s",
+        "sourceUrl": "https://www.powerpyx.com/gta-6-all-1010-mural-locations/",
+        "credit": "PowerPyx"
+      }
+    ],
+    "stunt-jumps": [
+      {
+        "type": "source_page",
+        "url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+        "sourceUrl": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+        "credit": "PowerPyx"
+      }
+    ]
+  }
+}

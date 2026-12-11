@@ -2,9 +2,10 @@
 
 An unofficial community map for GTA VI, served at **https://battydev.com/gta6-map/**.
 
+- **Spoiler-free by default.** The map opens empty. Visitors turn on the categories they want, or search for one thing. A link with `p=` shows just that place; add `cat=all` to show everything.
 - **Share exactly what you see.** The address bar always holds the view: position, zoom, filters, search and any pins you dropped. Find a cool car, click the spot, name it, and the link copies itself. Whoever opens it sees the same spot with your pin and note.
 - **Made for AI agents too.** A plain link grammar, a `shot=1` screenshot mode, a `window.LeonidaMap` JS API and a screenshot script let an assistant answer "where is X?" with a picture and a link. See [`llms.txt`](llms.txt).
-- **10,255 places** come from the GTA6Help export in [`data/leonida-pins.json`](data/leonida-pins.json): standout and contact cars, events, collectibles, stunts, shops, crime and landmarks. Vehicle and mod-shop cards come from [`data/leonida-vehicles.json`](data/leonida-vehicles.json). Every place keeps its stable id, its source link and a label for how precise its position is.
+- **10,255 places** come from the GTA6Help export in [`data/leonida-pins.json`](data/leonida-pins.json): standout and contact cars, events, collectibles, stunts, shops, crime and landmarks. Vehicle and mod-shop cards come from [`data/leonida-vehicles.json`](data/leonida-vehicles.json). Popups show catalog images and gameplay views from [`data/leonida-media.json`](data/leonida-media.json) and [`data/leonida-gameplay-media.json`](data/leonida-gameplay-media.json), linked from their sources with credits; they load only when a card opens. Every place keeps its stable id, its source link and a label for how precise its position is.
 - **Curated places** live in [`data/locations.json`](data/locations.json). Anyone can suggest one: the pin popup's **Submit** button opens a pre-filled GitHub issue.
 - **My pins** are saved in your browser only.
 

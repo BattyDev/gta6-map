@@ -17,6 +17,12 @@ Zoom: 0 (whole state) .. 7. Useful zooms: 1 whole state, 3 a city, 5 a street (o
     Say which when you cite a position. `attribution` and `sources` hold the credit lines.
 - data/leonida-vehicles.json  vehicle ratings and mod shops, keyed by pin id:
     vehiclePins[pinId] -> vehicles[vehicleId]; shops[pinId]; upgradeObservations[].shopPinId
+- data/leonida-media.json  catalog images: vehicles[vehicleId], animals[id], weapons[id], pinPhotos[pinId];
+    animalPins[pinId] and weaponPins[pinId] give the catalog id for a map pin
+- data/leonida-gameplay-media.json  gameplay references {type: image|video|source_page, url, sourceUrl, credit}:
+    vehicleSpawns[vehicleId], animalSightings[animalId] (search references, not exact spawns),
+    williesLiveries[vehicleId] (stock-model examples), approaches[pinId], categoryGuides[category]
+  Game imagery is (c) Rockstar Games; credit the creator and link the source when you show one.
 - data/locations.json   extra curated places: { id, title, category, x, y, region?, note?, tags?, source?, verified?, added? }
 - data/categories.json  legend chips: vehicles, weapons, collectibles, events, spawns, shops, missions,
                         stunts, activities, crime, travel, landmarks, other. "from"/"fromGroups" say which
@@ -27,7 +33,9 @@ Zoom: 0 (whole state) .. 7. Useful zooms: 1 whole state, 3 a city, 5 a street (o
   v=x,y,z                 centre and zoom             v=1946,649,5
   p=<id>                  open a place by its id      p=game:standout-vehicles-1515dede
   pin=x,y|Title|cat|Note  a pin carried in the link; repeat for more (max 25)
-  cat=a,b                 only show these categories
+  cat=a,b                 only show these categories; cat=all shows everything.
+                          With no cat= the map starts spoiler-free: only the selected place (p=),
+                          link pins and the visitor's own pins show. Add cat= to a link to show more.
   q=text                  pre-fill the search
   shot=1                  screenshot mode: map only, with a caption naming what is shown
 URL-encode each value (spaces as %20). Pipes and commas may be left literal.
@@ -39,6 +47,7 @@ Examples
     https://battydev.com/gta6-map/#p=game:standout-vehicles-1515dede
   Only events, whole map:
     https://battydev.com/gta6-map/#v=-3600,1100,1&cat=events
+    https://battydev.com/gta6-map/#v=0,-2000,1&cat=all   (everything; spoilers)
   A clean picture for a reply:
     https://battydev.com/gta6-map/#p=<id>&shot=1
 
@@ -57,7 +66,7 @@ It prints JSON with the PNG path and the share link.
 
 ## In-page JS API (window.LeonidaMap, after `await window.LeonidaMap.ready`)
   locations()            every place: { id, title, category, kind, x, y, region, verification, source, url }
-  location(id)           one place, plus its vehicle or mod-shop record when it has one
+  location(id)           one place, plus its vehicle or mod-shop record and its `images` when it has them
   categories()           legend chips with counts; regions() is always [] (no hand-placed labels)
   search(text)           places matching every word, title hits first
   goTo(x, y, z = 5)      -> Promise, resolves when drawn

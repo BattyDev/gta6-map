@@ -1,10 +1,20 @@
 {
   "_readme": "Coordinates everywhere are GTA VI game-world metres: x grows east, y grows north (Leaflet gets [y, x]). The basemap is GTADB's Yanis v18 community reconstruction, built by js/leonida-basemap.mjs. 'tiles.root' overrides where the tiles are fetched from (same {z}/{z},{y},{x}.jpg layout); null uses the module's pinned GitHub revision. Zoom 5 is one screen pixel per game metre; 6 and 7 enlarge level 5.",
   "title": "Leonida",
-  "tiles": { "root": null },
+  "tiles": {
+    "root": null
+  },
   "minZoom": 0,
   "maxZoom": 7,
   "focusZoom": 5,
   "pins": "data/leonida-pins.json",
-  "vehicles": "data/leonida-vehicles.json"
+  "vehicles": "data/leonida-vehicles.json",
+  "media": "data/leonida-media.json",
+  "gameplay": "data/leonida-gameplay-media.json",
+  "_images": "Card images are linked, never copied. Pictures from hosts in images.embed are shown in the card; everything else (where the right to embed is unclear) becomes a credited link to its original page. All game imagery is (c) Rockstar Games.",
+  "images": {
+    "embed": [
+      "leonidapedia.wiki"
+    ]
+  }
 }
