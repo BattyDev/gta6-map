@@ -65,6 +65,9 @@ function applyState(st, { fly = false } = {}) {
   else map.fitBounds(baseBounds());
 
   // Open the popup of whatever the link is about (not in shot mode: the caption covers it).
+  // A link opened on a smaller screen may leave its pin just off the edge: pan it in.
+  const focus = sel || (state.pins.length === 1 ? state.pins[0] : null);
+  if (focus && !map.getBounds().pad(-0.1).contains(toLL(focus.x, focus.y))) map.panTo(toLL(focus.x, focus.y), { animate: false });
   // autoPan is off so the popup never moves the view away from what the link says.
   const key = sel ? 'loc:' + sel.id : state.pins.length === 1 ? 'pin:0' : null;
   const m = key && markers.get(key);
@@ -82,7 +85,7 @@ function buildMap() {
     crs: L.CRS.Simple, minZoom: cfg.minZoom ?? -4, maxZoom: cfg.maxZoom ?? 2, zoomSnap: 0.25, zoomDelta: 0.5,
     wheelPxPerZoomLevel: 90, attributionControl: true, maxBounds: baseBounds().pad(0.25), maxBoundsViscosity: 0.8,
   });
-  map.attributionControl.setPrefix(false).addAttribution('Unofficial fan map · <a href="https://github.com/' + REPO + '">source</a>');
+  map.attributionControl.setPrefix(false).addAttribution('Fan-made, unofficial. <a href="https://github.com/' + REPO + '">Source on GitHub</a>');
   if (cfg.tiles) baseLayer = L.tileLayer(cfg.tiles, { bounds: baseBounds(), noWrap: true, minZoom: map.getMinZoom(), maxZoom: map.getMaxZoom(), maxNativeZoom: cfg.maxNativeZoom ?? 0 });
   else baseLayer = L.imageOverlay(cfg.image, baseBounds(), { alt: cfg.title + ' map' });
   baseLayer.addTo(map);
@@ -94,23 +97,31 @@ function buildMap() {
   }
   map.fitBounds(baseBounds());
   map.on('moveend', writeHashSoon);
-  map.on('mousemove', e => { const p = fromLL(e.latlng); $('#coords').textContent = `x ${p.x}, y ${p.y}`; });
+  map.on('mousemove', e => { const p = fromLL(e.latlng); $('#coords').textContent = `x ${p.x}, y ${p.y}`; $('#zone-name').textContent = zoneAt(p); });
   map.on('click', e => openDraft(fromLL(e.latlng)));
   map.on('contextmenu', e => openDraft(fromLL(e.latlng))); // long-press on touch
 }
 
+function blipHtml(c, extra = '') { return `<span class="blip ${extra}" style="--c:${c.color}"><i class="bi ${c.icon}"></i></span>`; }
+
+// District under the cursor: the nearest region label within reach, else nothing.
+function zoneAt(p) {
+  let best = null, bestD = 1100 ** 2;
+  for (const r of cfg.regions || []) { const d = (r.x - p.x) ** 2 + (r.y - p.y) ** 2; if (d < bestD) { bestD = d; best = r; } }
+  return best ? best.name : '';
+}
+
 function pinIcon(cat, extra = '') {
   const c = catOf(cat);
-  return L.divIcon({ className: '', iconSize: [30, 30], iconAnchor: [15, 30], popupAnchor: [0, -28],
-    html: `<div class="pin ${extra}" style="--c:${c.color}"><i class="bi ${c.icon}"></i></div>` });
+  return L.divIcon({ className: '', iconSize: [26, 26], iconAnchor: [13, 13], popupAnchor: [0, -14], html: blipHtml(c, extra) });
 }
 
 function popupHtml(item, kind, idx) {
   const c = catOf(item.category);
-  const meta = [c.name, item.region, `x ${Math.round(item.x)}, y ${Math.round(item.y)}`].filter(Boolean).map(esc).join(' · ');
-  const badge = kind === 'loc' ? (item.verified ? ' <i class="bi bi-patch-check-fill" title="Verified" style="color:var(--aqua)"></i>' : '')
-    : kind === 'pin' ? ' <small style="color:var(--pink)">from link</small>' : ' <small style="color:var(--aqua)">my pin</small>';
-  const src = item.source ? `<p><a href="${esc(item.source)}" target="_blank" rel="noopener noreferrer" style="color:var(--aqua)">Source</a></p>` : '';
+  const meta = esc(c.name + (item.region ? ' in ' + item.region : '')) + `<br>x ${Math.round(item.x)}, y ${Math.round(item.y)}`;
+  const badge = kind === 'loc' ? (item.verified ? '<span class="tag tag-verified">Verified</span>' : '')
+    : kind === 'pin' ? '<span class="tag tag-link">Shared</span>' : '<span class="tag tag-mine">My pin</span>';
+  const src = item.source ? `<p><a href="${esc(item.source)}" target="_blank" rel="noopener noreferrer">Where this came from</a></p>` : '';
   return `<div class="pop"><h3>${esc(item.title || 'Dropped pin')}${badge}</h3><div class="meta">${meta}</div>
     ${item.note ? `<p>${esc(item.note)}</p>` : ''}${src}
     <div class="row"><button class="btn primary" data-act="copy" data-kind="${kind}" data-idx="${esc(idx)}"><i class="bi bi-link-45deg"></i>Copy link</button>
@@ -131,6 +142,7 @@ function renderMarkers() {
     if (!catVisible(item.category)) return;
     const m = L.marker(toLL(item.x, item.y), { icon: pinIcon(item.category, extra + (state.select === idx && kind === 'loc' ? ' is-selected' : '')), title: item.title || 'Pin', riseOnHover: true })
       .bindPopup(() => popupHtml(item, kind, idx), { maxWidth: 300 }).addTo(markerLayer);
+    m.on('popupopen', e => e.popup.getElement().style.setProperty('--c', catOf(item.category).color));
     if (kind === 'loc') m.on('click', () => { state.select = idx; writeHashSoon(); renderList(); });
     markers.set(key, m);
   };
@@ -144,14 +156,14 @@ function renderChips() {
   const all = [...locations, ...mine, ...state.pins.map(p => ({ category: p.cat }))];
   $('#chips').innerHTML = cats.map(c => {
     const n = all.filter(l => (catById[l.category] ? l.category : 'other') === c.id).length;
-    return `<button type="button" class="chip" data-cat="${c.id}" aria-pressed="${catVisible(c.id)}" style="--c:${c.color}"><i class="bi ${c.icon}"></i>${esc(c.name)} <small>${n}</small></button>`;
+    return `<button type="button" class="chip" data-cat="${c.id}" aria-pressed="${catVisible(c.id)}" >${blipHtml(c)}${esc(c.name)} <small>${n}</small></button>`;
   }).join('');
 }
 
 function renderList() {
   const rows = [];
   const push = (item, kind, idx, label) => rows.push({ item, kind, idx, label });
-  state.pins.forEach((p, i) => push({ ...p, category: p.cat }, 'pin', i, 'From link'));
+  state.pins.forEach((p, i) => push({ ...p, category: p.cat }, 'pin', i, 'Shared with you'));
   mine.forEach((p, i) => push(p, 'mine', i, 'My pin'));
   searchLocations(locations, state.q).forEach(l => push(l, 'loc', l.id, l.region || ''));
   const q = state.q.toLowerCase();
@@ -161,9 +173,9 @@ function renderList() {
   $('#list').innerHTML = shown.length ? shown.map(r => {
     const c = catOf(r.item.category);
     const sel = r.kind === 'loc' && state.select === r.idx ? ' is-selected' : '';
-    return `<li><button type="button" class="${sel}" data-kind="${r.kind}" data-idx="${esc(r.idx)}" style="--c:${c.color}"><i class="bi ${c.icon}"></i>
-      <span><b>${esc(r.item.title || 'Dropped pin')}</b><small>${esc([r.label, c.name].filter(Boolean).join(' · '))}</small></span></button></li>`;
-  }).join('') : `<li class="empty">${locations.length ? 'Nothing matches.' : 'No verified locations yet. Drop a pin and share the link, or submit it to the map.'}</li>`;
+    return `<li><button type="button" class="${sel}" data-kind="${r.kind}" data-idx="${esc(r.idx)}" >${blipHtml(c, r.kind === 'pin' ? 'link-pin' : '')}
+      <span><b>${esc(r.item.title || 'Dropped pin')}</b><small>${esc(r.label ? r.label + ', ' + c.name.toLowerCase() : c.name)}</small></span></button></li>`;
+  }).join('') : `<li class="empty">${locations.length ? 'Nothing matches.' : 'Nobody has logged a spot yet. Click where you found something to set a waypoint, then send the link or submit it.'}</li>`;
 }
 
 function renderCaption() {
@@ -173,8 +185,8 @@ function renderCaption() {
   const sel = state.select && locations.find(l => l.id === state.select);
   const subject = sel || (state.pins.length === 1 ? { ...state.pins[0], category: state.pins[0].cat } : null);
   const title = subject ? subject.title || 'Dropped pin' : state.pins.length ? `${state.pins.length} pins` : cfg.title;
-  const bits = subject ? [catOf(subject.category).name, `x ${Math.round(subject.x)}, y ${Math.round(subject.y)}`] : [];
-  cap.innerHTML = `<b>${esc(title)}</b>${subject?.note ? `<div>${esc(subject.note)}</div>` : ''}<small>${esc([...bits, SITE_LABEL].join(' · '))}</small>`;
+  const where = subject ? catOf(subject.category).name + (zoneAt(subject) ? ' in ' + zoneAt(subject) : '') + ', ' : '';
+  cap.innerHTML = `<b>${esc(title)}</b>${subject?.note ? `<div>${esc(subject.note)}</div>` : ''}<small>${esc(where + SITE_LABEL)}</small>`;
 }
 
 // ---------- dropping pins ----------
@@ -182,13 +194,13 @@ function openDraft(p) {
   if (state.shot) return;
   if (draftMarker) draftMarker.remove();
   const opts = cats.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('');
-  draftMarker = L.marker(toLL(p.x, p.y), { icon: pinIcon('other', 'link-pin') }).addTo(map)
-    .bindPopup(`<form class="pop" id="draft"><h3>New pin</h3><div class="meta">x ${p.x}, y ${p.y}</div>
-      <label>Title<input name="title" maxlength="80" placeholder="e.g. Rare sports car spawn" required></label>
+  draftMarker = L.marker(toLL(p.x, p.y), { icon: L.divIcon({ className: '', iconSize: [22, 22], iconAnchor: [11, 11], popupAnchor: [0, -14], html: '<div class="waypoint"></div>' }) }).addTo(map)
+    .bindPopup(`<form class="pop" id="draft"><h3>Waypoint set</h3><div class="meta">${esc(zoneAt(p) || 'Leonida')}<br>x ${p.x}, y ${p.y}</div>
+      <label>What's here?<input name="title" maxlength="80" placeholder="Gold muscle car, armored truck, street race" required></label>
       <label>Category<select name="cat">${opts}</select></label>
-      <label>Note<textarea name="note" maxlength="280" placeholder="When, how often, what to look for"></textarea></label>
-      <div class="row"><button class="btn primary" type="submit"><i class="bi bi-link-45deg"></i>Add &amp; copy link</button>
-      <button class="btn" type="button" data-act="save-draft"><i class="bi bi-bookmark"></i>Save only</button></div></form>`, { maxWidth: 300 })
+      <label>Note<textarea name="note" maxlength="280" placeholder="Time of day, how often it shows up, what to look for"></textarea></label>
+      <div class="row"><button class="btn primary" type="submit"><i class="bi bi-link-45deg"></i>Pin it and copy link</button>
+      <button class="btn" type="button" data-act="save-draft"><i class="bi bi-bookmark"></i>Keep for me</button></div></form>`, { maxWidth: 300 })
     .on('popupclose', () => { draftMarker?.remove(); draftMarker = null; })
     .openPopup();
   draftMarker._g6 = p;
@@ -202,7 +214,7 @@ function readDraft() {
 }
 
 function addPin(pin, { copyIt = false } = {}) {
-  if (state.pins.length >= MAX_PINS) { toast(`Links hold up to ${MAX_PINS} pins`); return; }
+  if (state.pins.length >= MAX_PINS) { toast(`A link holds ${MAX_PINS} pins at most`); return; }
   state.pins.push({ x: +pin.x, y: +pin.y, title: String(pin.title || 'Pin').slice(0, 80), cat: catById[pin.cat || pin.category] ? (pin.cat || pin.category) : 'other', note: String(pin.note || '').slice(0, 280) });
   renderChips(); renderMarkers(); renderList(); renderCaption(); writeHash();
   if (copyIt) copy(shareUrl());
@@ -249,7 +261,7 @@ function wire() {
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-act]'); if (!b) return;
     const { act, kind, idx } = b.dataset;
-    if (act === 'save-draft') { const p = readDraft(); mine.push({ x: p.x, y: p.y, title: p.title, category: p.cat, note: p.note }); saveMine(); draftMarker.closePopup(); renderChips(); renderMarkers(); renderList(); toast('Saved to My pins (this browser)'); return; }
+    if (act === 'save-draft') { const p = readDraft(); mine.push({ x: p.x, y: p.y, title: p.title, category: p.cat, note: p.note }); saveMine(); draftMarker.closePopup(); renderChips(); renderMarkers(); renderList(); toast('Kept in this browser'); return; }
     const item = itemFor(kind, idx);
     if (act === 'copy' && item) {
       const st = kind === 'loc' ? { ...state, select: idx, view: { x: item.x, y: item.y, z: map.getZoom() } }
@@ -258,8 +270,18 @@ function wire() {
       copy(shareUrl(st));
     }
     if (act === 'submit' && item) window.open(submitUrl(item), '_blank', 'noopener');
-    if (act === 'keep') { const p = state.pins[+idx]; mine.push({ x: p.x, y: p.y, title: p.title, category: p.cat, note: p.note }); saveMine(); renderChips(); renderMarkers(); renderList(); toast('Saved to My pins'); }
+    if (act === 'keep') { const p = state.pins[+idx]; mine.push({ x: p.x, y: p.y, title: p.title, category: p.cat, note: p.note }); saveMine(); renderChips(); renderMarkers(); renderList(); toast('Kept in this browser'); }
     if (act === 'forget') { mine.splice(+idx, 1); saveMine(); map.closePopup(); renderChips(); renderMarkers(); renderList(); }
+  });
+  // Prompt-bar keys. Ignored while typing.
+  addEventListener('keydown', e => {
+    if (e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    const k = e.key.toLowerCase();
+    if (k === 'c') $('#share-view').click();
+    else if (k === 'l') $('#toggle-panel').click();
+    else if (k === '+' || k === '=') map.zoomIn();
+    else if (k === '-') map.zoomOut();
+    else if (k === 'escape') map.closePopup();
   });
   // Someone (or an agent) edited the hash: follow it.
   addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h !== lastHash) applyState(parseState(h), { fly: false }); });

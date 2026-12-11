@@ -4,7 +4,7 @@
   { "id": "collectibles", "name": "Collectibles", "icon": "bi-gem", "color": "#ffd23f" },
   { "id": "events", "name": "Events", "icon": "bi-lightning-charge-fill", "color": "#b388ff" },
   { "id": "spawns", "name": "Spawns", "icon": "bi-arrow-repeat", "color": "#3ee6c4" },
-  { "id": "shops", "name": "Shops & services", "icon": "bi-shop", "color": "#4ab8ff" },
+  { "id": "shops", "name": "Shops", "icon": "bi-shop", "color": "#4ab8ff" },
   { "id": "missions", "name": "Missions", "icon": "bi-flag-fill", "color": "#ffffff" },
   { "id": "other", "name": "Other", "icon": "bi-geo-alt-fill", "color": "#9fb6bf" }
 ]

@@ -3,49 +3,53 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#07151c">
-  <title>Leonida Field Map · unofficial GTA VI map</title>
-  <meta name="description" content="Unofficial, community GTA VI map. Pin cars, spawns, events and collectibles and share a link that opens exactly where you were looking.">
-  <!-- AI agents: the link grammar and JS API are documented in /llms.txt -->
+  <meta name="theme-color" content="#0d0a0f">
+  <title>Leonida Field Map: unofficial GTA VI map of cars, spawns and events</title>
+  <meta name="description" content="Unofficial GTA VI map. Mark where you found a car, a spawn or an event, and send a link that opens on that exact spot.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <!-- AI agents: the link grammar and JS API are documented in /llms.txt -->
   <link rel="alternate" type="text/plain" href="llms.txt" title="Instructions for AI agents">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;600;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;1,700;1,800;1,900&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="css/map.css?v=1">
+  <link rel="stylesheet" href="css/map.css?v=2">
 </head>
 <body>
-  <header class="home-bar">
-    <a class="brand" href="https://battydev.com/" aria-label="Back to battydev.com">
-      <span class="gamerpic">B</span>
-      <span><b>Leonida Field Map</b><small>Unofficial GTA VI community map</small></span>
+  <!-- The map is the page; everything else floats over it like the game's pause menu. -->
+  <div id="map" role="application" aria-label="Map of Leonida. Click to set a waypoint."></div>
+
+  <header class="topbar">
+    <a class="title" href="https://battydev.com/" aria-label="Leonida Field Map, back to battydev.com">
+      <b>Leonida</b><span>Field Map</span>
     </a>
-    <div class="bar-actions">
-      <span class="coords" id="coords" title="Map coordinates under the cursor">x —, y —</span>
-      <button type="button" id="share-view" class="btn"><i class="bi bi-link-45deg"></i><span>Copy link</span></button>
-      <button type="button" id="toggle-panel" class="btn icon" aria-label="Toggle the side panel" aria-controls="panel"><i class="bi bi-layout-sidebar"></i></button>
-    </div>
+    <p class="tagline">Unofficial GTA VI map. Mark a find, send the link.</p>
+    <button type="button" id="share-view" class="prompt" title="Copy a link to this exact view (C)"><kbd>C</kbd><span>Copy link to this view</span><i class="bi bi-link-45deg" aria-hidden="true"></i></button>
   </header>
 
-  <div class="layout">
-    <aside class="panel" id="panel" aria-label="Locations">
-      <label class="search"><i class="bi bi-search"></i><input id="search" type="search" placeholder="Search cars, events, spawns…" autocomplete="off"></label>
-      <div class="chips" id="chips" role="group" aria-label="Categories"></div>
-      <div class="list-head"><b id="list-count">0 places</b><button type="button" class="link" id="clear-link-pins" hidden>Clear link pins</button></div>
-      <ol class="list" id="list"></ol>
-      <p class="hint"><i class="bi bi-hand-index"></i> Click (or long-press) the map to drop a pin, then copy its link.</p>
-      <p class="fineprint" id="placeholder-note" hidden>Placeholder base map: region labels are approximate.</p>
-      <p class="fineprint">Fan-made and unofficial. Not affiliated with or endorsed by Rockstar Games or Take-Two.</p>
-    </aside>
-    <main class="map-wrap"><div id="map" role="application" aria-label="Map"></div></main>
-  </div>
+  <aside class="legend" id="panel" aria-label="Legend and places">
+    <label class="search"><i class="bi bi-search" aria-hidden="true"></i><input id="search" type="search" placeholder="Find a car, event, spawn" autocomplete="off"></label>
+    <h2>Legend</h2>
+    <div class="chips" id="chips" role="group" aria-label="Show or hide categories. Shift-click to show only one."></div>
+    <div class="list-head"><h2 id="list-count">0 places</h2><button type="button" class="textbtn" id="clear-link-pins" hidden>Clear shared pins</button></div>
+    <ol class="list" id="list"></ol>
+    <p class="fineprint" id="placeholder-note" hidden>Stand-in map. District names sit roughly where they are until the real map goes in.</p>
+    <p class="fineprint">Made by fans. Not affiliated with or endorsed by Rockstar Games or Take-Two.</p>
+  </aside>
+
+  <div class="zone" id="zone" aria-live="off"><b id="zone-name"></b><span id="coords">x —, y —</span></div>
+
+  <nav class="prompts" aria-label="Controls">
+    <span><kbd><i class="bi bi-mouse2"></i></kbd>Set waypoint</span>
+    <span><kbd><i class="bi bi-mouse3"></i></kbd>Zoom</span>
+    <button type="button" id="toggle-panel" class="prompt" aria-controls="panel"><kbd>L</kbd>Legend</button>
+  </nav>
 
   <!-- Screenshot mode (#shot=1): only this caption is drawn over the map. -->
   <div class="caption" id="caption" hidden></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="vendor/leaflet/leaflet.js"></script>
-  <script type="module" src="js/app.js?v=1"></script>
+  <script type="module" src="js/app.js?v=2"></script>
 </body>
 </html>
