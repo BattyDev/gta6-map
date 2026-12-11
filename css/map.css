@@ -57,7 +57,8 @@ kbd { display: inline-grid; place-items: center; min-width: 22px; height: 22px; 
 .list li button:hover small, .list li button:focus-visible small, .list li button.is-selected small { color: #444; }
 .list b { display: block; font-size: 18px; font-weight: 700; }
 .list small { color: var(--muted); font-size: 14px; }
-.empty { color: var(--muted); padding: 4px 0; }
+.empty { color: var(--muted); padding: 4px 14px; }
+.list-head h2 { margin-left: 0 !important; }
 .fineprint { color: #8c848b; font-size: 13px; margin-top: 14px; margin-bottom: 0; }
 
 /* Category icon: round with a white ring, sized by --s. */
