@@ -29,7 +29,8 @@ const fromLL = ll => ({ x: Math.round(ll.lng), y: Math.round(ll.lat) });
 
 let readyResolve; const ready = new Promise(r => (readyResolve = r));
 let pageSlugs = new Map(), lastListIds = [];
-let avail = null, chFilters = [], chCounts = {}; // chapter availability (data/availability.json)
+let avail = null, chFilters = [], chCounts = {};
+let custPins = {}, custFull = null; // customization: small pin index at start, the full file only when a store card asks // chapter availability (data/availability.json)
 let cfg, cats, catById, veh = null, media = null, gameplay = null, pinData, locations = [], locById = new Map(), catCounts = {}, mine = [];
 let state = parseState('');
 let map, baseLayer, markerLayer, dotRenderer, draftMarker = null, markerMode = null;
@@ -361,13 +362,39 @@ function availHtml(item) {
     <p class="links" title="${esc(ev[1])}">${link(a.source, `${ev[0]} · ${hostOf(a.source)}`)} <small>${a.checked ? 'checked ' + esc(a.checked) : 'source not re-read'}</small></p></div>`;
 }
 
+// ---------- customization on store and magazine pins ----------
+const TYPE_LABEL = { headwear: 'Headwear', tops: 'Tops', jackets: 'Jackets', bottoms: 'Bottoms', shorts: 'Shorts', 'one-pieces': 'One-pieces', sets: 'Sets', swimwear: 'Swimwear', shoes: 'Shoes', eyewear: 'Eyewear', jewelry: 'Jewelry', watches: 'Watches', masks: 'Masks', accessories: 'Accessories', other: 'Other gear', hair: 'Hair', 'facial-hair': 'Facial hair', 'hair-color': 'Hair color', makeup: 'Makeup', nails: 'Nails', tattoo: 'Tattoos', piercing: 'Piercings', grillz: 'Grillz' };
+const custUrl = qs => `${SITE}customize/?${qs}`;
+function custHtml(pinId) {
+  const c = custPins[pinId]; if (!c) return '';
+  const mag = c.magazine ? `<div class="cust mag"><p><span class="chap">Magazine style</span> <b>${esc(c.magazine.unlocks.join(' & '))}</b></p>
+    <p>${esc(c.magazine.family)}. Scan it here, then apply the look at ${c.magazine.applyAt === 'hair' ? 'a salon' : 'a tattoo parlor'}.</p>
+    ${c.magazine.prerequisite ? `<p><small>Reported prerequisite: ${esc(c.magazine.prerequisite)}</small></p>` : ''}
+    <p class="links"><a href="${esc(custUrl('view=magazines&mag=' + encodeURIComponent(c.magazine.id)))}">Unlocks and where to apply</a></p></div>` : '';
+  const stores = (c.stores || []).filter(s => Object.keys(s.counts).length).map(s => `<div class="cust"><p><span class="chap">Customization</span> <b>${esc(s.name)}</b>${s.ultimate ? ' <small>Ultimate Edition</small>' : ''}</p>
+    ${s.scopes.includes('retailer') ? '<p><small>Chain listing: branch stock varies.</small></p>' : ''}
+    ${Object.entries(s.counts).sort((a, b) => b[1] - a[1]).map(([t, n]) => `<details class="cust-type" data-store="${esc(s.id)}" data-type="${esc(t)}"><summary>${esc(TYPE_LABEL[t] || t)} <small>${n}</small></summary><ul class="cust-list"><li><small>Loading…</small></li></ul></details>`).join('')}
+    <p class="links"><a href="${esc(custUrl('view=stores&shop=' + encodeURIComponent(s.id)))}">Everything at ${esc(s.name)}</a></p></div>`).join('');
+  return mag + stores;
+}
+// A type opened in a store card lists its items; each opens the item's page, which links back here.
+async function fillCustList(det) {
+  if (det.dataset.filled) return;
+  det.dataset.filled = '1';
+  custFull ||= loadJson(cfg.customization);
+  const d = await custFull, sid = det.dataset.store, type = det.dataset.type;
+  const rows = d.items.filter(it => it.type === type && it.offers?.some(o => o.storeId === sid));
+  const price = it => it.offers.find(o => o.storeId === sid)?.price;
+  det.querySelector('.cust-list').innerHTML = rows.map(it => `<li><a href="${esc(custUrl('item=' + encodeURIComponent(it.id)))}">${esc(it.name)}</a> <small>${esc(it.characters?.length ? it.characters.map(c => c[0].toUpperCase() + c.slice(1)).join(' & ') : 'Either')}${Number.isFinite(price(it)) ? ' · ' + money(price(it)) : ''}</small></li>`).join('');
+}
+
 function popupHtml(item, kind, idx) {
   const c = catOf(item.category);
   const meta = esc((item.subName || c.name) + (item.region ? ' in ' + item.region : '')) + `<br>x ${Math.round(item.x)}, y ${Math.round(item.y)}`;
   const v = kind === 'loc' && VERIFY[item.verification];
   const badge = kind === 'loc' ? (v ? `<span class="tag ${v[1]}" title="${esc(v[2])}">${esc(v[0])}</span>` : item.verified ? '<span class="tag tag-verified">Verified</span>' : '')
     : kind === 'pin' ? '<span class="tag tag-link">Shared</span>' : '<span class="tag tag-mine">My pin</span>';
-  const cards = kind === 'loc' ? availHtml(item) + vehicleCard(item.id) + animalCard(item.id) + weaponCard(item.id) + shopCard(item.id) + placeMedia(item) : '';
+  const cards = kind === 'loc' ? availHtml(item) + custHtml(item.id) + vehicleCard(item.id) + animalCard(item.id) + weaponCard(item.id) + shopCard(item.id) + placeMedia(item) : '';
   const page = kind === 'loc' && pageSlugs.get(item.id);
   const fix = kind === 'loc' ? `https://github.com/${REPO}/issues/new?${new URLSearchParams({ template: 'correction.yml', title: `[Fix] ${item.title}`, place: item.id })}` : '';
   const extra = kind === 'loc' ? `<p class="links">${page ? `${link(SITE + 'place/' + page + '/', 'Details page')} ` : ''}${link(fix, 'Wrong spot?')}</p>` : '';
@@ -605,6 +632,8 @@ function wire() {
     img.replaceWith(a);
   }, true);
   document.addEventListener('click', e => { if (e.target.closest('[data-open-credits]')) { e.preventDefault(); $('#credits').showModal(); } });
+  document.addEventListener('toggle', e => { if (e.target.matches?.('details.cust-type') && e.target.open) fillCustList(e.target); }, true);
+  if (/(^|[#&])credits(&|$)/.test(location.hash)) $('#credits').showModal(); // other pages link "All sources and credits" here
   document.addEventListener('submit', e => {
     if (e.target.id !== 'draft') return;
     e.preventDefault();
@@ -763,7 +792,9 @@ async function main() {
   [cfg, cats, curated] = await Promise.all([loadJson('data/map.json'), loadJson('data/categories.json'), loadJson('data/locations.json')]);
   const optional = path => (path ? loadJson(path).catch(e => { console.warn(e); return null; }) : null);
   // The image indexes download alongside the pins; a link that opens a card needs them at once.
-  [pinData, veh, media, gameplay, avail] = await Promise.all([loadJson(cfg.pins), optional(cfg.vehicles), optional(cfg.media), optional(cfg.gameplay), optional(cfg.availability)]);
+  let cp;
+  [pinData, veh, media, gameplay, avail, cp] = await Promise.all([loadJson(cfg.pins), optional(cfg.vehicles), optional(cfg.media), optional(cfg.gameplay), optional(cfg.availability), optional(cfg.customizationPins)]);
+  custPins = cp?.pins || {};
   catById = Object.fromEntries(cats.map(c => [c.id, c]));
   buildLocations(curated);
   mine = loadMine();

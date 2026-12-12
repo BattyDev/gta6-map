@@ -3,6 +3,8 @@
 //   place/<slug>/index.html   one page per car-related place (facts, sources, map picture, map link)
 //   place/index.html          every one of them, grouped
 //   data/lookup/<group>.json  small lookup files (id, name, area, coordinates, links); index.json lists them
+//   browse/<category>/<sub>/  every place of one kind, as a plain list with map links (all 10,000+ places)
+//   data/customization-pins.json  which map pins are stores (items by type) or magazine scans, for the map's cards
 //   sitemap.xml               for search engines
 // The map's spoiler-free start is untouched: these pages are only reached by looking for one place.
 //
@@ -13,7 +15,8 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildPlaces, staticGroup, STATIC_GROUPS, assignSlugs, VERIFY, distance, fmtDistance } from '../js/places.js';
+import { buildPlaces, staticGroup, STATIC_GROUPS, assignSlugs, VERIFY, distance, fmtDistance, chapterShort } from '../js/places.js';
+import { pinIndex, indexCustomization } from '../js/custom-data.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://battydev.com/gta6-map/';
@@ -25,6 +28,7 @@ const read = p => JSON.parse(readFileSync(join(ROOT, p), 'utf8'));
 const cfg = read('data/map.json'), cats = read('data/categories.json'), curated = read('data/locations.json');
 const pinData = read(cfg.pins), veh = read(cfg.vehicles), media = read(cfg.media), gameplay = read(cfg.gameplay), availability = read(cfg.availability);
 const all = buildPlaces(pinData, cats, curated, veh, availability);
+const custom = read(cfg.customization), customPins = pinIndex(custom), cix = indexCustomization(custom);
 const places = all.filter(staticGroup).sort((a, b) => a.title.localeCompare(b.title) || a.id.localeCompare(b.id));
 const slugs = assignSlugs(places);
 
@@ -206,8 +210,68 @@ ${FOOT.replace(/\.\.\/\.\.\//g, '../')}
 `;
 }
 
+// ---------- browse pages: every place of one kind, as a plain list ----------
+// browse/ lists the legend categories, browse/<cat>/ its kinds, browse/<cat>/<sub>/ the places with map links.
+const subName = Object.fromEntries(pinData.categories.map(c => [c.id, c.name]));
+const subOf = l => l.sub || (l.verification === 'player_report' ? 'player-reports' : 'curated');
+const browse = new Map(); // cat -> sub -> [place]
+for (const l of all) { const c = cats.some(k => k.id === l.category) ? l.category : 'other'; const s = subOf(l); if (!browse.has(c)) browse.set(c, new Map()); const m = browse.get(c); if (!m.has(s)) m.set(s, []); m.get(s).push(l); }
+const nameOfSub = s => subName[s] || (s === 'player-reports' ? 'Player reports' : 'Curated places');
+const shell = (depth, title, desc, crumbs, body) => `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)} | Leonida Field Map</title>
+<meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="${SITE}${'browse/' + crumbs.map(c => c[0]).filter(Boolean).join('/') + (crumbs.length ? '/' : '')}">
+<meta property="og:title" content="${esc(title)} | BattyDev's Interactive Map of Leonida">
+<meta property="og:image" content="${SITE}assets/social.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="${'../'.repeat(depth)}css/place.css">
+</head>
+<body>
+<nav class="crumbs"><a href="${'../'.repeat(depth)}">Leonida Field Map</a> / ${depth > 1 ? `<a href="${'../'.repeat(depth - 1)}">Browse</a>` : 'Browse'}${crumbs.map(([, t, href]) => ` / ${href ? `<a href="${href}">${esc(t)}</a>` : esc(t)}`).join('')}</nav>
+<main>
+${body}
+</main>
+${FOOT.replace(/\.\.\/\.\.\//g, '../'.repeat(depth))}
+</body>
+</html>
+`;
+const catShowAll = (c, s) => { const cat = cats.find(k => k.id === c); return `${SITE}#cat=${cat?.split && s ? `${c}.${s}` : c}`; };
+function browseRow(l, depth) {
+  const up = '../'.repeat(depth);
+  const store = customPins[l.id]?.stores, mag = customPins[l.id]?.magazine;
+  const extra = [
+    slugs.has(l.id) ? `<a href="${up}place/${slugs.get(l.id)}/">details</a>` : '',
+    store ? store.map(s => `<a href="${up}customize/?view=stores&amp;shop=${encodeURIComponent(s.id)}">${esc(s.name)} items</a>`).join(' ') : '',
+    mag ? `<a href="${up}customize/?view=magazines&amp;mag=${encodeURIComponent(mag.id)}">${esc(mag.unlocks.join(' & '))}</a>` : '',
+  ].filter(Boolean).join(' · ');
+  const ch = chapterShort(l);
+  return `<li><a href="${SITE}#p=${esc(l.id)}">${esc(l.title)}</a> <small>${esc(l.zone || l.region || '')}${ch ? ' · ' + esc(ch) : ''}${extra ? ' · ' : ''}</small>${extra ? `<small>${extra}</small>` : ''}</li>`;
+}
+const browseOut = new Map();
+browseOut.set('browse/index.html', shell(1, 'Browse every place on the map', 'Every kind of place on the Leonida Field Map, from cars and stunts to stores and collectibles, as plain lists with map links.', [],
+  `<h1>Browse</h1><p>Every place on the map by kind, as plain lists. Each place opens on the map; each kind has a "Show all on the map" link.</p>
+<p><a class="cta" href="../customize/">Customization: clothes, hair, tattoos and magazine styles</a></p>
+${cats.filter(c => browse.has(c.id)).map(c => { const subs = [...browse.get(c.id)]; const n = subs.reduce((t, [, l]) => t + l.length, 0);
+    return `<section><h2><a href="${c.id}/">${esc(c.name)}</a> <small>${n.toLocaleString('en-US')}</small></h2><ul class="index">${subs.sort((a, b) => nameOfSub(a[0]).localeCompare(nameOfSub(b[0]))).map(([s, l]) => `<li><a href="${c.id}/${s}/">${esc(nameOfSub(s))}</a> <small>${l.length}</small></li>`).join('')}</ul></section>`; }).join('\n')}`));
+for (const [c, subs] of browse) {
+  const cat = cats.find(k => k.id === c) || { id: c, name: c };
+  browseOut.set(`browse/${c}/index.html`, shell(2, `${cat.name} in GTA VI`, `Every kind of ${cat.name.toLowerCase()} on the Leonida Field Map, with map links.`, [[c, cat.name]],
+    `<h1>${esc(cat.name)}</h1><p><a class="cta" href="${catShowAll(c)}">Show all on the map</a></p><ul class="index">${[...subs].sort((a, b) => nameOfSub(a[0]).localeCompare(nameOfSub(b[0]))).map(([s, l]) => `<li><a href="${s}/">${esc(nameOfSub(s))}</a> <small>${l.length}</small></li>`).join('')}</ul>`));
+  for (const [s, list] of subs) {
+    const sorted = list.slice().sort((a, b) => (a.zone || '').localeCompare(b.zone || '') || a.title.localeCompare(b.title));
+    browseOut.set(`browse/${c}/${s}/index.html`, shell(3, `${nameOfSub(s)} in GTA VI`, `All ${list.length} ${nameOfSub(s).toLowerCase()} on the Leonida Field Map, each with a link that opens it on the map.`, [[c, cat.name, '../'], [s, nameOfSub(s)]],
+      `<h1>${esc(nameOfSub(s))}</h1><p class="kind">${esc(cat.name)} · ${list.length} place${list.length === 1 ? '' : 's'}</p><p><a class="cta" href="${catShowAll(c, s)}">Show all on the map</a></p>
+<ul class="browse">${sorted.map(l => browseRow(l, 3)).join('\n')}</ul>`));
+  }
+}
+
 // ---------- write (or check) ----------
-const outputs = new Map();
+const outputs = new Map(browseOut);
+outputs.set('data/customization-pins.json', JSON.stringify({ note: 'Map pins that are customization stores (item counts by type) or magazine scans. Full data: data/leonida-customization.json.', pins: customPins }) + '\n');
 for (const l of places) outputs.set(`place/${slugs.get(l.id)}/index.html`, placePage(l));
 outputs.set('place/index.html', indexPage());
 const lookupIndex = { site: SITE, updated: pinData.updated || null, note: 'Small lookup files for the car-related places. Each entry has its map link, its own page and, where captured, a map picture. Full data: data/leonida-pins.json.', groups: [] };
@@ -218,21 +282,25 @@ for (const [gid, g] of Object.entries(STATIC_GROUPS)) {
   outputs.set(`data/lookup/${gid}.json`, JSON.stringify({ group: gid, name: g.name, count: list.length, places: list }, null, 1) + '\n');
 }
 outputs.set('data/lookup/index.json', JSON.stringify(lookupIndex, null, 1) + '\n');
-outputs.set('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[SITE, SITE + 'place/', SITE + 'guide/', SITE + 'llms.txt', ...places.map(l => pageUrl(l.id))].map(u => `<url><loc>${esc(u)}</loc></url>`).join('\n')}\n</urlset>\n`);
+outputs.set('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[SITE, SITE + 'place/', SITE + 'guide/', SITE + 'customize/', SITE + 'llms.txt', ...places.map(l => pageUrl(l.id)), ...[...browseOut.keys()].map(p => SITE + p.replace(/index\.html$/, ''))].map(u => `<url><loc>${esc(u)}</loc></url>`).join('\n')}\n</urlset>\n`);
 
 // Pages for places that left the set are removed, so links never point at stale facts.
 const keep = new Set(places.map(l => slugs.get(l.id)));
 const stale = existsSync(join(ROOT, 'place')) ? readdirSync(join(ROOT, 'place'), { withFileTypes: true }).filter(d => d.isDirectory() && !keep.has(d.name)).map(d => d.name) : [];
+const browseFiles = dir => (existsSync(join(ROOT, dir)) ? readdirSync(join(ROOT, dir), { recursive: true, withFileTypes: true }).filter(d => d.isFile()).map(d => join(d.parentPath ?? d.path, d.name).slice(ROOT.length + 1).replace(/\\/g, '/')) : []);
+const staleBrowse = browseFiles('browse').filter(p => !browseOut.has(p));
 
 if (CHECK) {
   const bad = [...outputs].filter(([p, body]) => !existsSync(join(ROOT, p)) || readFileSync(join(ROOT, p), 'utf8') !== body).map(([p]) => p);
+  stale.push(...staleBrowse.map(p => '../' + p));
   if (bad.length || stale.length) { console.error(`Out of date: ${[...bad, ...stale.map(s => 'place/' + s + '/ (stale)')].slice(0, 10).join(', ')}${bad.length > 10 ? ' …' : ''}\nRun: node tools/build-pages.mjs`); process.exit(1); }
   console.log(`Pages up to date: ${places.length} places.`);
   process.exit(0);
 }
 for (const s of stale) rmSync(join(ROOT, 'place', s), { recursive: true, force: true });
+for (const p of staleBrowse) rmSync(join(ROOT, p), { force: true });
 for (const [p, body] of outputs) { mkdirSync(dirname(join(ROOT, p)), { recursive: true }); writeFileSync(join(ROOT, p), body); }
-console.log(`Wrote ${places.length} place pages, ${lookupIndex.groups.length} lookup files, the index and sitemap.xml${stale.length ? `; removed ${stale.length} stale` : ''}.`);
+console.log(`Wrote ${places.length} place pages, ${browseOut.size} browse pages, ${lookupIndex.groups.length} lookup files, the customization pin index, the index and sitemap.xml${stale.length ? `; removed ${stale.length} stale` : ''}.`);
 
 // ---------- map pictures ----------
 if (IMAGES) {

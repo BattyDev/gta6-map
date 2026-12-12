@@ -17,6 +17,13 @@ A printable guide or route from any of them (the address is the guide; open it a
   https://battydev.com/gta6-map/guide/?set=vehicles&q=donk&route=1
   https://battydev.com/gta6-map/guide/?ids=<id>,<id>,<id>&route=1&title=My%20car%20run
   set=vehicles|car-shops|car-meets|wildlife, ids= exact places in order, q= filter, route=1 nearest-next order.
+Every place by kind, as plain lists with map links: https://battydev.com/gta6-map/browse/<category>/<kind>/
+  (e.g. browse/shops/tattoos/, browse/stunts/races/; browse/ lists them all)
+Clothes, hair, tattoos and magazine styles (Jason and Lucia): https://battydev.com/gta6-map/customize/
+  ?view=items|stores|magazines  &char=jason|lucia &type=tattoo &acq=magazine &store=<store id> &zone=Back &q=text
+  &item=<item id> | &shop=<store id> | &mag=<magazine id> opens one. Data: data/leonida-customization.json
+  (stores[].locations[].mapPinId and magazines[].mapPinId are map pin ids; open them with #p=<id>).
+  Offer scope "retailer" means a chain listing: branch stock varies. guidePrice on a magazine unlock is not a shop price.
 For anything else (collectibles, landmarks, 10,000+ places), use the full data or the map API below.
 
 ## Coordinates

@@ -56,3 +56,9 @@ button.btn.primary { background: linear-gradient(100deg, var(--sun-1), var(--sun
   .leg, .stop .n { color: #111; }
   a[href^="http"]::after { content: ""; }
 }
+
+/* browse/ lists */
+.browse { list-style: none; padding: 0; }
+.browse li { padding: 6px 0; border-bottom: 1px solid var(--line); }
+.browse li small { display: inline; }
+.browse li small + small { display: block; }

@@ -19,3 +19,11 @@ For coding agents working in this repo. Agents *using* the live map should read 
 - Search (`searchLocations` in `js/state.js`) uses near-miss matches only when nothing matches exactly.
 - Map pictures (`place/*/map.jpg`) show tiles and pins only, never the Rockstar card art (screenshot mode opens no popups).
 - Chapter tags live in `data/availability.json` (routes with pins, chapter, trigger, condition, evidence, source). Add car milestones (find / drive / register) only where the source says so; leave `chapter` null for clue, collectible or edition routes. Verify pin ids against `leonida-pins.json`; tests fail on unknown ids. Rebuild pages afterwards.
+
+## Customization and browse pages (added 2026-12-11)
+- `data/leonida-customization.json` comes from the Codex scrape folder; replace the whole file to refresh it, then run `node tools/build-pages.mjs` (it rewrites `data/customization-pins.json`, the small index the map loads at start; the full file loads only when a store type is opened or on `customize/`).
+- `js/custom-data.js` holds the shared rules (scope labels, chapter text, grouping, where-to-buy, apply-after-scan, the pin index). The browse page, the map cards, the builder and `tests/customization.test.mjs` all use it.
+- Offer scopes: `menu` and `catalog_store` are per shop; `retailer` is a chain listing shown as "Branch stock varies". Show `offer.price` only where present; `catalogPriceRange`, colorway prices and magazine `guidePrice` are source-level and labelled so.
+- Empty `characters` means either character. A null chapter means unknown; never copy a pack's chapter (`progressionNotes`) onto items.
+- `browse/` pages are generated for every category and kind; stale ones are removed and CI's `--check` catches drift.
+- Credits for this data live in the credits dialog (index.html), the `customize/` footer and `data/CUSTOMIZATION-CREDITS.md`.

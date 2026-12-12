@@ -28,7 +28,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;1,700;1,800;1,900&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="css/map.css?v=11">
+  <link rel="stylesheet" href="css/map.css?v=12">
 </head>
 <body>
   <noscript><p>The interactive map needs JavaScript. Without it, browse <a href="place/">every car, mod shop and car meet as plain pages</a>, or read <a href="llms.txt">llms.txt</a> for the data files.</p></noscript>
@@ -56,7 +56,7 @@
     <p class="fineprint" id="legacy-note" hidden></p>
     <p class="fineprint">Base map: GTADB's Yanis v18, a community reconstruction. Small local differences from the game are possible.</p>
     <p class="fineprint">Card images: game imagery &copy; Rockstar Games, credited on each picture. <button type="button" class="textbtn" data-open-credits>Sources and credits</button></p>
-    <p class="fineprint">Every car, mod shop and car meet also has a plain page: <a href="place/">car locations</a>. Make a printable <a href="guide/">guide or route</a>. For bots: <a href="llms.txt">llms.txt</a> and <a href="data/lookup/index.json">lookup files</a>.</p>
+    <p class="fineprint"><a href="customize/"><b>Customization</b></a>: clothes, hair, tattoos and magazine styles. <a href="browse/">Browse every place</a> as plain lists. Every car, mod shop and car meet also has a plain page: <a href="place/">car locations</a>. Make a printable <a href="guide/">guide or route</a>. For bots: <a href="llms.txt">llms.txt</a> and <a href="data/lookup/index.json">lookup files</a>.</p>
     <p class="fineprint">Made by fans. Not affiliated with or endorsed by Rockstar Games or Take-Two.</p>
   </aside>
 
@@ -100,6 +100,13 @@
       <li>Individual vehicle facts and Willie's livery examples keep the guide or capture they came from, linked on each card. <a href="https://www.rockstargames.com/VI/add-ons/ultimate-edition" target="_blank" rel="noopener">Rockstar Ultimate Edition</a> <a href="https://thegameswiki.com/gta6/wiki/one-eyed-willies-auto-shop" target="_blank" rel="noopener">The Games Wiki Willie's guide</a></li>
     </ul>
 
+    <h3>Character customization</h3>
+    <ul>
+      <li><b>GTA6Help</b>: the clothing catalog rows, appearance menus, retailer relationships and the clothing store map. We normalize the fields, match stores to the map's pins and link each item back to its source page for previews. The CC BY licence of the GTA6Help map export covers the fields in that export. <a href="https://gta6help.com/clothing/" target="_blank" rel="noopener">Catalog and store map</a> <a href="https://gta6help.com/map/data/#sources-licences-and-credit" target="_blank" rel="noopener">Map export licence</a> <a href="https://gta6help.com/terms/" target="_blank" rel="noopener">GTA6Help terms</a></li>
+      <li><b>GTA 6 Fits</b>: magazine names, unlocks and reported prices. <b>The Games Wiki</b> and <b>Rota Leonida</b> were used to check locations; <b>Push Square</b> documents the scan and apply workflow. Magazine hints are paraphrased and joined to the map's pins. <a href="https://gtafits.com/guides/gta-6-magazine-locations" target="_blank" rel="noopener">GTA 6 Fits</a> <a href="https://thegameswiki.com/gta6/wiki/magazine-styles" target="_blank" rel="noopener">The Games Wiki</a> <a href="https://rotaleonida.com/en/collection/tattoos" target="_blank" rel="noopener">Rota Leonida</a> <a href="https://www.pushsquare.com/guides/gta-6-magazine-style-locations" target="_blank" rel="noopener">Push Square</a></li>
+      <li><b>Rockstar Games</b> documents edition bonuses; <b>PC Gamer</b> and <b>NiaMeowDB</b> supply the chapter observations. <a href="https://www.rockstargames.com/VI/editions/ultimate-edition" target="_blank" rel="noopener">Rockstar Games</a> <a href="https://www.pcgamer.com/games/grand-theft-auto/gta-6-ultimate-edition-bonuses/" target="_blank" rel="noopener">PC Gamer</a> <a href="https://meowdb.com/gta6/tattoos" target="_blank" rel="noopener">NiaMeowDB</a></li>
+    </ul>
+
     <h3 id="credits-images">Images and video</h3>
     <p>All GTA VI game imagery and footage is <b>&copy; Rockstar Games</b>. The CC BY licences above cover map data only; they grant no right to republish the game's pictures. This site stores no images: every picture and clip is linked from where it was published, with its credit beside it.</p>
     <ul>
@@ -122,6 +129,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="vendor/leaflet/leaflet.js"></script>
-  <script type="module" src="js/app.js?v=15"></script>
+  <script type="module" src="js/app.js?v=16"></script>
 </body>
 </html>

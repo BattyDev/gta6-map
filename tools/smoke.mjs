@@ -42,6 +42,28 @@ const res = await page.goto(BASE + 'place/charred-toros/');
 check(res.ok() && (await page.textContent('h1')) === 'Charred Toros' && await page.locator('a.cta').count() === 1, 'plain place page');
 await open('guide/?set=vehicles&route=1');
 check(await page.locator('article.stop').count() > 50, 'guide lists the vehicles as a route');
+// Customization on a phone: store -> item -> pin, magazine scan vs apply, Back, direct links.
+const phone = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+phone.on('pageerror', e => errors.push(String(e)));
+const popen = async url => { await phone.goto('about:blank'); await phone.goto(BASE + url); await phone.waitForSelector('html[data-ready="1"]', { timeout: 60000 }); };
+await popen('customize/?view=stores&shop=store:salon-onyx-salon');
+check((await phone.textContent('#sheet-title')).trim() === 'Onyx Salon', 'customize: a direct store link opens the store');
+await phone.click('#sheet details summary'); await phone.locator('#sheet .inv a').first().tap();
+check(phone.url().includes('item=appearance'), 'customize: store opens an item');
+await phone.goBack();
+check(phone.url().includes('shop=store:salon-onyx-salon') && (await phone.textContent('#sheet-title')).trim() === 'Onyx Salon', 'customize: Back returns to the store');
+await phone.goForward(); await phone.locator('#sheet .maplink').first().tap();
+await phone.waitForSelector('html[data-ready="1"]'); await phone.waitForSelector('.leaflet-popup .cust', { timeout: 15000 }).catch(() => {});
+check(/#.*p=game:barbers-/.test(phone.url()) && await phone.locator('.leaflet-popup .cust').count() > 0, 'customize: an item location opens its pin, with the shop inventory');
+await popen('customize/?view=magazines&mag=magazine:47d8f57b');
+check((await phone.getAttribute('#sheet a.cta', 'href')).endsWith('#p=game:style-magazines-47d8f57b') && await phone.locator('#sheet .step:nth-of-type(3) .offer').count() >= 2, 'customize: Pop Star scans at its pin and applies at salons');
+await popen('customize/?item=' + encodeURIComponent('clothing:body-armor'));
+check(await phone.locator('#sheet .scope', { hasText: 'Branch stock varies' }).count() > 0, 'customize: chain listings say branch stock varies');
+await popen('#p=game:tattoo-magazines-d36cbdc4'); await phone.waitForSelector('.leaflet-popup .cust.mag', { timeout: 15000 }).catch(() => {});
+check(/Tower.*Priestess|Priestess.*Tower/.test(await phone.textContent('.leaflet-popup .cust.mag').catch(() => '')), 'customize: the tarot pin shows both unlocks');
+const br = await phone.goto(BASE + 'browse/stunts/races/');
+check(br.ok() && await phone.locator('ul.browse li').count() > 5, 'browse: a category page lists its places');
+
 check(errors.length === 0, 'no page errors' + (errors.length ? ': ' + errors.join(' | ') : ''));
 
 await browser.close(); server.close();

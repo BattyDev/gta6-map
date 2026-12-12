@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GTA VI clothes, hair, tattoos and magazine styles | BattyDev's Interactive Map of Leonida</title>
+<meta name="description" content="Browse GTA VI Story Mode customization for Jason and Lucia: clothes, shoes, hair, makeup, tattoos and more, where to buy or apply each one, and where to scan every magazine style. Every store and magazine opens on the map.">
+<link rel="canonical" href="https://battydev.com/gta6-map/customize/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GTA VI customization: clothes, hair, tattoos and magazine styles">
+<meta property="og:url" content="https://battydev.com/gta6-map/customize/">
+<meta property="og:image" content="https://battydev.com/gta6-map/assets/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="../css/place.css">
+<link rel="stylesheet" href="../css/customize.css?v=1">
+</head>
+<body class="cust-page">
+<!--
+  Links restore what they show (all optional):
+    ?view=items|stores|magazines
+    &char=jason|lucia  &type=tattoo  &acq=magazine  &store=store:<id>  &zone=Back  &q=text   (filters)
+    &item=<item id>   &shop=<store id>   &mag=<magazine id>                                    (an open detail)
+  Data: ../data/leonida-customization.json
+-->
+<nav class="crumbs"><a href="../">Leonida Field Map</a> / <a href="../browse/">Browse</a> / Customization</nav>
+<header class="cust-head">
+  <h1>Customization</h1>
+  <p class="kind">Story Mode clothes, hair, tattoos and magazine styles for Jason and Lucia. Every store and magazine opens on the map.</p>
+  <nav class="tabs" role="tablist" aria-label="Customization views">
+    <button type="button" role="tab" data-view="items">Items</button>
+    <button type="button" role="tab" data-view="stores">Stores</button>
+    <button type="button" role="tab" data-view="magazines">Magazine Styles</button>
+  </nav>
+  <form class="filters" id="filters" onsubmit="return false">
+    <input type="search" name="q" placeholder="Search names, brands, body areas" aria-label="Search" autocomplete="off">
+    <div class="seg" role="group" aria-label="Character">
+      <label><input type="radio" name="char" value=""> Both</label>
+      <label><input type="radio" name="char" value="jason"> Jason</label>
+      <label><input type="radio" name="char" value="lucia"> Lucia</label>
+    </div>
+    <select name="type" aria-label="Item type" data-for="items"></select>
+    <select name="store" aria-label="Store" data-for="items"></select>
+    <select name="acq" aria-label="How it unlocks" data-for="items"></select>
+    <select name="zone" aria-label="Tattoo body area" data-for="items" hidden></select>
+    <select name="stype" aria-label="Store type" data-for="stores"></select>
+  </form>
+</header>
+<main>
+  <p class="count" id="count" aria-live="polite">Loading…</p>
+  <ol class="rows" id="rows"></ol>
+  <p><button type="button" class="more" id="more" hidden>Show more</button></p>
+</main>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <button type="button" class="sheet-close" id="sheet-close" aria-label="Close"><i class="bi bi-x-lg"></i></button>
+    <div id="sheet-body"></div>
+  </div>
+</div>
+
+<footer>
+  <p>Fan-made. Not affiliated with or endorsed by Rockstar Games or Take-Two Interactive. Game imagery &copy; Rockstar Games; previews stay on their source pages.</p>
+  <p>Catalog, appearance menus, retailers and store map: <a href="https://gta6help.com/clothing/" rel="noopener">GTA6Help</a> (map export <a href="https://gta6help.com/map/data/#sources-licences-and-credit" rel="noopener">CC BY 4.0</a>; <a href="https://gta6help.com/terms/" rel="noopener">terms</a>).
+    Magazine names, unlocks and guide prices: <a href="https://gtafits.com/guides/gta-6-magazine-locations" rel="noopener">GTA 6 Fits</a>. Locations checked with <a href="https://thegameswiki.com/gta6/wiki/magazine-styles" rel="noopener">The Games Wiki</a> and <a href="https://rotaleonida.com/en/collection/tattoos" rel="noopener">Rota Leonida</a>; scan and apply workflow: <a href="https://www.pushsquare.com/guides/gta-6-magazine-style-locations" rel="noopener">Push Square</a>. Magazine hints are paraphrased.
+    Editions: <a href="https://www.rockstargames.com/VI/editions/ultimate-edition" rel="noopener">Rockstar Games</a>; chapter observations: <a href="https://www.pcgamer.com/games/grand-theft-auto/gta-6-ultimate-edition-bonuses/" rel="noopener">PC Gamer</a> and <a href="https://meowdb.com/gta6/tattoos" rel="noopener">NiaMeowDB</a>.</p>
+  <p>Map tiles: GTA VI Map Tiles, YANIS v18, &copy; GTADB.ORG and contributors, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>. <a href="../#credits">All sources and credits</a>.</p>
+</footer>
+<script type="module" src="../js/customize.js?v=1"></script>
+</body>
+</html>

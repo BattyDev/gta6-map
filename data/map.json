@@ -12,6 +12,8 @@
   "media": "data/leonida-media.json",
   "gameplay": "data/leonida-gameplay-media.json",
   "availability": "data/availability.json",
+  "customization": "data/leonida-customization.json",
+  "customizationPins": "data/customization-pins.json",
   "_images": "Card images are linked, never copied. Pictures from hosts in images.embed are shown in the card; everything else (where the right to embed is unclear) becomes a credited link to its original page. All game imagery is (c) Rockstar Games.",
   "images": {
     "embed": [
