@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- maximum-scale=1: the map has its own zoom, so a double tap or a focused text box never zooms the page. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0d0a0f">
   <title>Leonida Field Map: unofficial GTA VI map of cars, spawns and events</title>
   <meta name="description" content="Unofficial GTA VI map. Mark where you found a car, a spawn or an event, and send a link that opens on that exact spot.">
@@ -27,7 +28,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;1,700;1,800;1,900&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="css/map.css?v=10">
+  <link rel="stylesheet" href="css/map.css?v=11">
 </head>
 <body>
   <noscript><p>The interactive map needs JavaScript. Without it, browse <a href="place/">every car, mod shop and car meet as plain pages</a>, or read <a href="llms.txt">llms.txt</a> for the data files.</p></noscript>
@@ -47,6 +48,7 @@
     <h2>Legend</h2>
     <div class="chip-tools"><span>Show</span><button type="button" class="textbtn" id="cats-all">All</button><button type="button" class="textbtn" id="cats-none">None</button></div>
     <div class="chips" id="chips" role="group" aria-label="Show or hide categories. Shift-click to show only one."></div>
+    <div id="subchips"></div>
     <h2 class="chap-head">Available from</h2>
     <div class="chips" id="chapters" role="group" aria-label="Show places by the chapter their documented route opens in. Shift-click to show only one."></div>
     <div class="list-head"><h2 id="list-count">0 places</h2><button type="button" class="textbtn" id="make-guide" hidden title="A printable list of the car places in this list">Make a guide</button><button type="button" class="textbtn" id="clear-link-pins" hidden>Clear shared pins</button></div>
@@ -120,6 +122,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="vendor/leaflet/leaflet.js"></script>
-  <script type="module" src="js/app.js?v=14"></script>
+  <script type="module" src="js/app.js?v=15"></script>
 </body>
 </html>

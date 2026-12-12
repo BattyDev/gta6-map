@@ -30,6 +30,9 @@ const open = async url => { await page.goto('about:blank'); await page.goto(BASE
 await open('');
 check(await page.isVisible('#spoiler-note'), 'map opens spoiler-free with the note');
 check((await page.textContent('#list-count')).startsWith('0 places'), 'no places shown before choosing');
+await page.click('.chip[data-cat="stunts"]');
+await page.click('.sub-chip[data-sub="races"]', { modifiers: ['Shift'] });
+check(page.url().endsWith('cat=stunts.races') && await page.locator('.sub-chip').count() === 7, 'stunts split into their parts');
 await open('#p=game:standout-vehicles-201c05fb');
 await page.waitForSelector('.leaflet-popup h3', { timeout: 15000 }).catch(() => {});
 check((await page.textContent('.leaflet-popup h3').catch(() => '')).includes('Charred Toros'), 'a place link opens its card');

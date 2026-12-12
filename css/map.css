@@ -220,3 +220,16 @@ body.shot .leaflet-bottom.leaflet-right { bottom: 0; }
 .avail dd { margin: 0; }
 .avail-unknown { border: 0; background: none; padding: 0; color: var(--muted); font-size: 13px; }
 .avail-unknown .chap { background: #3a3540; color: #cfc8ce; }
+
+/* Parts of a split category (Stunts) */
+#subchips .subgroup { margin: 6px 0 0 14px; padding-left: 8px; border-left: 2px solid #2c2730; }
+#subchips h3 { display: flex; align-items: center; gap: 6px; margin: 4px 0 2px; font: italic 800 15px var(--font); color: var(--muted); }
+#subchips h3 .blip { --s: 16px; }
+.sub-chip { font-size: 14px; padding: 4px 8px; }
+.chip[aria-pressed="mixed"] .blip { filter: grayscale(.5); opacity: .75; }
+.chip[aria-pressed="mixed"] .n::after { content: " (some)"; color: var(--muted); font-size: 12px; }
+
+/* Phones: no page zoom from a double tap on controls, and text boxes big enough that iPhone doesn't zoom into them. */
+html, body { touch-action: manipulation; }
+@media (pointer: coarse) { .pop input, .pop select, .pop textarea, .search input { font-size: 16px; } }
+#subchips .chips { grid-template-columns: minmax(0, 1fr); }

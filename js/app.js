@@ -45,13 +45,32 @@ function catOf(id) { return catById[id] || catById.other; }
 // Spoiler-free by default: with no cat= in the link nothing is shown until the visitor picks
 // categories. cat=all shows everything. A selected place, link pins and the visitor's own pins
 // always show, and a search looks everywhere, because the visitor asked for those.
+// Categories marked "split" in categories.json (Stunts) also take one filter per sub-category:
+// cat=stunts shows every stunt, cat=stunts.stunt-jumps,stunts.races only those two.
 const allOn = () => !!state.cats?.includes('all');
 function catVisible(id) { const c = state.cats || []; return c.includes('all') || c.includes(id) || (!catById[id] && c.includes('other')); }
+let subsByCat = {}; // split category id -> [{ id, name, count }]
+const subToken = (catId, sub) => catId + '.' + sub;
+const isSubToken = t => { const i = t.indexOf('.'); return i > 0 && !!subsByCat[t.slice(0, i)]; };
+function subOn(catId, sub) { return catVisible(catId) || (state.cats || []).includes(subToken(catId, sub)); }
+function catPressed(id) { // true, false or 'mixed' (some of a split category's parts)
+  if (catVisible(id) || !subsByCat[id]) return catVisible(id);
+  const n = subsByCat[id].filter(s => subOn(id, s.id)).length;
+  return n === 0 ? false : n === subsByCat[id].length ? true : 'mixed';
+}
+const placeCatVisible = l => (subsByCat[l.category] ? subOn(l.category, l.sub) : catVisible(l.category));
 // Chapter filter: no ch= means every chapter, Unknown included. The selected place always shows.
 const chVisible = l => !state.ch || state.ch.includes(chapterKey(l));
-const locVisible = l => catVisible(l.category) && chVisible(l);
-const onCats = () => allOn() ? cats.map(c => c.id) : (state.cats || []).filter(id => catById[id]);
-function setCats(ids) { state.cats = !ids.length ? null : ids.length === cats.length ? ['all'] : ids; }
+const locVisible = l => placeCatVisible(l) && chVisible(l);
+const onCats = () => allOn() ? cats.map(c => c.id) : (state.cats || []).filter(id => catById[id] || isSubToken(id));
+function setCats(ids) {
+  let out = [...new Set(ids)];
+  // Every part of a split category on: say it with the category alone.
+  for (const [cid, subs] of Object.entries(subsByCat))
+    if (!out.includes(cid) && subs.every(s => out.includes(subToken(cid, s.id)))) out = [...out.filter(t => !t.startsWith(cid + '.')), cid];
+  else if (out.includes(cid)) out = out.filter(t => !t.startsWith(cid + '.'));
+  state.cats = !out.length ? null : cats.every(c => out.includes(c.id)) ? ['all'] : out;
+}
 const focusZoom = () => cfg.focusZoom ?? 5;
 
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 1800); }
@@ -65,6 +84,12 @@ async function copy(text, msg = 'Link copied') {
 // export category ids, "fromGroups" whole export groups; "from" wins.
 function buildLocations(curated) {
   locations = buildPlaces(pinData, cats, curated, veh, avail);
+  subsByCat = {};
+  for (const c of cats) if (c.split) {
+    const m = new Map();
+    for (const l of locations) if (l.category === c.id && l.sub) { const s = m.get(l.sub) || { id: l.sub, name: l.subName || l.sub, count: 0 }; s.count++; m.set(l.sub, s); }
+    subsByCat[c.id] = [...m.values()].sort((a, b) => b.count - a.count);
+  }
   chFilters = chapterFilters(avail); chCounts = {};
   for (const l of locations) { const k = chapterKey(l); chCounts[k] = (chCounts[k] || 0) + 1; }
   locById = new Map(locations.map(l => [l.id, l]));
@@ -417,7 +442,10 @@ function renderChips() {
   const n = { ...catCounts };
   for (const l of [...mine, ...state.pins.map(p => ({ category: p.cat }))]) { const k = catById[l.category] ? l.category : 'other'; n[k] = (n[k] || 0) + 1; }
   $('#chapters').innerHTML = chFilters.map(f => `<button type="button" class="chip ch-chip" data-ch="${f.id}"${f.hint ? ` title="${esc(f.hint)}"` : ''} aria-pressed="${!state.ch || state.ch.includes(f.id)}"><span class="n">${esc(f.name)}</span> <small>${(chCounts[f.id] || 0).toLocaleString('en-US')}</small></button>`).join('');
-  $('#chips').innerHTML = cats.map(c => `<button type="button" class="chip" data-cat="${c.id}" aria-pressed="${catVisible(c.id)}" >${blipHtml(c)}<span class="n">${esc(c.name)}</span> <small>${(n[c.id] || 0).toLocaleString('en-US')}</small></button>`).join('');
+  $('#chips').innerHTML = cats.map(c => `<button type="button" class="chip" data-cat="${c.id}" aria-pressed="${catPressed(c.id)}" >${blipHtml(c)}<span class="n">${esc(c.name)}</span> <small>${(n[c.id] || 0).toLocaleString('en-US')}</small></button>`).join('');
+  // A split category's parts appear under the legend while any of it is on.
+  $('#subchips').innerHTML = cats.filter(c => subsByCat[c.id] && catPressed(c.id)).map(c => `<div class="subgroup"><h3>${blipHtml(c)}${esc(c.name)}</h3><div class="chips" role="group" aria-label="${esc(c.name)} by type. Shift-click to show only one.">${
+    subsByCat[c.id].map(s => `<button type="button" class="chip sub-chip" data-cat="${c.id}" data-sub="${esc(s.id)}" aria-pressed="${subOn(c.id, s.id)}"><span class="n">${esc(s.name)}</span> <small>${s.count.toLocaleString('en-US')}</small></button>`).join('')}</div></div>`).join('');
 }
 
 // With a search: matches anywhere on the map, title hits first. Without: what is in view, nearest the centre first.
@@ -484,7 +512,8 @@ function openDraft(p) {
     .on('popupclose', () => { draftMarker?.remove(); draftMarker = null; })
     .openPopup();
   draftMarker._g6 = p;
-  setTimeout(() => document.querySelector('#draft input')?.focus(), 50);
+  // Focus the name box on desktop only: on phones it pops the keyboard (and iPhone zooms in on it).
+  if (!matchMedia('(pointer: coarse)').matches) setTimeout(() => document.querySelector('#draft input')?.focus(), 50);
 }
 
 function readDraft() {
@@ -532,7 +561,20 @@ function wire() {
   $('#chips').onclick = e => {
     const b = e.target.closest('.chip'); if (!b) return;
     const id = b.dataset.cat, on = new Set(onCats());
-    if (e.shiftKey || e.altKey) { on.clear(); on.add(id); } else on.has(id) ? on.delete(id) : on.add(id);
+    if (e.shiftKey || e.altKey) { on.clear(); on.add(id); }
+    else if (catPressed(id) === true) { on.delete(id); for (const t of [...on]) if (t.startsWith(id + '.')) on.delete(t); }
+    else on.add(id);
+    setCats([...on]);
+    renderChips(); renderMarkers(); renderList(); writeHash();
+  };
+  $('#subchips').onclick = e => {
+    const b = e.target.closest('.sub-chip'); if (!b) return;
+    const { cat, sub } = b.dataset, tok = subToken(cat, sub), on = new Set(onCats());
+    if (e.shiftKey || e.altKey) { on.delete(cat); for (const t of [...on]) if (t.startsWith(cat + '.')) on.delete(t); on.add(tok); }
+    else {
+      if (on.has(cat)) { on.delete(cat); for (const s of subsByCat[cat]) on.add(subToken(cat, s.id)); } // split "all stunts" into its parts
+      on.has(tok) ? on.delete(tok) : on.add(tok);
+    }
     setCats([...on]);
     renderChips(); renderMarkers(); renderList(); writeHash();
   };
@@ -695,7 +737,7 @@ function exposeApi() {
           animal: aid ? media?.animals?.[aid] || null : null, sightings: aid ? gameplay?.animalSightings?.[aid] || [] : [],
           photo: media?.pinPhotos?.[id] || null, approaches: gameplay?.approaches?.[id] || [] } };
     },
-    categories: () => cats.map(c => ({ id: c.id, name: c.name, count: catCounts[c.id] || 0 })),
+    categories: () => cats.map(c => ({ id: c.id, name: c.name, count: catCounts[c.id] || 0, ...(subsByCat[c.id] ? { parts: subsByCat[c.id].map(s => ({ id: subToken(c.id, s.id), name: s.name, count: s.count })) } : {}) })),
     regions: () => [], // hand-placed district labels were retired with the stand-in map
     search: text => searchLocations(locations, text).map(pub),
     getState: () => { writeHash(); return JSON.parse(JSON.stringify(state)); },

@@ -61,6 +61,9 @@ Zoom: 0 (whole state) .. 7. Useful zooms: 1 whole state, 3 a city, 5 a street (o
   cat=a,b                 only show these categories; cat=all shows everything.
                           With no cat= the map starts spoiler-free: only the selected place (p=),
                           link pins and the visitor's own pins show. Add cat= to a link to show more.
+                          Stunts also split by part: cat=stunts.stunt-jumps,stunts.races (parts:
+                          under-the-bridge, stunt-jumps, drone-races, knife-flights, races,
+                          base-jumps, race-challenges). cat=stunts means all of them.
   ch=2,3,cond,unknown     only places whose route opens in these chapters (cond = no chapter: clue,
                           collectible chain or edition). Absent: every chapter, Unknown included.
   q=text                  pre-fill the search
