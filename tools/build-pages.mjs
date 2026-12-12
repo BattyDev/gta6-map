@@ -5,6 +5,8 @@
 //   data/lookup/<group>.json  small lookup files (id, name, area, coordinates, links); index.json lists them
 //   browse/<category>/<sub>/  every place of one kind, as a plain list with map links (all 10,000+ places)
 //   guides/<id>/              how-to guides with checklists, from data/guides.json (see tools/guides.mjs)
+//   data/customization-media-{styles,pins}.json  photo links for customize/ and the map, without image
+//                             addresses that may not be shown inline (js/custom-media.js)
 //   data/customization-pins.json  which map pins are stores (items by type) or magazine scans, for the map's cards
 //   sitemap.xml               for search engines
 // The map's spoiler-free start is untouched: these pages are only reached by looking for one place.
@@ -19,6 +21,7 @@ import { fileURLToPath } from 'node:url';
 import { buildPlaces, staticGroup, STATIC_GROUPS, assignSlugs, VERIFY, distance, fmtDistance, chapterShort } from '../js/places.js';
 import { pinIndex, indexCustomization } from '../js/custom-data.js';
 import { guidePages } from './guides.mjs';
+import { slimMedia } from '../js/custom-media.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://battydev.com/gta6-map/';
@@ -274,6 +277,7 @@ for (const [c, subs] of browse) {
 // ---------- write (or check) ----------
 const guideOut = guidePages({ data: read('data/guides.json'), pins: pinData.pins, categories: pinData.categories, magazines: custom.magazines, esc, SITE, foot: d => FOOT.replaceAll('../../', '../'.repeat(d)) });
 const outputs = new Map([...browseOut, ...guideOut]);
+for (const part of ['styles', 'pins']) outputs.set(`data/customization-media-${part}.json`, JSON.stringify(slimMedia(read(cfg.customizationMedia), part)) + '\n');
 outputs.set('data/customization-pins.json', JSON.stringify({ note: 'Map pins that are customization stores (item counts by type) or magazine scans. Full data: data/leonida-customization.json.', pins: customPins }) + '\n');
 for (const l of places) outputs.set(`place/${slugs.get(l.id)}/index.html`, placePage(l));
 outputs.set('place/index.html', indexPage());

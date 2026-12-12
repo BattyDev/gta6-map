@@ -26,6 +26,7 @@ For coding agents working in this repo. Agents *using* the live map should read 
 - Offer scopes: `menu` and `catalog_store` are per shop; `retailer` is a chain listing shown as "Branch stock varies". Show `offer.price` only where present; `catalogPriceRange`, colorway prices and magazine `guidePrice` are source-level and labelled so.
 - Empty `characters` means either character. A null chapter means unknown; never copy a pack's chapter (`progressionNotes`) onto items.
 - `browse/` pages are generated for every category and kind; stale ones are removed and CI's `--check` catches drift.
+- Photos: `data/leonida-customization-media.json` also comes from the Codex folder; replace it whole, then rebuild. The builder writes `data/customization-media-styles.json` and `-pins.json`, which are what the pages download. `canEmbed` in `js/custom-media.js` is the only rule for showing one inline (source `embed: "allowed"` plus a `policyUrl`); everything else is a credited link, and its image address is left out of the built files. The Codex copy of `leonida-customization.json` has `previews` fields that skip this rule, so don't copy them in (`tests/media.test.mjs` fails if they appear).
 - Credits for this data live in the credits dialog (index.html), the `customize/` footer and `data/CUSTOMIZATION-CREDITS.md`.
 
 ## Guides (added 2026-12-12)

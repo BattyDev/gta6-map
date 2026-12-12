@@ -252,3 +252,13 @@ html, body { touch-action: manipulation; }
 .demo-card a.btn { color: #fff; text-decoration: none; }
 .demo-card a.btn:hover, .demo-card a.btn:focus-visible { color: #000; }
 .demo-card a.btn[hidden] { display: none; }
+
+/* Photo links (js/custom-media.js) */
+.photo { margin: 6px 0; padding: 8px 10px; background: rgba(255, 255, 255, .06); }
+.photo img { display: block; max-width: 100%; height: auto; margin-bottom: 6px; }
+.photo figcaption { display: grid; gap: 4px; justify-items: start; font-size: 15px; }
+.photo small { color: var(--muted); font-size: 13px; }
+.photo-link { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 4px 12px; background: rgba(255, 255, 255, .12); color: #fff; font-weight: 700; text-decoration: none; }
+.photo-link:hover, .photo-link:focus-visible { background: #fff; color: #000; }
+.photo-variant { padding: 1px 7px; border-radius: 3px; background: #ffd27a; color: #1a1206; font-size: 13px; }
+.photo .photo-note { color: inherit; font-size: 14px; }

@@ -77,3 +77,17 @@ summary small { color: var(--muted); }
   .sheet-card { width: 100%; border: 0; padding: 12px 14px 40px; }
   .sheet-card h2 { font-size: 26px; }
 }
+
+/* Photo links (js/custom-media.js) */
+.photo { margin: 6px 0; padding: 8px 10px; background: rgba(255, 255, 255, .06); }
+.photo img { display: block; max-width: 100%; height: auto; margin-bottom: 6px; }
+.photo figcaption { display: grid; gap: 4px; justify-items: start; font-size: 15px; }
+.photo small { color: var(--muted); font-size: 13px; }
+.photo-link { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 4px 12px; background: rgba(255, 255, 255, .12); color: #fff; font-weight: 700; text-decoration: none; }
+.photo-link:hover, .photo-link:focus-visible { background: #fff; color: #000; }
+.photo-variant { padding: 1px 7px; border-radius: 3px; background: #ffd27a; color: #1a1206; font-size: 13px; }
+.photo .photo-note { color: inherit; font-size: 14px; }
+.photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px; }
+.photos .photo { margin: 0; }
+.has-photo { color: var(--muted); font-size: 18px; }
+.row:hover .has-photo, .row:focus-visible .has-photo { color: #444; }

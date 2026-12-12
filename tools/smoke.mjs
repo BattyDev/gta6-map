@@ -82,6 +82,24 @@ for (let i = 0; i < 12 && await phone.isVisible('#demo'); i++) {
 check(toured.join(' ') === 'customize/ browse/+lit guides/+lit', 'the tour visits Styles, Lists and Guides');
 check(!await phone.isVisible('#panel'), 'the tour puts the phone legend away again');
 
+// Photos: sources that don't allow embedding get a credited link, and their sites are never contacted.
+const media = JSON.parse(await readFile(join(ROOT, 'data/leonida-customization-media.json'), 'utf8'));
+const site = u => new URL(u).hostname.split('.').slice(-2).join('.');
+const barred = new Set(Object.values(media.images).filter(i => { const m = media.sources[i.source]; return m.embed !== 'allowed' || !m.policyUrl; }).flatMap(i => [i.imageUrl, i.sourceUrl].filter(Boolean).map(site)));
+const asked = []; phone.on('request', r => { if (/^https?:/.test(r.url()) && barred.has(site(r.url()))) asked.push(r.url()); });
+const cust = async q => { await popen('customize/?' + q); await phone.waitForSelector('html[data-photos="ready"]', { timeout: 20000 }); };
+await cust('item=' + encodeURIComponent('appearance:hair-onyx-salon-long-wavy-and-loose-bun-lucia'));
+check(await phone.locator('#sheet .photo-link').count() >= 1 && await phone.locator('#sheet .entry').count() >= 3 && await phone.locator('#sheet .maplink').count() >= 3, 'photos: a design sold at several shops keeps its shops and map links');
+await cust('view=magazines&mag=magazine:d36cbdc4');
+check(await phone.locator('#sheet .step:nth-of-type(1) .photo').count() === 1 && await phone.locator('#sheet .step:nth-of-type(2) .photo').count() === 2, 'photos: the tarot magazine shows one pickup and both looks');
+await cust('item=' + encodeURIComponent(media.unmatched.find(u => u.id.startsWith('appearance:')).id));
+check((await phone.textContent('#sheet')).includes('No verified photo yet') && await phone.locator('#sheet .sw').count() >= 1, 'photos: an unmatched item says so and keeps its icon');
+await cust('view=items&char=lucia&type=hair'); await phone.evaluate(() => scrollTo(0, document.body.scrollHeight));
+check(await phone.locator('.has-photo').count() > 20, 'photos: the list marks items that have one');
+await popen('#p=game:cards-jack-of-hearts-1edca357'); await phone.waitForSelector('.leaflet-popup .photo', { timeout: 20000 }).catch(() => {});
+check(/Different version[\s\S]*Red version[\s\S]*Deep Red/.test(await phone.textContent('.leaflet-popup').catch(() => '')), 'photos: a card in another color is labelled with its note');
+check(await phone.locator('.photo img').count() === 0 && asked.length === 0, 'photos: nothing is requested from sites that do not allow embedding' + (asked.length ? ': ' + asked[0] : ''));
+
 check(errors.length === 0, 'no page errors' + (errors.length ? ': ' + errors.join(' | ') : ''));
 
 await browser.close(); server.close();

@@ -3,6 +3,7 @@
 // Leaflet takes [lat, lng], so toLL/fromLL pass [y, x].
 import { parseState, buildState, searchLocations, MAX_PINS } from './state.js';
 import { VERIFY, buildPlaces, staticGroup, assignSlugs, chapterKey, chapterFilters, chapterShort } from './places.js';
+import { photosHtml, dropBrokenPhotos } from './custom-media.js';
 import { gameBounds, makeLeonidaCRS, makeLeonidaTileLayer, oceanColor } from './leonida-basemap.mjs';
 
 const REPO = 'BattyDev/gta6-map';
@@ -388,13 +389,26 @@ async function fillCustList(det) {
   det.querySelector('.cust-list').innerHTML = rows.map(it => `<li><a href="${esc(custUrl('item=' + encodeURIComponent(it.id)))}">${esc(it.name)}</a> <small>${esc(it.characters?.length ? it.characters.map(c => c[0].toUpperCase() + c.slice(1)).join(' & ') : 'Either')}${Number.isFinite(price(it)) ? ' · ' + money(price(it)) : ''}</small></li>`).join('');
 }
 
+// Watches and trading cards: photo links, from a file fetched the first time one of those cards opens.
+let pinMedia = null;
+const hasPinMedia = l => l.sub === 'luxury-watches' || /^cards-/.test(l.sub || '');
+async function fillPinPhotos(popup) {
+  const box = popup.getElement()?.querySelector('.pin-photos[data-pin]'); if (!box) return;
+  const id = box.dataset.pin;
+  try {
+    const m = await (pinMedia ||= loadJson(cfg.pinMedia));
+    const html = m.pins[id] ? '<h4>Photo</h4>' + photosHtml(m, m.pins[id]) : '<p><small>No verified photo yet.</small></p>';
+    for (const b of document.querySelectorAll('.pin-photos[data-pin]')) if (b.dataset.pin === id) { b.innerHTML = html; b.removeAttribute('data-pin'); }
+  } catch { pinMedia = null; box.remove(); }
+}
+
 function popupHtml(item, kind, idx) {
   const c = catOf(item.category);
   const meta = esc((item.subName || c.name) + (item.region ? ' in ' + item.region : '')) + `<br>x ${Math.round(item.x)}, y ${Math.round(item.y)}`;
   const v = kind === 'loc' && VERIFY[item.verification];
   const badge = kind === 'loc' ? (v ? `<span class="tag ${v[1]}" title="${esc(v[2])}">${esc(v[0])}</span>` : item.verified ? '<span class="tag tag-verified">Verified</span>' : '')
     : kind === 'pin' ? '<span class="tag tag-link">Shared</span>' : '<span class="tag tag-mine">My pin</span>';
-  const cards = kind === 'loc' ? availHtml(item) + custHtml(item.id) + vehicleCard(item.id) + animalCard(item.id) + weaponCard(item.id) + shopCard(item.id) + placeMedia(item) : '';
+  const cards = kind === 'loc' ? availHtml(item) + custHtml(item.id) + (hasPinMedia(item) ? `<div class="pin-photos" data-pin="${esc(item.id)}"><p><small>Looking for a photo…</small></p></div>` : '') + vehicleCard(item.id) + animalCard(item.id) + weaponCard(item.id) + shopCard(item.id) + placeMedia(item) : '';
   const page = kind === 'loc' && pageSlugs.get(item.id);
   const fix = kind === 'loc' ? `https://github.com/${REPO}/issues/new?${new URLSearchParams({ template: 'correction.yml', title: `[Fix] ${item.title}`, place: item.id })}` : '';
   const extra = kind === 'loc' ? `<p class="links">${page ? `${link(SITE + 'place/' + page + '/', 'Details page')} ` : ''}${link(fix, 'Wrong spot?')}</p>` : '';
@@ -632,6 +646,8 @@ function wire() {
     img.replaceWith(a);
   }, true);
   document.addEventListener('click', e => { if (e.target.closest('[data-open-credits]')) { e.preventDefault(); $('#credits').showModal(); } });
+  map.on('popupopen', e => fillPinPhotos(e.popup));
+  dropBrokenPhotos(document);
   document.addEventListener('toggle', e => { if (e.target.matches?.('details.cust-type') && e.target.open) fillCustList(e.target); }, true);
   if (/(^|[#&])credits(&|$)/.test(location.hash)) $('#credits').showModal(); // other pages link "All sources and credits" here
   document.addEventListener('submit', e => {

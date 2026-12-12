@@ -3,6 +3,7 @@
 // detail pushes a history entry (Back closes it); filters replace the current one.
 import { TYPE_NAMES, TYPE_ORDER, TYPE_ICONS, ACQ_NAMES, STORE_TYPES, CHARACTERS, scopeLabel, chapterText, forCharacter,
   charactersText, groupKey, indexCustomization, whereToGet, applyAfterScan, filterItems } from './custom-data.js';
+import { photosHtml, dropBrokenPhotos } from './custom-media.js';
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -19,6 +20,10 @@ const srcUrl = key => data.sources?.[key]?.url;
 const srcName = key => data.sources?.[key]?.name || key;
 const mapLink = pin => `../#p=${encodeURIComponent(pin).replace(/%3A/g, ':')}`;
 let shown = PAGE;
+// Photo links arrive after the first paint; the page works without them.
+let media = null, mediaFailed = false;
+const photos = (refs, title) => (refs?.length ? `${title ? `<h4>${esc(title)}</h4>` : ''}<div class="photos">${photosHtml(media, refs)}</div>` : '');
+const camera = has => (has ? '<i class="bi bi-camera has-photo" role="img" aria-label="Photo available"></i>' : '');
 
 // ---------- address <-> state ----------
 const readUrl = () => Object.fromEntries([...FILTERS, ...DETAILS].map(k => [k, new URLSearchParams(location.search).get(k) || '']));
@@ -80,7 +85,7 @@ function locationLinks(locs) {
   if (!locs.length) return '<p class="muted">Not on the map yet.</p>';
   return `<ul class="locs">${locs.map(l => `<li><a class="maplink" href="${mapLink(l.mapPinId)}"><i class="bi bi-geo-alt-fill"></i>${esc(l.label)}</a> <small>${esc(l.near || '')}</small></li>`).join('')}</ul>`;
 }
-const itemSource = it => (it.sourceUrl ? ext(it.sourceUrl, 'Preview and source on GTA6Help') : ext(srcUrl(it.source), 'Source: ' + srcName(it.source)));
+const itemSource = it => (it.sourceUrl ? ext(it.sourceUrl, 'Source: GTA6Help') : ext(srcUrl(it.source), 'Source: ' + srcName(it.source)));
 
 // ---------- lists ----------
 function groupedItems() {
@@ -98,7 +103,7 @@ function renderList() {
     rows = groups.slice(0, shown).map(g => {
       const it = g[0], shops = new Set(g.flatMap(x => (x.offers || []).map(o => o.storeId))).size;
       return `<li><a class="row" href="${esc(detailHref('item', it.id))}" data-open="item" data-id="${esc(it.id)}">${swatch(it)}
-        <span><b>${esc(it.name)}</b><small>${esc(TYPE_NAMES[it.type] || it.type)}${it.zone ? ' · ' + esc(it.zone) : ''} · ${esc(charactersText(it))} · ${esc(ACQ_NAMES[it.acquisition] || it.acquisition)}${shops ? ` · ${shops} store${shops === 1 ? '' : 's'}` : ''}</small></span>${chapterTag(it)}${editionTag(it)}</a></li>`;
+        <span><b>${esc(it.name)}</b><small>${esc(TYPE_NAMES[it.type] || it.type)}${it.zone ? ' · ' + esc(it.zone) : ''} · ${esc(charactersText(it))} · ${esc(ACQ_NAMES[it.acquisition] || it.acquisition)}${shops ? ` · ${shops} store${shops === 1 ? '' : 's'}` : ''}</small></span>${camera(media?.items[it.id])}${chapterTag(it)}${editionTag(it)}</a></li>`;
     });
     $('#more').hidden = groups.length <= shown;
   } else if (view === 'stores') {
@@ -134,7 +139,7 @@ function itemDetail(id) {
   const group = ix.groups.get(groupKey(it)) || [it];
   const mag = ix.magByItem.get(it.id) || group.map(x => ix.magByItem.get(x.id)).find(Boolean);
   const colorways = it.colorways?.length ? `<h3>Colorways</h3><ul class="cw">${it.colorways.map(c => `<li>${c.hex ? `<i style="background:${esc(c.hex)}"></i>` : ''}<b>${esc(c.name)}</b>${Number.isFinite(c.price) ? ` <small>${money(c.price)} (source price)</small>` : ''}${c.retired ? ' <small>retired</small>' : ''}
-      ${c.storeIds?.length ? `<small class="cw-stores">At ${c.storeIds.map(s => esc(ix.storeById.get(s)?.name || s)).join(', ')}</small>` : ''} ${ext(c.previewSourceUrl, 'Preview')}</li>`).join('')}</ul>` : '';
+      ${c.storeIds?.length ? `<small class="cw-stores">At ${c.storeIds.map(s => esc(ix.storeById.get(s)?.name || s)).join(', ')}</small>` : ''}</li>`).join('')}</ul>` : '';
   const entries = group.map(x => {
     const where = whereToGet(x, ix);
     const variants = (x.variants || []).filter(v => v.label || v.pack);
@@ -150,6 +155,7 @@ function itemDetail(id) {
     <h2 id="sheet-title">${swatch(it, true)} ${esc(it.name)}</h2>
     <p>${chapterTag(it)}${editionTag(it)}<span class="tag">${esc(ACQ_NAMES[it.acquisition] || it.acquisition)}</span>${it.brand ? ` <span class="muted">${esc(it.brand)}</span>` : ''}</p>
     ${priceRange(it.catalogPriceRange) ? `<p class="muted">Catalog price (source-level, may differ by branch): ${priceRange(it.catalogPriceRange)}</p>` : ''}
+    ${media ? (media.items[it.id] ? `<h3>Photo</h3>${photos(media.items[it.id])}` : '<p class="muted">No verified photo yet.</p>') : mediaFailed ? '' : '<p class="muted">Looking for a photo…</p>'}
     ${mag ? `<p class="maglink"><i class="bi bi-journal-richtext"></i> Unlocked by a magazine: <a href="${esc(detailHref('mag', mag.id))}" data-open="mag" data-id="${esc(mag.id)}">${esc(mag.family)}: ${esc(mag.unlocks.map(u => u.name).join(' & '))}</a></p>` : ''}
     ${colorways}
     <h3 class="where">Where to buy or apply${group.length > 1 ? ` <small>${group.length} shop-specific entries</small>` : ''}</h3>${entries}`;
@@ -179,9 +185,11 @@ function magDetail(id) {
       <p>${esc(m.hint)}.</p>
       ${m.prerequisite ? `<p class="note"><b>Reported prerequisite:</b> ${esc(m.prerequisite)}</p>` : ''}
       <p class="muted">${chapterText(m) ? esc(chapterText(m)) : 'Chapter: unknown'}.</p>
+      ${photos(media?.magazines[m.id]?.magazine, 'Magazine pickup')}
       <p><a class="cta" href="${mapLink(m.mapPinId)}"><i class="bi bi-geo-alt-fill"></i> Find on map</a></p></section>
     <section class="step"><h3><span class="n">2</span>What it unlocks</h3><ul class="unlocks">${m.unlocks.map(u => `<li><b>${esc(u.name)}</b> <small>${esc(TYPE_NAMES[u.type] || u.type)} · ${esc(charactersText(u))}${u.aliases?.length ? ` · also called ${esc(u.aliases.join(', '))}` : ''}</small>
-      ${Number.isFinite(u.guidePrice) ? `<br><small>Guide price to apply: ${money(u.guidePrice)} (from the magazine guide; a shop's own price can differ)</small>` : ''}</li>`).join('')}</ul></section>
+      ${Number.isFinite(u.guidePrice) ? `<br><small>Guide price to apply: ${money(u.guidePrice)} (from the magazine guide; a shop's own price can differ)</small>` : ''}</li>`).join('')}</ul>
+      ${photos(media?.magazines[m.id]?.look, 'Finished look')}</section>
     <section class="step"><h3><span class="n">3</span>Apply after scanning <small>at ${m.applyAt === 'hair' ? 'a salon' : 'a tattoo parlor'}</small></h3>
       ${apply.map(a => `<h4>${esc(a.unlock.name)}</h4>${a.shops.length ? a.shops.map(w => `<div class="offer"><p><a href="${esc(detailHref('shop', w.store.id))}" data-open="shop" data-id="${esc(w.store.id)}"><b>${esc(w.store.name)}</b></a>
         <span class="scope scope-${esc(w.offer.scope)}">${esc(w.scope)}</span>${w.price !== null ? ` <b class="price">${money(w.price)}</b> <small>in-shop price</small>` : ''}
@@ -216,4 +224,12 @@ function render() {
   if (!DETAILS.some(k => st[k])) document.title = 'GTA VI clothes, hair, tattoos and magazine styles | Leonida Field Map';
   document.documentElement.dataset.ready = '1';
 }
+dropBrokenPhotos($('#sheet-body'));
 render();
+fetch('../data/customization-media-styles.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => { media = d; }, () => { mediaFailed = true; }).then(() => {
+  // Redraw in place: keep the reader's scroll and any opened groups.
+  const card = $('#sheet .sheet-card'), y = card.scrollTop, open = [...document.querySelectorAll('#sheet details')].map(d => d.open);
+  render();
+  document.querySelectorAll('#sheet details').forEach((d, i) => { d.open = open[i] ?? d.open; });
+  card.scrollTop = y; document.documentElement.dataset.photos = media ? 'ready' : 'failed';
+});
