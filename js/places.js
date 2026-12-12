@@ -31,6 +31,9 @@ export function buildPlaces(pinData, cats, curated = [], veh = null, availabilit
   const chipFor = {};
   for (const c of pinData.categories) chipFor[c.id] = (cats.find(k => k.from?.includes(c.id)) || cats.find(k => k.fromGroups?.includes(c.group)) || catById.other).id;
   const zone = p => p.near || (p.area || '').split(', ').slice(-2).join(', ');
+  // A curated or player-reported car names its catalog entry itself (l.vehicle), so a re-import of the
+  // vehicle snapshot can't drop it. It joins the export's vehicle pins for the card and the place page.
+  if (veh) for (const l of curated) if (l.vehicle && !veh.vehiclePins?.[l.id]) (veh.vehiclePins ||= {})[l.id] = l.vehicle;
   // Vehicle class and model name make "donk" or "toros" findable even when the pin's own name differs.
   const vehTags = id => {
     const vp = veh?.vehiclePins?.[id], v = vp && veh.vehicles?.[vp.vehicleId], base = v?.baseVehicleId && veh.vehicles?.[v.baseVehicleId];

@@ -1,7 +1,7 @@
 {
  "group": "vehicles",
  "name": "Vehicles",
- "count": 87,
+ "count": 88,
  "places": [
   {
    "id": "gta6help:green-penumbra-ff",
@@ -1189,6 +1189,33 @@
    },
    "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-88cff063"
+  },
+  {
+   "id": "player:monster-futo",
+   "name": "Monster Futo",
+   "kind": "Player reports",
+   "area": "Port Gellhorn, Kelly County",
+   "x": -6401,
+   "y": 3243,
+   "position": "Player report",
+   "lastChecked": "2026-12-11",
+   "map": "https://battydev.com/gta6-map/#p=player:monster-futo",
+   "page": "https://battydev.com/gta6-map/place/monster-futo/",
+   "image": "https://battydev.com/gta6-map/place/monster-futo/map.jpg",
+   "vehicle": {
+    "name": "Monster Futo",
+    "class": "Leonida Man",
+    "ratingsFor": "this car",
+    "ratings": {
+     "speed": 4,
+     "acceleration": 4.6,
+     "asphaltHandling": 3,
+     "offRoadHandling": 6.9,
+     "strength": 3.5
+    }
+   },
+   "availability": null,
+   "source": null
   },
   {
    "id": "game:contact-cars-2b522061",

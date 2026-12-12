@@ -14,5 +14,29 @@
     ],
     "verification": "player_report",
     "lastChecked": "2026-12-11"
+  },
+  {
+    "id": "player:monster-futo",
+    "title": "Monster Futo",
+    "category": "vehicles",
+    "x": -6401,
+    "y": 3243,
+    "region": "Port Gellhorn, Kelly County",
+    "note": "Lifted Karin Futo with a roof light bar, parked unlocked in the back yard behind the Kingpin Bowling alley, by the shipping containers, a short walk south-east of Moses's yard. Spot matched from an in-game map screenshot.",
+    "tags": [
+      "Karin",
+      "Futo",
+      "Off-road",
+      "Leonida Man"
+    ],
+    "verification": "player_report",
+    "lastChecked": "2026-12-11",
+    "vehicle": {
+      "vehicleId": "vehiclepreset_futo_unique_monster_preset1",
+      "match": "unique_catalog_name",
+      "statScope": "standout_preset",
+      "registrationPrice": 4750,
+      "unlock": "Found unlocked, with no tracker (player report)."
+    }
   }
 ]
