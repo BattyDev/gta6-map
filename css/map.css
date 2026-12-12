@@ -248,3 +248,7 @@ html, body { touch-action: manipulation; }
 .sections { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; margin-bottom: 4px; }
 .sections a { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; background: rgba(255, 255, 255, .1); color: #fff; font-weight: 700; text-decoration: none; }
 .sections a:hover, .sections a:focus-visible { background: #fff; color: #000; }
+.sections a.is-lit { background: linear-gradient(100deg, var(--sun-1), var(--sun-2)); color: #fff; }
+.demo-card a.btn { color: #fff; text-decoration: none; }
+.demo-card a.btn:hover, .demo-card a.btn:focus-visible { color: #000; }
+.demo-card a.btn[hidden] { display: none; }

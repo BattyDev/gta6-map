@@ -692,6 +692,11 @@ const DEMO_STEPS = [
     run: () => { setCats(['vehicles', 'shops']); goToLoc('game:mod-shops-8012a216'); } },
   { text: '<b>Wildlife</b>Rare animals, with where to look for them.',
     run: () => goToLoc('gta6help:unique-swamp-alligator') },
+  { text: '<b>Styles</b>Salons, tattoo parlors and clothes shops list what they sell. Styles has all of it, for Jason or Lucia.', link: ['customize/', 'Open Styles'],
+    run: () => goToLoc('game:barbers-661b54a9') },
+  { text: '<b>Lists</b>Every place on the map as plain lists, from cards and watches to stunts. Each one opens its pin.', link: ['browse/', 'Open Lists'], panel: true,
+    run: () => { map.closePopup(); state.select = null; setCats(['collectibles']); redraw(); map.flyToBounds(gameBounds, { duration: 1 }); } },
+  { text: '<b>Guides</b>Step-by-step help with free cars, collectibles and 100%, with checklists you can tick off.', link: ['guides/', 'Open Guides'], panel: true },
   { text: '<b>Share a find</b>Double-click or double-tap where you found something, name it, and the link copies itself. Whoever opens it lands on your pin.',
     run: () => { map.closePopup(); state.select = null; setCats([]); state.pins = [{ x: -6500, y: 4290, title: 'Mud Crasher Rancher', cat: 'vehicles', note: 'A dropped pin: garage on the north waterfront of Port Gellhorn.' }]; redraw();
       map.flyTo(toLL(-6500, 4290), 4, { duration: 1 }); map.once('moveend', () => markers.get('pin:0')?.openPopup()); } },
@@ -700,17 +705,23 @@ const DEMO_STEPS = [
 
 async function startDemo() {
   if (demo || state.shot) return;
-  const tok = demo = { saved: JSON.parse(JSON.stringify({ ...state, view: currentView() })), step: 0, stop: null };
+  const tok = demo = { saved: JSON.parse(JSON.stringify({ ...state, view: currentView() })), step: 0, stop: null, panelHidden: $('#panel').classList.contains('is-hidden') };
   $('#spoiler-note').hidden = true;
   const box = $('#demo'); box.hidden = false;
-  if (matchMedia('(max-width: 760px)').matches) $('#panel').classList.add('is-hidden');
+  const narrow = matchMedia('(max-width: 760px)').matches;
   for (; tok.step < DEMO_STEPS.length && !tok.stop; tok.step++) {
     const st = DEMO_STEPS[tok.step];
     box.querySelector('.demo-text').innerHTML = st.text;
     box.querySelector('.demo-count').textContent = `${tok.step + 1} / ${DEMO_STEPS.length}`;
     box.querySelector('[data-demo=next]').textContent = st.last ? 'Done' : 'Next';
+    // Stops about another section offer its link and light up its button in the legend. Phones only show the legend for those.
+    const go = box.querySelector('[data-demo=open]'); go.hidden = !st.link;
+    if (st.link) { go.href = st.link[0]; go.textContent = st.link[1]; }
+    for (const a of document.querySelectorAll('.sections a')) a.classList.toggle('is-lit', a.getAttribute('href') === st.link?.[0]);
+    if (st.panel) $('#panel').scrollTop = 0;
+    $('#panel').classList.toggle('is-hidden', narrow ? !st.panel : tok.panelHidden && !st.panel);
     st.run?.();
-    await sleep(st.last ? 60000 : 6500, tok);
+    await sleep(st.last ? 60000 : st.link ? 9000 : 6500, tok);
   }
   endDemo(tok.stop === 'stay' ? 'stay' : 'restore');
 }
@@ -718,12 +729,14 @@ function endDemo(how) {
   const tok = demo; if (!tok) return;
   tok.stop = how; tok.wake?.();
   demo = null; $('#demo').hidden = true;
+  $('#panel').classList.toggle('is-hidden', tok.panelHidden);
+  document.querySelector('.sections .is-lit')?.classList.remove('is-lit');
   if (how === 'restore') { map.closePopup(); applyState(tok.saved); }
   else { renderSpoilerNote(); writeHash(); }
 }
 function wireDemo() {
   $('#demo').onclick = e => {
-    const a = e.target.closest('[data-demo]')?.dataset.demo; if (!a || !demo) return;
+    const a = e.target.closest('[data-demo]')?.dataset.demo; if (!a || a === 'open' || !demo) return; // 'open' is a plain link
     if (a === 'next') { if (demo.step >= DEMO_STEPS.length - 1) endDemo('restore'); else demo.wake?.(); }
     else endDemo('restore');
   };

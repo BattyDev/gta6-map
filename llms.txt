@@ -75,7 +75,7 @@ Zoom: 0 (whole state) .. 7. Useful zooms: 1 whole state, 3 a city, 5 a street (o
   ch=2,3,cond,unknown     only places whose route opens in these chapters (cond = no chapter: clue,
                           collectible chain or edition). Absent: every chapter, Unknown included.
   q=text                  pre-fill the search
-  demo                    a 7-stop guided tour of the features: https://battydev.com/gta6-map/#demo
+  demo                    a 10-stop guided tour of the features: https://battydev.com/gta6-map/#demo
   shot=1                  screenshot mode: map only, with a caption naming what is shown
 URL-encode each value (spaces as %20). Pipes and commas may be left literal.
 

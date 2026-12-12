@@ -72,6 +72,16 @@ check((await phone.textContent('.tally')) === '1 found, 10 needed, 15 in all', '
 await phone.locator('.checks .go a').first().tap(); await phone.waitForSelector('.leaflet-popup h3', { timeout: 60000 }).catch(() => {});
 check((await phone.textContent('.leaflet-popup h3').catch(() => '')).includes('No Flusher'), 'guides: a checklist row opens its pin');
 
+// The tour stops at Styles, Lists and Guides, each with a working link.
+await popen('#demo'); const toured = [];
+for (let i = 0; i < 12 && await phone.isVisible('#demo'); i++) {
+  if (await phone.isVisible('[data-demo=open]')) toured.push(await phone.getAttribute('[data-demo=open]', 'href') + (await phone.locator('.sections .is-lit').isVisible() ? '+lit' : ''));
+  const n = await phone.textContent('.demo-count'); await phone.tap('[data-demo=next]');
+  await phone.waitForFunction(t => document.querySelector('#demo').hidden || document.querySelector('.demo-count').textContent !== t, n, { timeout: 15000 });
+}
+check(toured.join(' ') === 'customize/ browse/+lit guides/+lit', 'the tour visits Styles, Lists and Guides');
+check(!await phone.isVisible('#panel'), 'the tour puts the phone legend away again');
+
 check(errors.length === 0, 'no page errors' + (errors.length ? ': ' + errors.join(' | ') : ''));
 
 await browser.close(); server.close();
