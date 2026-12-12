@@ -64,6 +64,14 @@ check(/Tower.*Priestess|Priestess.*Tower/.test(await phone.textContent('.leaflet
 const br = await phone.goto(BASE + 'browse/stunts/races/');
 check(br.ok() && await phone.locator('ul.browse li').count() > 5, 'browse: a category page lists its places');
 
+// Guides: the legend links to them, ticks survive a reload, and a row opens its pin.
+await popen(''); await phone.evaluate(() => { const p = document.querySelector('#panel'); if (p.classList.contains('is-hidden')) document.querySelector('#toggle-legend, [data-toggle-legend]')?.click(); });
+check(await phone.locator('.sections a[href="guides/"]').count() === 1, 'the legend links to the guides');
+await phone.goto(BASE + 'guides/andrew-node-thrax/'); await phone.locator('.checks label').first().tap(); await phone.reload();
+check((await phone.textContent('.tally')) === '1 found, 10 needed, 15 in all', 'guides: a tick is saved');
+await phone.locator('.checks .go a').first().tap(); await phone.waitForSelector('.leaflet-popup h3', { timeout: 60000 }).catch(() => {});
+check((await phone.textContent('.leaflet-popup h3').catch(() => '')).includes('No Flusher'), 'guides: a checklist row opens its pin');
+
 check(errors.length === 0, 'no page errors' + (errors.length ? ': ' + errors.join(' | ') : ''));
 
 await browser.close(); server.close();

@@ -243,3 +243,8 @@ html, body { touch-action: manipulation; }
 .cust-list { list-style: none; margin: 0 0 6px; padding: 0 0 0 10px; max-height: 220px; overflow-y: auto; }
 .cust-list li { padding: 3px 0; }
 .cust-list a { color: #fff; }
+
+/* Links to the other sections, at the top of the legend */
+.sections { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; margin-bottom: 4px; }
+.sections a { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; background: rgba(255, 255, 255, .1); color: #fff; font-weight: 700; text-decoration: none; }
+.sections a:hover, .sections a:focus-visible { background: #fff; color: #000; }

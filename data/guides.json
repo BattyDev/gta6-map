@@ -1,0 +1,159 @@
+{
+  "about": "How-to guides for guides/. Facts are paraphrased from the sources named on each step (src keys below). Where sources disagree the step says so. tools/guides.mjs turns this into pages; run node tools/build-pages.mjs after editing.",
+  "updated": "2026-12-12",
+  "sources": {
+    "gtaboss-flusher": ["GTA Boss: No Flusher tags", "https://www.gtaboss.gg/gta-6/guides/gta-6-no-flusher-tags"],
+    "magic-thrax": ["Magic Game World: Andrew Node's Thrax", "https://www.magicgameworld.com/gta-6-andrew-nodes-thrax-guide-no-flusher-tags-hideout-code-and-starfish-garage/"],
+    "ppyx-murals": ["PowerPyx: 1010 murals", "https://www.powerpyx.com/gta-6-all-1010-mural-locations/"],
+    "ppyx-moses": ["PowerPyx: Moses's vehicles", "https://www.powerpyx.com/gta-6-steal-vehicles-for-moses-walkthrough/"],
+    "keen-kenton": ["KeenGamer: Kenton's treasure sets", "https://www.keengamer.com/articles/guides/gta-6-all-7-kentons-treasure-set-locations-and-rewards/"],
+    "droid-kenton": ["The Droid Guy: Kenton's Treasures", "https://thedroidguy.com/gta-6-kentons-treasures-1295241"],
+    "gtaboss-styles": ["GTA Boss: Discovered Styles", "https://www.gtaboss.gg/gta-6/collectibles/discovered-styles"],
+    "fuze-cards": ["GamesFuze: collectible cards", "https://gamesfuze.com/game-tips/gta-6-collectible-card-guide-and-tips-on-getting-them-all/"],
+    "meow-coll": ["NiaMeowDB: collectibles", "https://meowdb.com/gta6/collectibles"],
+    "leap-100": ["GameLeap: 100% collectibles", "https://www.gameleap.com/articles/gta-6-all-collectibles-and-what-you-need-for-100-completion"],
+    "leap-tips": ["GameLeap: beginner tips", "https://www.gameleap.com/articles/gta-6-beginner-tips-tricks"],
+    "blurb-tips": ["GamerBlurb: 17 things to know", "https://gamerblurb.com/articles/gta-6-tips-and-tricks-17-things-you-should-know"],
+    "push-mags": ["Push Square: magazine styles", "https://www.pushsquare.com/guides/gta-6-magazine-style-locations"],
+    "fits-mags": ["GTA 6 Fits: magazine locations", "https://gtafits.com/guides/gta-6-magazine-locations"]
+  },
+  "guides": [
+    {
+      "id": "getting-started",
+      "title": "Getting started: money, cars and the police",
+      "group": "Basics",
+      "when": "Chapter 1 onward",
+      "summary": "What to sort out first, what you can lose, and how to keep a car you like.",
+      "steps": [
+        { "title": "Bank your cash", "text": "Cash you carry can be lost when you are killed or arrested, and a stash bag is lost if you die holding it. The Buck Me mission in Chapter 1 opens banking on your phone, so deposit from then on. Purchases over $1,000 go through the app.", "src": ["blurb-tips", "leap-tips"] },
+        { "title": "Be careful with family savings", "text": "Money you put in family savings can't be taken back out. What it gives you is a higher checking limit.", "src": ["leap-tips"] },
+        { "title": "Scan a car before you steal it", "text": "Open WAiNK (hold Up on the D-pad) and scan the car to see its security. Cars have no tracker, a standard tracker or an advanced one. Advanced trackers bring more police attention.", "src": ["blurb-tips"] },
+        { "title": "Register the car you want to keep", "text": "Moses opens up registration and car sales in Chapter 2. A registered car becomes a personal vehicle that the Scooter Bros app can deliver. Garage space is tight early on, so start with one everyday car.", "src": ["blurb-tips", "leap-tips"], "browse": [["Pay 'n' Spray shops", "shops/pay-n-spray"], ["Garages", "travel/garages"]] },
+        { "title": "Lose the police", "text": "They recognise your car, clothes, face and weapon. Change outfit, switch cars, split Jason and Lucia up, or respray at a Pay 'n' Spray. Helicopters join from four stars.", "src": ["blurb-tips", "leap-tips"] },
+        { "title": "Keep a save from each chapter", "text": "Some activities and rewards close for good after The Cartel Heist, the last mission of Chapter 3, so make a manual save before it.", "src": ["blurb-tips", "leap-tips"] }
+      ]
+    },
+    {
+      "id": "moses-cars",
+      "title": "Moses's car requests",
+      "group": "Cars",
+      "when": "Chapter 2",
+      "summary": "Seven cars to steal for Moses in Port Gellhorn, starting with the Canis Crawler in Daily Driver.",
+      "steps": [
+        { "title": "Start with Daily Driver", "text": "The '82 Canis Crawler is the mission car. Steal it and take it to Moses's shop in Port Gellhorn.", "src": ["ppyx-moses"] },
+        { "title": "Work through the follow-ups in order", "text": "Moses gives out the other locations one after another, as you deliver the earlier ones. A car only counts while its request is active.", "src": ["ppyx-moses"] }
+      ],
+      "checklist": { "title": "Cars for Moses", "cats": ["contact-cars"], "name": "^Moses Vehicle: " }
+    },
+    {
+      "id": "1010-cheetah",
+      "title": "1010 murals and the free Cheetah",
+      "group": "Cars",
+      "when": "Chapter 3, and you can miss it",
+      "summary": "Photograph five murals to open a storage unit with the 1010 Cheetah inside.",
+      "steps": [
+        { "title": "Open the 1010 post on Snapmatic first", "text": "It appears early in Chapter 3. Photos only count after you open it, and the post disappears later in the story. The exact cutoff isn't documented.", "src": ["ppyx-murals"] },
+        { "title": "Photograph all five murals", "text": "Use the checklist below.", "src": ["ppyx-murals"] },
+        { "title": "Go to Southside Storage", "text": "The finished set gives you a clue that leads here. The door code is 1010, and the Cheetah is inside.", "src": ["ppyx-murals"], "pins": ["game:garages-930e5970"] },
+        { "title": "Register it", "text": "The car isn't yours to keep until you pay to register it. The source doesn't give a price.", "src": ["ppyx-murals"] }
+      ],
+      "checklist": { "title": "The five murals", "cats": ["murals"] }
+    },
+    {
+      "id": "andrew-node-thrax",
+      "title": "No Flusher tags and Andrew Node's Thrax",
+      "group": "Cars",
+      "when": "Reported from Chapter 3",
+      "summary": "Scan 10 of the 15 No Flusher tags, follow the trail to a hideout, then take the Thrax from Starfish Island.",
+      "steps": [
+        { "title": "Scan any 10 tags with WAiNK", "text": "There are 15, all around Vice Beach, and any 10 start the trail. The first scan adds you to a group chat. The other five still count toward your WAiNK total.", "src": ["gtaboss-flusher", "magic-thrax"] },
+        { "title": "Find the hideout", "text": "After the tenth tag, a message leads you to a locked unit near Portside Lane. Turn over the note by the door for the keypad code.", "src": ["gtaboss-flusher", "magic-thrax"] },
+        { "title": "Check the laptop", "text": "It gives Andrew Node's address on Starfish Island. Do this before you go: visiting the island first doesn't skip the step.", "src": ["gtaboss-flusher", "magic-thrax"] },
+        { "title": "Take the car", "text": "The garage is open and the Thrax is unlocked with no tracker, so you don't need a Key Cloner. The guides take different ways in: one slips behind the second house on the right on Sabal Circle, the other arrives by boat on the south shore to avoid the guarded road.", "src": ["gtaboss-flusher", "magic-thrax"], "pins": ["game:standout-vehicles-6903f608"] },
+        { "title": "Register it", "text": "Both guides say $70,000 at a Pay 'n' Spray. One warns that modifying the car removes its unique look.", "src": ["gtaboss-flusher", "magic-thrax"] }
+      ],
+      "checklist": { "title": "No Flusher tags (any 10)", "cats": ["waink-scans"], "name": "^No Flusher Tags: ", "need": 10 }
+    },
+    {
+      "id": "magazine-styles",
+      "title": "Magazine styles: hair, makeup and tattoos",
+      "group": "Collectibles",
+      "when": "Any time",
+      "summary": "Scan 45 magazines and posters to unlock looks, then apply them at a salon or tattoo parlor.",
+      "steps": [
+        { "title": "Scan the magazine", "text": "Hold Up on the D-pad to open WAiNK, then scan. There are 13 hair styles for Jason, 15 hair and makeup styles for Lucia, and 17 tattoo magazines.", "src": ["push-mags"] },
+        { "title": "Apply it afterwards", "text": "Scanning only unlocks the look. You still pay for it at a salon or tattoo parlor. Each style's page lists which shops have it.", "src": ["push-mags", "fits-mags"], "links": [["All magazine styles", "customize/?view=magazines"], ["Lucia's", "customize/?view=magazines&char=lucia"], ["Jason's", "customize/?view=magazines&char=jason"]] },
+        { "title": "Track them in the game", "text": "Progress, Collections, Exploration, Discovered Styles. Luxury watches count toward the same total, and 100% completion asks for 70 of the 79.", "src": ["push-mags", "gtaboss-styles"] }
+      ],
+      "checklist": { "title": "Magazines", "magazines": true }
+    },
+    {
+      "id": "collectible-cards",
+      "title": "Collectible cards",
+      "group": "Collectibles",
+      "when": "Any time",
+      "summary": "480 cards in 18 sets. You need 15 full sets for 100%.",
+      "steps": [
+        { "title": "Know where to look", "text": "Cards sit on shelves and tables, under bottles and in safes, marked by a gold icon with three cards. Yellow loot boxes can hold them too.", "src": ["fuze-cards"] },
+        { "title": "Collect every version", "text": "Bronze, Silver, Gold and other versions of a card count separately toward a set. Exact duplicates don't.", "src": ["fuze-cards"] },
+        { "title": "Sell them if you need the money", "text": "Pawn shops buy cards, and selling one doesn't undo your progress. Most are worth little, a few more than $1,000.", "src": ["fuze-cards", "meow-coll"], "browse": [["Pawn shops", "crime/pawn-shops"]] },
+        { "title": "Track your sets", "text": "Progress, Collections, Collectible Cards. Three full sets earn the Don't Touch My Deck trophy.", "src": ["fuze-cards", "meow-coll"] }
+      ],
+      "sets": "cards-"
+    },
+    {
+      "id": "kenton-treasures",
+      "title": "Kenton's treasures",
+      "group": "Collectibles",
+      "when": "Chapter 1, after Island Dreams",
+      "summary": "Seven dive sites with 41 treasures to bring back to Kenton in Key Lento. You need five full sets for 100%.",
+      "steps": [
+        { "title": "Finish Island Dreams", "text": "It's a Chapter 1 mission for Jason at Kenton's charter shop in Key Lento. Kenton calls afterwards.", "src": ["keen-kenton", "droid-kenton"] },
+        { "title": "Use Kenton's gear", "text": "You don't buy anything. There's scuba gear on the boat and the dock, and you get a metal detector and a speargun.", "src": ["keen-kenton", "droid-kenton"] },
+        { "title": "Dive one set at a time", "text": "Hand each set in and Kenton gives you the next location, so you don't pick the order.", "src": ["keen-kenton", "droid-kenton"] },
+        { "title": "Collect your pay", "text": "One guide puts it at $200 per treasure, with a bonus for a complete set.", "src": ["keen-kenton"] },
+        { "title": "Don't worry if Kenton disappears", "text": "Kenton leaves after Chapter 1 and comes back later, in Chapter 2 or 3. Nothing here is missable.", "src": ["keen-kenton", "droid-kenton"] }
+      ],
+      "checklist": { "title": "Dive sites", "cats": ["kenton-treasures"] }
+    },
+    {
+      "id": "luxury-watches",
+      "title": "Luxury watches",
+      "group": "Collectibles",
+      "when": "Any time",
+      "summary": "34 watches hidden in safes, shops, bars and homes. This map has 12 of them so far.",
+      "steps": [
+        { "title": "Look indoors", "text": "Some are inside safes. Others are lying in shops, bars, homes and garages.", "src": ["gtaboss-styles"] },
+        { "title": "What they count for", "text": "Watches are part of Discovered Styles, with the magazines. 100% completion asks for 70 of the 79 styles in total.", "src": ["gtaboss-styles", "leap-100"] },
+        { "title": "Find the other 22", "text": "The source guide pins all 34. The list below only has the ones on this map.", "src": ["gtaboss-styles"] }
+      ],
+      "checklist": { "title": "Watches on this map (12 of 34)", "cats": ["luxury-watches"] }
+    },
+    {
+      "id": "completion",
+      "title": "What 100% completion asks for",
+      "group": "Collectibles",
+      "when": "The checklist opens after the credits",
+      "summary": "Which collectibles count, and how many of each you need.",
+      "steps": [
+        { "title": "Find the checklist", "text": "Progress, Stats, General, 100% Completion. It stays locked until the credits roll, but the Collections page tracks your finds before that.", "src": ["leap-100", "meow-coll"] }
+      ],
+      "table": {
+        "head": ["Collectible", "Needed", "Total"],
+        "rows": [
+          ["Collectible card sets", "15", "18", "guides/collectible-cards/"],
+          ["WAiNK scans", "100", "More than 100", "browse/collectibles/waink-scans/"],
+          ["Discovered styles (magazines and watches)", "70", "79", "guides/magazine-styles/"],
+          ["Kenton's treasure sets", "5", "7", "guides/kenton-treasures/"],
+          ["Underwater discoveries", "33", "33", "browse/collectibles/underwater/"],
+          ["Cocaine flamingos", "100", "125", "browse/collectibles/cocaine-flamingos/"],
+          ["Magazines, books and comics", "30", "34, counting book swaps", "browse/collectibles/reading/"],
+          ["Meditations", "15", "18, counting both characters", "browse/collectibles/meditations/"],
+          ["Ahol street art", "Not needed", "112", "browse/collectibles/ahol-street-art/"]
+        ],
+        "src": ["leap-100", "meow-coll", "gtaboss-styles"],
+        "note": "Totals come from the guides and can differ from the number of pins on this map. Stunts, robberies, races and other activities also count toward 100% and aren't listed here."
+      }
+    }
+  ]
+}

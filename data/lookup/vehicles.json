@@ -57,14 +57,14 @@
    "availability": {
     "chapter": null,
     "label": "Conditional",
-    "trigger": "Finish all the No Flusher tag scans (15 on the map), then follow the clues to the mansion",
+    "trigger": "Scan any 10 of the 15 No Flusher tags, then follow the clues to the mansion",
     "condition": "The Key Cloner is not needed for this route.",
     "milestones": {
-     "find": "After finishing all the No Flusher tag scans and following the clues to Andrew Node's mansion."
+     "find": "After scanning 10 of the 15 No Flusher tags, then following the trail from the hideout to Andrew Node's garage."
     },
     "evidence": "documented",
-    "source": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-truffade-thrax-andrew-node-no-flusher/",
-    "checked": null
+    "source": "https://www.gtaboss.gg/gta-6/guides/gta-6-no-flusher-tags",
+    "checked": "2026-12-12"
    },
    "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-6903f608"
   },

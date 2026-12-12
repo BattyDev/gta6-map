@@ -4,6 +4,7 @@
 //   place/index.html          every one of them, grouped
 //   data/lookup/<group>.json  small lookup files (id, name, area, coordinates, links); index.json lists them
 //   browse/<category>/<sub>/  every place of one kind, as a plain list with map links (all 10,000+ places)
+//   guides/<id>/              how-to guides with checklists, from data/guides.json (see tools/guides.mjs)
 //   data/customization-pins.json  which map pins are stores (items by type) or magazine scans, for the map's cards
 //   sitemap.xml               for search engines
 // The map's spoiler-free start is untouched: these pages are only reached by looking for one place.
@@ -17,6 +18,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildPlaces, staticGroup, STATIC_GROUPS, assignSlugs, VERIFY, distance, fmtDistance, chapterShort } from '../js/places.js';
 import { pinIndex, indexCustomization } from '../js/custom-data.js';
+import { guidePages } from './guides.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://battydev.com/gta6-map/';
@@ -254,7 +256,7 @@ function browseRow(l, depth) {
 const browseOut = new Map();
 browseOut.set('browse/index.html', shell(1, 'Browse every place on the map', 'Every kind of place on the Leonida Field Map, from cars and stunts to stores and collectibles, as plain lists with map links.', [],
   `<h1>Browse</h1><p>Every place on the map by kind, as plain lists. Each place opens on the map; each kind has a "Show all on the map" link.</p>
-<p><a class="cta" href="../customize/">Customization: clothes, hair, tattoos and magazine styles</a></p>
+<p><a class="cta" href="../customize/">Customization: clothes, hair, tattoos and magazine styles</a> <a class="cta" href="../guides/">Guides</a></p>
 ${cats.filter(c => browse.has(c.id)).map(c => { const subs = [...browse.get(c.id)]; const n = subs.reduce((t, [, l]) => t + l.length, 0);
     return `<section><h2><a href="${c.id}/">${esc(c.name)}</a> <small>${n.toLocaleString('en-US')}</small></h2><ul class="index">${subs.sort((a, b) => nameOfSub(a[0]).localeCompare(nameOfSub(b[0]))).map(([s, l]) => `<li><a href="${c.id}/${s}/">${esc(nameOfSub(s))}</a> <small>${l.length}</small></li>`).join('')}</ul></section>`; }).join('\n')}`));
 for (const [c, subs] of browse) {
@@ -270,7 +272,8 @@ for (const [c, subs] of browse) {
 }
 
 // ---------- write (or check) ----------
-const outputs = new Map(browseOut);
+const guideOut = guidePages({ data: read('data/guides.json'), pins: pinData.pins, categories: pinData.categories, magazines: custom.magazines, esc, SITE, foot: d => FOOT.replaceAll('../../', '../'.repeat(d)) });
+const outputs = new Map([...browseOut, ...guideOut]);
 outputs.set('data/customization-pins.json', JSON.stringify({ note: 'Map pins that are customization stores (item counts by type) or magazine scans. Full data: data/leonida-customization.json.', pins: customPins }) + '\n');
 for (const l of places) outputs.set(`place/${slugs.get(l.id)}/index.html`, placePage(l));
 outputs.set('place/index.html', indexPage());
@@ -282,13 +285,13 @@ for (const [gid, g] of Object.entries(STATIC_GROUPS)) {
   outputs.set(`data/lookup/${gid}.json`, JSON.stringify({ group: gid, name: g.name, count: list.length, places: list }, null, 1) + '\n');
 }
 outputs.set('data/lookup/index.json', JSON.stringify(lookupIndex, null, 1) + '\n');
-outputs.set('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[SITE, SITE + 'place/', SITE + 'guide/', SITE + 'customize/', SITE + 'llms.txt', ...places.map(l => pageUrl(l.id)), ...[...browseOut.keys()].map(p => SITE + p.replace(/index\.html$/, ''))].map(u => `<url><loc>${esc(u)}</loc></url>`).join('\n')}\n</urlset>\n`);
+outputs.set('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[SITE, SITE + 'place/', SITE + 'guide/', SITE + 'customize/', SITE + 'llms.txt', ...places.map(l => pageUrl(l.id)), ...[...browseOut.keys(), ...guideOut.keys()].map(p => SITE + p.replace(/index\.html$/, ''))].map(u => `<url><loc>${esc(u)}</loc></url>`).join('\n')}\n</urlset>\n`);
 
 // Pages for places that left the set are removed, so links never point at stale facts.
 const keep = new Set(places.map(l => slugs.get(l.id)));
 const stale = existsSync(join(ROOT, 'place')) ? readdirSync(join(ROOT, 'place'), { withFileTypes: true }).filter(d => d.isDirectory() && !keep.has(d.name)).map(d => d.name) : [];
 const browseFiles = dir => (existsSync(join(ROOT, dir)) ? readdirSync(join(ROOT, dir), { recursive: true, withFileTypes: true }).filter(d => d.isFile()).map(d => join(d.parentPath ?? d.path, d.name).slice(ROOT.length + 1).replace(/\\/g, '/')) : []);
-const staleBrowse = browseFiles('browse').filter(p => !browseOut.has(p));
+const staleBrowse = [...browseFiles('browse'), ...browseFiles('guides')].filter(p => !outputs.has(p));
 
 if (CHECK) {
   const bad = [...outputs].filter(([p, body]) => !existsSync(join(ROOT, p)) || readFileSync(join(ROOT, p), 'utf8') !== body).map(([p]) => p);
@@ -300,7 +303,7 @@ if (CHECK) {
 for (const s of stale) rmSync(join(ROOT, 'place', s), { recursive: true, force: true });
 for (const p of staleBrowse) rmSync(join(ROOT, p), { force: true });
 for (const [p, body] of outputs) { mkdirSync(dirname(join(ROOT, p)), { recursive: true }); writeFileSync(join(ROOT, p), body); }
-console.log(`Wrote ${places.length} place pages, ${browseOut.size} browse pages, ${lookupIndex.groups.length} lookup files, the customization pin index, the index and sitemap.xml${stale.length ? `; removed ${stale.length} stale` : ''}.`);
+console.log(`Wrote ${places.length} place pages, ${browseOut.size} browse pages, ${guideOut.size} guide pages, ${lookupIndex.groups.length} lookup files, the customization pin index, the index and sitemap.xml${stale.length ? `; removed ${stale.length} stale` : ''}.`);
 
 // ---------- map pictures ----------
 if (IMAGES) {

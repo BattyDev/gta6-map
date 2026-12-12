@@ -62,3 +62,19 @@ button.btn.primary { background: linear-gradient(100deg, var(--sun-1), var(--sun
 .browse li { padding: 6px 0; border-bottom: 1px solid var(--line); }
 .browse li small { display: inline; }
 .browse li small + small { display: block; }
+
+/* guides/ */
+.guides { list-style: none; padding: 0; }
+.guides li { display: grid; gap: 2px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.guides b { font-size: 21px; }
+.steps { padding-left: 24px; }
+.steps li::marker { color: var(--sun-1); font-weight: 700; }
+.steps h3 { margin-top: 18px; }
+.steps p { margin: 4px 0; }
+.checks { list-style: none; padding: 0; margin: 4px 0; }
+.checks li { display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--line); break-inside: avoid; }
+.checks label { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 6px 0; cursor: pointer; }
+.checks input { flex: none; width: 22px; height: 22px; accent-color: #ff3d7f; }
+.checks small { display: block; }
+.checks li:has(input:checked) b { color: var(--muted); text-decoration: line-through; }
+.go a { display: inline-block; padding: 10px 6px; }

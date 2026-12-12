@@ -17,6 +17,7 @@ A printable guide or route from any of them (the address is the guide; open it a
   https://battydev.com/gta6-map/guide/?set=vehicles&q=donk&route=1
   https://battydev.com/gta6-map/guide/?ids=<id>,<id>,<id>&route=1&title=My%20car%20run
   set=vehicles|car-shops|car-meets|wildlife, ids= exact places in order, q= filter, route=1 nearest-next order.
+How-to guides with sources and checklists (plain HTML): https://battydev.com/gta6-map/guides/   Data: data/guides.json
 Every place by kind, as plain lists with map links: https://battydev.com/gta6-map/browse/<category>/<kind>/
   (e.g. browse/shops/tattoos/, browse/stunts/races/; browse/ lists them all)
 Clothes, hair, tattoos and magazine styles (Jason and Lucia): https://battydev.com/gta6-map/customize/

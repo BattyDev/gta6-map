@@ -27,3 +27,8 @@ For coding agents working in this repo. Agents *using* the live map should read 
 - Empty `characters` means either character. A null chapter means unknown; never copy a pack's chapter (`progressionNotes`) onto items.
 - `browse/` pages are generated for every category and kind; stale ones are removed and CI's `--check` catches drift.
 - Credits for this data live in the credits dialog (index.html), the `customize/` footer and `data/CUSTOMIZATION-CREDITS.md`.
+
+## Guides (added 2026-12-12)
+- `data/guides.json` holds the text; `tools/guides.mjs` builds `guides/` from it; `js/guides.js` saves checklist ticks in localStorage. `guide/` (singular) is the separate printable route maker.
+- Every step needs at least one source in `src`. Paraphrase, and say so where sources disagree. Checklists are drawn from map pins, never typed by hand.
+- Andrew Node's Thrax needs any 10 of the 15 No Flusher tags, not all 15.
