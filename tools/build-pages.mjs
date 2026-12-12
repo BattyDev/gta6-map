@@ -143,7 +143,7 @@ function placePage(l) {
 <link rel="canonical" href="${esc(f.page)}">
 <meta property="og:title" content="${esc(l.title)}: GTA VI location">
 <meta property="og:description" content="${esc(desc)}">
-<meta property="og:url" content="${esc(f.page)}">${f.image ? `\n<meta property="og:image" content="${esc(f.image)}">` : ''}
+<meta property="og:url" content="${esc(f.page)}">${f.image ? `\n<meta property="og:image" content="${esc(f.image)}">\n<meta property="og:image:width" content="960">\n<meta property="og:image:height" content="600">\n<meta name="twitter:card" content="summary_large_image">` : ''}
 <link rel="alternate" type="application/json" href="../../data/lookup/${staticGroup(l)}.json" title="${esc(group.name)} as JSON">
 ${STYLE}
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
@@ -185,6 +185,12 @@ function indexPage() {
 <title>GTA VI car locations, mod shops and rare wildlife | Leonida Field Map</title>
 <meta name="description" content="Every standout car, contact car, mod shop, Pay 'n' Spray, car meet and rare animal on the Leonida Field Map, each with game coordinates, sources and a map link.">
 <link rel="canonical" href="${SITE}place/">
+<meta property="og:title" content="GTA VI car locations | BattyDev's Interactive Map of Leonida">
+<meta property="og:url" content="${SITE}place/">
+<meta property="og:image" content="${SITE}assets/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../css/place.css">
 </head>
 <body>
