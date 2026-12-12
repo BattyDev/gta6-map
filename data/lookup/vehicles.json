@@ -27,6 +27,7 @@
      "strength": 3
     }
    },
+   "availability": null,
    "source": "https://gta6help.com/map/?place=gta6help%3Agreen-penumbra-ff"
   },
   {
@@ -52,6 +53,18 @@
      "offRoadHandling": 3.8,
      "strength": 3
     }
+   },
+   "availability": {
+    "chapter": null,
+    "label": "Conditional",
+    "trigger": "Scan 10 No Flusher tags, then follow the clues to the mansion",
+    "condition": "The Key Cloner is not needed for this route.",
+    "milestones": {
+     "find": "After scanning 10 No Flusher tags and following the clues to Andrew Node's mansion."
+    },
+    "evidence": "documented",
+    "source": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-truffade-thrax-andrew-node-no-flusher/",
+    "checked": null
    },
    "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-6903f608"
   },
@@ -79,6 +92,7 @@
      "strength": 3.7
     }
    },
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-c4f361a3"
   },
   {
@@ -105,6 +119,7 @@
      "strength": 3
     }
    },
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-4f9daffe"
   },
   {
@@ -131,6 +146,7 @@
      "strength": 3.7
     }
    },
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-009b0289"
   },
   {
@@ -157,6 +173,7 @@
      "strength": 3
     }
    },
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-8433253e"
   },
   {
@@ -183,6 +200,7 @@
      "strength": 3
     }
    },
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-f99e8996"
   },
   {
@@ -209,6 +227,7 @@
      "strength": 4.8
     }
    },
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-f79d7c25"
   },
   {
@@ -235,6 +254,7 @@
      "strength": 3
     }
    },
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-d7747164"
   },
   {
@@ -261,6 +281,7 @@
      "strength": 3
     }
    },
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-f8702385"
   },
   {
@@ -287,6 +308,7 @@
      "strength": 3
     }
    },
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-201c05fb"
   },
   {
@@ -313,6 +335,7 @@
      "strength": 3
     }
    },
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-70e06f35"
   },
   {
@@ -339,6 +362,7 @@
      "strength": 3
     }
    },
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-9f82e4fc"
   },
   {
@@ -365,6 +389,7 @@
      "strength": 3
     }
    },
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-2b24ec74"
   },
   {
@@ -391,6 +416,7 @@
      "strength": 3
     }
    },
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-6fd2c757"
   },
   {
@@ -417,6 +443,7 @@
      "strength": 4.2
     }
    },
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-8484d4fd"
   },
   {
@@ -443,6 +470,7 @@
      "strength": 3.5
     }
    },
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-5188c63f"
   },
   {
@@ -469,6 +497,7 @@
      "strength": 3
     }
    },
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-28de45d4"
   },
   {
@@ -495,6 +524,7 @@
      "strength": 3
     }
    },
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-08d64e5f"
   },
   {
@@ -521,6 +551,7 @@
      "strength": 3
     }
    },
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-e1a71f4a"
   },
   {
@@ -547,6 +578,7 @@
      "strength": 3
     }
    },
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-d2730f10"
   },
   {
@@ -573,6 +605,7 @@
      "strength": 3
     }
    },
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-97229ebc"
   },
   {
@@ -599,6 +632,7 @@
      "strength": 3
     }
    },
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-1900e038"
   },
   {
@@ -625,6 +659,7 @@
      "strength": 5
     }
    },
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-e57326ae"
   },
   {
@@ -651,6 +686,7 @@
      "strength": 3
     }
    },
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-635b232e"
   },
   {
@@ -677,6 +713,7 @@
      "strength": 3
     }
    },
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-d68e8c69"
   },
   {
@@ -703,6 +740,7 @@
      "strength": 3
     }
    },
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-24894dab"
   },
   {
@@ -729,6 +767,7 @@
      "strength": 3
     }
    },
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-3a367ca9"
   },
   {
@@ -743,6 +782,7 @@
    "map": "https://battydev.com/gta6-map/#p=gta6help:free-sports-bike-container",
    "page": "https://battydev.com/gta6-map/place/free-sports-bike-in-a-container/",
    "image": "https://battydev.com/gta6-map/place/free-sports-bike-in-a-container/map.jpg",
+   "availability": null,
    "source": "https://gta6help.com/map/?place=gta6help%3Afree-sports-bike-container"
   },
   {
@@ -769,6 +809,7 @@
      "strength": 3
     }
    },
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-58895f49"
   },
   {
@@ -795,6 +836,7 @@
      "strength": 3
     }
    },
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-f0b40401"
   },
   {
@@ -821,6 +863,7 @@
      "strength": 3
     }
    },
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-711a0152"
   },
   {
@@ -847,6 +890,7 @@
      "strength": 3
     }
    },
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-a0556844"
   },
   {
@@ -873,6 +917,7 @@
      "strength": 3
     }
    },
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-4825b273"
   },
   {
@@ -899,6 +944,7 @@
      "strength": 5.4
     }
    },
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-df90a3b0"
   },
   {
@@ -925,6 +971,7 @@
      "strength": 3
     }
    },
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-fec86d10"
   },
   {
@@ -951,6 +998,7 @@
      "strength": 4
     }
    },
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-d6ca7df9"
   },
   {
@@ -977,6 +1025,7 @@
      "strength": 3
     }
    },
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-0015b34d"
   },
   {
@@ -1003,6 +1052,7 @@
      "strength": 3
     }
    },
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-13ad47a3"
   },
   {
@@ -1029,6 +1079,7 @@
      "strength": 4
     }
    },
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-aa83005a"
   },
   {
@@ -1055,6 +1106,7 @@
      "strength": 4
     }
    },
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-74db8ef7"
   },
   {
@@ -1081,6 +1133,7 @@
      "strength": 4
     }
    },
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-7cd6bae8"
   },
   {
@@ -1107,6 +1160,7 @@
      "strength": 3.7
     }
    },
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-5df3ba66"
   },
   {
@@ -1133,6 +1187,7 @@
      "strength": 4
     }
    },
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-88cff063"
   },
   {
@@ -1158,6 +1213,19 @@
      "offRoadHandling": 3.7,
      "strength": 3
     }
+   },
+   "availability": {
+    "chapter": 2,
+    "label": "Chapter 2",
+    "trigger": "Moses's request (after Daily Driver)",
+    "condition": "Opens after Daily Driver, and only while this request is active. Moses gives the locations in order, after you steal the earlier ones.",
+    "milestones": {
+     "find": "Once Moses gives this request.",
+     "drive": "While the request is active: steal it and deliver it to Moses's shop in Port Gellhorn."
+    },
+    "evidence": "documented",
+    "source": "https://www.powerpyx.com/gta-6-steal-vehicles-for-moses-walkthrough/",
+    "checked": "2026-12-11"
    },
    "source": "https://gta6help.com/map/?place=game%3Acontact-cars-2b522061"
   },
@@ -1185,6 +1253,19 @@
      "strength": 3.5
     }
    },
+   "availability": {
+    "chapter": 2,
+    "label": "Chapter 2",
+    "trigger": "Moses's request (after Daily Driver)",
+    "condition": "Opens after Daily Driver, and only while this request is active. Moses gives the locations in order, after you steal the earlier ones.",
+    "milestones": {
+     "find": "Once Moses gives this request.",
+     "drive": "While the request is active: steal it and deliver it to Moses's shop in Port Gellhorn."
+    },
+    "evidence": "documented",
+    "source": "https://www.powerpyx.com/gta-6-steal-vehicles-for-moses-walkthrough/",
+    "checked": "2026-12-11"
+   },
    "source": "https://gta6help.com/map/?place=game%3Acontact-cars-7cb0aec1"
   },
   {
@@ -1210,6 +1291,19 @@
      "offRoadHandling": 6.6,
      "strength": 3
     }
+   },
+   "availability": {
+    "chapter": 2,
+    "label": "Chapter 2",
+    "trigger": "Mission: Daily Driver",
+    "condition": "Available during Daily Driver. The tag applies to the mission vehicle at this pin.",
+    "milestones": {
+     "find": "During Daily Driver (Chapter 2).",
+     "drive": "During Daily Driver: steal it and deliver it to Moses's shop in Port Gellhorn."
+    },
+    "evidence": "documented",
+    "source": "https://www.powerpyx.com/gta-6-steal-vehicles-for-moses-walkthrough/",
+    "checked": "2026-12-11"
    },
    "source": "https://gta6help.com/map/?place=game%3Acontact-cars-45c085df"
   },
@@ -1237,6 +1331,19 @@
      "strength": 3
     }
    },
+   "availability": {
+    "chapter": 2,
+    "label": "Chapter 2",
+    "trigger": "Moses's request (after Daily Driver)",
+    "condition": "Opens after Daily Driver, and only while this request is active. Moses gives the locations in order, after you steal the earlier ones.",
+    "milestones": {
+     "find": "Once Moses gives this request.",
+     "drive": "While the request is active: steal it and deliver it to Moses's shop in Port Gellhorn."
+    },
+    "evidence": "documented",
+    "source": "https://www.powerpyx.com/gta-6-steal-vehicles-for-moses-walkthrough/",
+    "checked": "2026-12-11"
+   },
    "source": "https://gta6help.com/map/?place=game%3Acontact-cars-aebfada1"
   },
   {
@@ -1262,6 +1369,19 @@
      "offRoadHandling": 6.7,
      "strength": 3
     }
+   },
+   "availability": {
+    "chapter": 2,
+    "label": "Chapter 2",
+    "trigger": "Moses's request (after Daily Driver)",
+    "condition": "Opens after Daily Driver, and only while this request is active. Moses gives the locations in order, after you steal the earlier ones.",
+    "milestones": {
+     "find": "Once Moses gives this request.",
+     "drive": "While the request is active: steal it and deliver it to Moses's shop in Port Gellhorn."
+    },
+    "evidence": "documented",
+    "source": "https://www.powerpyx.com/gta-6-steal-vehicles-for-moses-walkthrough/",
+    "checked": "2026-12-11"
    },
    "source": "https://gta6help.com/map/?place=game%3Acontact-cars-5753f26a"
   },
@@ -1289,6 +1409,19 @@
      "strength": 3
     }
    },
+   "availability": {
+    "chapter": 2,
+    "label": "Chapter 2",
+    "trigger": "Moses's request (after Daily Driver)",
+    "condition": "Opens after Daily Driver, and only while this request is active. Moses gives the locations in order, after you steal the earlier ones.",
+    "milestones": {
+     "find": "Once Moses gives this request.",
+     "drive": "While the request is active: steal it and deliver it to Moses's shop in Port Gellhorn."
+    },
+    "evidence": "documented",
+    "source": "https://www.powerpyx.com/gta-6-steal-vehicles-for-moses-walkthrough/",
+    "checked": "2026-12-11"
+   },
    "source": "https://gta6help.com/map/?place=game%3Acontact-cars-1b996c5b"
   },
   {
@@ -1315,6 +1448,19 @@
      "strength": 4
     }
    },
+   "availability": {
+    "chapter": 2,
+    "label": "Chapter 2",
+    "trigger": "Moses's request (after Daily Driver)",
+    "condition": "Opens after Daily Driver, and only while this request is active. Moses gives the locations in order, after you steal the earlier ones.",
+    "milestones": {
+     "find": "Once Moses gives this request.",
+     "drive": "While the request is active: steal it and deliver it to Moses's shop in Port Gellhorn."
+    },
+    "evidence": "documented",
+    "source": "https://www.powerpyx.com/gta-6-steal-vehicles-for-moses-walkthrough/",
+    "checked": "2026-12-11"
+   },
    "source": "https://gta6help.com/map/?place=game%3Acontact-cars-28c5b496"
   },
   {
@@ -1329,6 +1475,7 @@
    "map": "https://battydev.com/gta6-map/#p=player:mud-crasher-rancher",
    "page": "https://battydev.com/gta6-map/place/mud-crasher-rancher/",
    "image": "https://battydev.com/gta6-map/place/mud-crasher-rancher/map.jpg",
+   "availability": null,
    "source": null
   },
   {
@@ -1355,6 +1502,7 @@
      "strength": 3
     }
    },
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-242574ed"
   },
   {
@@ -1381,6 +1529,7 @@
      "strength": 3
     }
    },
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-516e5948"
   },
   {
@@ -1407,6 +1556,7 @@
      "strength": 3
     }
    },
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-ffb363ec"
   },
   {
@@ -1433,6 +1583,7 @@
      "strength": 3.7
     }
    },
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-8474a09a"
   },
   {
@@ -1459,6 +1610,7 @@
      "strength": 3
     }
    },
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-729e96c2"
   },
   {
@@ -1485,6 +1637,7 @@
      "strength": 3
     }
    },
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-5916fd6f"
   },
   {
@@ -1511,6 +1664,7 @@
      "strength": 3
     }
    },
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-998022ee"
   },
   {
@@ -1537,6 +1691,7 @@
      "strength": 3
     }
    },
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-9816c67a"
   },
   {
@@ -1563,6 +1718,7 @@
      "strength": 3
     }
    },
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Acontact-cars-c3ea0266"
   },
   {
@@ -1589,6 +1745,7 @@
      "strength": 3
     }
    },
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Acontact-cars-431a269a"
   },
   {
@@ -1615,6 +1772,7 @@
      "strength": 3
     }
    },
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Acontact-cars-7c474b15"
   },
   {
@@ -1641,6 +1799,7 @@
      "strength": 3
     }
    },
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Acontact-cars-eb82c18b"
   },
   {
@@ -1666,6 +1825,19 @@
      "offRoadHandling": 3.8,
      "strength": 3
     }
+   },
+   "availability": {
+    "chapter": 3,
+    "label": "Chapter 3",
+    "trigger": "Mission: Clonin' Keys, Makin' Gs (gives the Key Cloner)",
+    "condition": "Available during Clonin' Keys, Makin' Gs, which follows Crosstown Traffic. The tag applies to the job at this pin.",
+    "milestones": {
+     "find": "During Clonin' Keys, Makin' Gs (Chapter 3).",
+     "drive": "During the mission, using the Key Cloner. It has an advanced tracker until you near Randy's showroom; deliver it to Randy."
+    },
+    "evidence": "documented",
+    "source": "https://www.powerpyx.com/gta-6-clonin-keys-makin-gs-steal-the-zorrusso-for-randy-walkthrough/",
+    "checked": "2026-12-11"
    },
    "source": "https://gta6help.com/map/?place=game%3Acontact-cars-63e8a84f"
   },
@@ -1693,6 +1865,7 @@
      "strength": 3
     }
    },
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Acontact-cars-57cdb1b5"
   },
   {
@@ -1719,6 +1892,7 @@
      "strength": 3
     }
    },
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Acontact-cars-c64a3f35"
   },
   {
@@ -1745,6 +1919,7 @@
      "strength": 3
     }
    },
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Acontact-cars-1ca1f2c5"
   },
   {
@@ -1771,6 +1946,7 @@
      "strength": 3
     }
    },
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Acontact-cars-e4a55625"
   },
   {
@@ -1797,6 +1973,7 @@
      "strength": 3
     }
    },
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-20f6849b"
   },
   {
@@ -1823,6 +2000,7 @@
      "strength": 3
     }
    },
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-6fd32714"
   },
   {
@@ -1849,6 +2027,7 @@
      "strength": 3.6
     }
    },
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-793afb33"
   },
   {
@@ -1875,6 +2054,7 @@
      "strength": 3
     }
    },
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-1a37883b"
   },
   {
@@ -1901,6 +2081,7 @@
      "strength": 4
     }
    },
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-a833ae8a"
   },
   {
@@ -1921,6 +2102,7 @@
     "ratingsFor": "this car",
     "ratings": null
    },
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-6a7d3360"
   },
   {
@@ -1946,6 +2128,20 @@
      "offRoadHandling": 7.6,
      "strength": 4.2
     }
+   },
+   "availability": {
+    "chapter": 2,
+    "label": "Reported from Chapter 2",
+    "trigger": "Brooks Boatworks docks, Port Gellhorn",
+    "condition": "Reported available as early as Chapter 2 at Brooks Boatworks.",
+    "milestones": {
+     "find": "Reported from Chapter 2 at the Brooks Boatworks docks.",
+     "drive": "Reported from Chapter 2: modern lock, no Key Cloner needed, no tracker.",
+     "register": "Reported: at Moses or a Pay 'n' Spray for $5,550."
+    },
+    "evidence": "reported",
+    "source": "https://gta6cars.pro/cars/smuggler-caracara",
+    "checked": "2026-12-11"
    },
    "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-1515dede"
   },
@@ -1973,6 +2169,7 @@
      "strength": 4
     }
    },
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-b4a28727"
   },
   {
@@ -1999,6 +2196,7 @@
      "strength": 3
     }
    },
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-6e88b59c"
   },
   {
@@ -2013,6 +2211,7 @@
    "map": "https://battydev.com/gta6-map/#p=game:standout-vehicles-7600d735",
    "page": "https://battydev.com/gta6-map/place/stockyard-speedshop-rentals/",
    "image": "https://battydev.com/gta6-map/place/stockyard-speedshop-rentals/map.jpg",
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-7600d735"
   },
   {
@@ -2039,6 +2238,7 @@
      "strength": 3
     }
    },
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-0d8fe5df"
   },
   {
@@ -2065,6 +2265,7 @@
      "strength": 3
     }
    },
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-8558930b"
   },
   {
@@ -2079,6 +2280,7 @@
    "map": "https://battydev.com/gta6-map/#p=game:standout-vehicles-926701ab",
    "page": "https://battydev.com/gta6-map/place/thrillbilly-mud-club-rentals/",
    "image": "https://battydev.com/gta6-map/place/thrillbilly-mud-club-rentals/map.jpg",
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-926701ab"
   },
   {
@@ -2105,6 +2307,7 @@
      "strength": 3
     }
    },
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-33983cef"
   },
   {
@@ -2131,6 +2334,7 @@
      "strength": 6.3
     }
    },
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-d884c93e"
   },
   {
@@ -2157,6 +2361,7 @@
      "strength": 3
     }
    },
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-df76b8be"
   },
   {
@@ -2171,6 +2376,7 @@
    "map": "https://battydev.com/gta6-map/#p=game:contact-cars-c398195f",
    "page": "https://battydev.com/gta6-map/place/wymans-cars-wymans-scrapyard/",
    "image": "https://battydev.com/gta6-map/place/wymans-cars-wymans-scrapyard/map.jpg",
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Acontact-cars-c398195f"
   },
   {
@@ -2197,6 +2403,7 @@
      "strength": 4
     }
    },
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Astandout-vehicles-291008df"
   }
  ]

@@ -40,6 +40,7 @@ function render() {
       <div><h2><span class="n">${i + 1}</span>${esc(p.name)}</h2>
         ${leg ? `<p class="leg">${fmtDistance(leg)} from stop ${i}</p>` : ''}
         <p>${esc(p.kind)}${p.area ? ` in ${esc(p.area)}` : ''}. x ${p.x}, y ${p.y}.${p.position ? ` Position: ${esc(p.position)}.` : ''}</p>
+        <p><b>Available from:</b> ${p.availability ? `${esc(p.availability.label)}: ${esc(p.availability.trigger || '')}${p.availability.condition ? '. ' + esc(p.availability.condition) : ''}` : 'Unknown'}</p>
         ${p.vehicle ? `<p>${esc(p.vehicle.name)}${p.vehicle.class ? `, ${esc(p.vehicle.class)}` : ''}${r ? `. Menu ratings (${p.vehicle.ratingsFor}): ${esc(r)}` : ''}.</p>` : ''}
         <p><a href="${esc(p.map)}">Open on the map</a> · <a href="${esc(p.page)}">Details and sources</a></p>
         <p class="credit">${esc(p.map)}</p></div></article>`;

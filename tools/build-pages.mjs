@@ -23,8 +23,8 @@ const BASE = args.includes('--base') ? args[args.indexOf('--base') + 1] : 'http:
 
 const read = p => JSON.parse(readFileSync(join(ROOT, p), 'utf8'));
 const cfg = read('data/map.json'), cats = read('data/categories.json'), curated = read('data/locations.json');
-const pinData = read(cfg.pins), veh = read(cfg.vehicles), media = read(cfg.media), gameplay = read(cfg.gameplay);
-const all = buildPlaces(pinData, cats, curated, veh);
+const pinData = read(cfg.pins), veh = read(cfg.vehicles), media = read(cfg.media), gameplay = read(cfg.gameplay), availability = read(cfg.availability);
+const all = buildPlaces(pinData, cats, curated, veh, availability);
 const places = all.filter(staticGroup).sort((a, b) => a.title.localeCompare(b.title) || a.id.localeCompare(b.id));
 const slugs = assignSlugs(places);
 
@@ -48,8 +48,20 @@ function facts(l) {
     position: ver ? ver[0] : null, lastChecked: l.lastChecked || null,
     map: mapLink(l.id), page: pageUrl(l.id), image: hasImage(l) ? pageUrl(l.id) + 'map.jpg' : null,
     vehicle: v ? { name: v.name, class: v.class || null, ratingsFor: vp.statScope === 'standout_preset' ? 'this car' : 'base model', ratings: v.ratings ? Object.fromEntries(Object.entries(v.ratings).map(([k, n]) => [k, Math.round(n * 10) / 10])) : null } : undefined,
+    // null: no documented route yet (Unknown). Otherwise the chapter and what the route still needs.
+    availability: l.avail ? { chapter: l.avail.chapter ?? null, label: l.avail.label, trigger: l.avail.trigger?.text || null, condition: l.avail.condition || null,
+      ...(l.avail.milestones ? { milestones: l.avail.milestones } : {}), ...('cutoff' in l.avail ? { cutoff: l.avail.cutoff } : {}),
+      evidence: l.avail.evidence, source: l.avail.source, checked: l.avail.checked ?? null } : null,
     source: l.source || null,
   };
+}
+
+function availHtml(l) {
+  const r = l.avail;
+  if (!r) return '<dt>Available from</dt><dd>Unknown: no documented route yet.</dd>';
+  const ev = availability.evidence?.[r.evidence] || [r.evidence, ''];
+  const steps = Object.entries(availability.milestones || {}).filter(([k]) => r.milestones?.[k]).map(([k, n]) => `<dt>${esc(n)}</dt><dd>${esc(r.milestones[k])}</dd>`).join('');
+  return `<dt>Available from</dt><dd><b>${esc(r.label)}</b>: ${esc(r.trigger?.text || '')}${r.condition ? `. ${esc(r.condition)}` : ''}<br><small>${esc(ev[0])}: ${esc(ev[1])} ${a(r.source, host(r.source) || 'source')}${r.checked ? `, checked ${esc(r.checked)}` : ''}</small></dd>${steps}`;
 }
 
 function vehicleHtml(l) {
@@ -146,6 +158,7 @@ ${f.image ? `<figure><img src="map.jpg" width="960" height="600" alt="Map of ${e
 <dl class="facts">
 <dt>Where</dt><dd>${esc(l.region || f.area || 'Leonida')}</dd>
 <dt>Game coordinates</dt><dd>x ${f.x}, y ${f.y} <small>(metres; x grows east, y grows north)</small></dd>
+${availHtml(l)}
 <dt>Position</dt><dd>${ver ? `${esc(ver[0])}: ${esc(ver[2])}` : 'Curated'}</dd>${l.lastChecked ? `\n<dt>Last checked</dt><dd>${esc(l.lastChecked)}</dd>` : ''}${l.source ? `\n<dt>Source</dt><dd>${a(l.source, host(l.source) || 'source')}</dd>` : ''}
 <dt>Map link</dt><dd><a href="${esc(f.map)}">${esc(f.map)}</a></dd>
 </dl>

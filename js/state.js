@@ -9,6 +9,7 @@
 //   p=<id>             select a place by its stable id (data/leonida-pins.json or data/locations.json)
 //   pin=x,y|Title|cat|Note   a pin carried by the link itself, game metres; repeatable
 //   cat=a,b            only show these categories
+//   ch=2,3,cond,unknown  only show places available from these chapters (absent: all, Unknown included)
 //   q=text             search box text
 //   shot=1             screenshot mode: no panels, caption bar only
 
@@ -19,7 +20,7 @@ function num(s) { const n = Number(s); return Number.isFinite(n) ? n : null; }
 export function parseState(input) {
   const raw = String(input || '').replace(/^[#?]/, '');
   const qs = new URLSearchParams(raw);
-  const st = { view: null, select: null, pins: [], cats: null, q: '', shot: false };
+  const st = { view: null, select: null, pins: [], cats: null, ch: null, q: '', shot: false };
 
   const v = qs.get('v');
   if (v) {
@@ -35,6 +36,8 @@ export function parseState(input) {
   }
   const cat = qs.get('cat');
   if (cat !== null) st.cats = cat.split(',').map(s => s.trim()).filter(Boolean);
+  const ch = qs.get('ch');
+  if (ch !== null) st.ch = ch.split(',').map(s => s.trim()).filter(Boolean);
   st.q = (qs.get('q') || '').slice(0, 80);
   st.shot = ['1', 'true', 'yes'].includes((qs.get('shot') || '').toLowerCase());
   return st;
@@ -56,6 +59,7 @@ export function buildState(st) {
     qs.append('pin', parts.join('|'));
   }
   if (st.cats) qs.set('cat', st.cats.join(','));
+  if (st.ch) qs.set('ch', st.ch.join(','));
   if (st.q) qs.set('q', st.q);
   if (st.shot) qs.set('shot', '1');
   // URLSearchParams escapes commas, pipes and colons (place ids use them); put them back so links stay readable.

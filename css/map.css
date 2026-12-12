@@ -207,3 +207,16 @@ body.shot .leaflet-bottom.leaflet-right { bottom: 0; }
 .pop .gallery.two .media { width: auto; margin: 0; }
 .pop .gallery.two .media img { height: 96px; }
 .pop .note { font-size: 13px !important; color: var(--muted); margin: 2px 0 !important; }
+
+/* Chapter availability */
+.chap-head { margin-top: 10px !important; }
+.ch-chip { padding-left: 14px; }
+.chap { display: inline-block; padding: 1px 7px; margin-right: 4px; border-radius: 3px; background: #ffd27a; color: #1a1206; font-weight: 700; font-size: 13px; white-space: nowrap; }
+.chap.is-reported { background: none; color: #ffd27a; box-shadow: inset 0 0 0 1.5px #ffd27a; }
+.avail { margin: 8px 0; padding: 8px 10px; border-left: 3px solid #ffd27a; background: rgba(255, 210, 122, .08); }
+.avail p { margin: 4px 0; }
+.avail dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; margin: 6px 0; font-size: 13px; }
+.avail dt { color: var(--muted); }
+.avail dd { margin: 0; }
+.avail-unknown { border: 0; background: none; padding: 0; color: var(--muted); font-size: 13px; }
+.avail-unknown .chap { background: #3a3540; color: #cfc8ce; }

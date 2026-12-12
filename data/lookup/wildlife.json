@@ -15,6 +15,7 @@
    "map": "https://battydev.com/gta6-map/#p=gta6help:albino-american-alligator",
    "page": "https://battydev.com/gta6-map/place/albino-american-alligator/",
    "image": "https://battydev.com/gta6-map/place/albino-american-alligator/map.jpg",
+   "availability": null,
    "source": "https://gta6help.com/map/?place=gta6help%3Aalbino-american-alligator"
   },
   {
@@ -29,6 +30,15 @@
    "map": "https://battydev.com/gta6-map/#p=gta6help:unique-swamp-alligator",
    "page": "https://battydev.com/gta6-map/place/unique-swamp-alligator/",
    "image": "https://battydev.com/gta6-map/place/unique-swamp-alligator/map.jpg",
+   "availability": {
+    "chapter": null,
+    "label": "Requires Bret's clue",
+    "trigger": "Bret's clue (deep inside Buckskin Swamp)",
+    "condition": "It only spawns once Bret has given you its clue. Snapmatic animals disappear in rain.",
+    "evidence": "documented",
+    "source": "https://www.powerpyx.com/gta-6-all-unique-snapmatic-animal-locations-legendary-animals/",
+    "checked": "2026-12-11"
+   },
    "source": "https://gta6help.com/map/?place=gta6help%3Aunique-swamp-alligator"
   }
  ]

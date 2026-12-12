@@ -15,6 +15,7 @@
    "map": "https://battydev.com/gta6-map/#p=game:mod-shops-19fa264b",
    "page": "https://battydev.com/gta6-map/place/capri-classic/",
    "image": "https://battydev.com/gta6-map/place/capri-classic/map.jpg",
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Amod-shops-19fa264b"
   },
   {
@@ -29,6 +30,7 @@
    "map": "https://battydev.com/gta6-map/#p=game:mod-shops-6effa1d1",
    "page": "https://battydev.com/gta6-map/place/coastal-auto-care/",
    "image": "https://battydev.com/gta6-map/place/coastal-auto-care/map.jpg",
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Amod-shops-6effa1d1"
   },
   {
@@ -43,6 +45,7 @@
    "map": "https://battydev.com/gta6-map/#p=game:mod-shops-221a359f",
    "page": "https://battydev.com/gta6-map/place/dirt-merchants/",
    "image": "https://battydev.com/gta6-map/place/dirt-merchants/map.jpg",
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Amod-shops-221a359f"
   },
   {
@@ -57,6 +60,7 @@
    "map": "https://battydev.com/gta6-map/#p=game:mod-shops-021b0c9f",
    "page": "https://battydev.com/gta6-map/place/euroform-automotive/",
    "image": "https://battydev.com/gta6-map/place/euroform-automotive/map.jpg",
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Amod-shops-021b0c9f"
   },
   {
@@ -71,6 +75,7 @@
    "map": "https://battydev.com/gta6-map/#p=game:mod-shops-7b6b937c",
    "page": "https://battydev.com/gta6-map/place/ledford-motorcycles/",
    "image": "https://battydev.com/gta6-map/place/ledford-motorcycles/map.jpg",
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Amod-shops-7b6b937c"
   },
   {
@@ -85,6 +90,7 @@
    "map": "https://battydev.com/gta6-map/#p=game:mod-shops-e646518e",
    "page": "https://battydev.com/gta6-map/place/lowballers-customs/",
    "image": "https://battydev.com/gta6-map/place/lowballers-customs/map.jpg",
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Amod-shops-e646518e"
   },
   {
@@ -99,6 +105,15 @@
    "map": "https://battydev.com/gta6-map/#p=game:mod-shops-8012a216",
    "page": "https://battydev.com/gta6-map/place/one-eyed-willies/",
    "image": "https://battydev.com/gta6-map/place/one-eyed-willies/map.jpg",
+   "availability": {
+    "chapter": null,
+    "label": "Ultimate Edition",
+    "trigger": "GTA VI Ultimate Edition",
+    "condition": "Listed in Rockstar's Ultimate Edition add-on.",
+    "evidence": "official",
+    "source": "https://www.rockstargames.com/VI/add-ons/ultimate-edition",
+    "checked": "2026-12-11"
+   },
    "source": "https://gta6help.com/map/?place=game%3Amod-shops-8012a216"
   },
   {
@@ -113,6 +128,7 @@
    "map": "https://battydev.com/gta6-map/#p=game:car-washes-22fc60b8",
    "page": "https://battydev.com/gta6-map/place/park-n-glow/",
    "image": "https://battydev.com/gta6-map/place/park-n-glow/map.jpg",
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Acar-washes-22fc60b8"
   },
   {
@@ -127,6 +143,7 @@
    "map": "https://battydev.com/gta6-map/#p=game:pay-n-spray-dc7e348f",
    "page": "https://battydev.com/gta6-map/place/pay-n-spray-ambrosia/",
    "image": "https://battydev.com/gta6-map/place/pay-n-spray-ambrosia/map.jpg",
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Apay-n-spray-dc7e348f"
   },
   {
@@ -141,6 +158,7 @@
    "map": "https://battydev.com/gta6-map/#p=game:pay-n-spray-10a8028a",
    "page": "https://battydev.com/gta6-map/place/pay-n-spray-balsero/",
    "image": "https://battydev.com/gta6-map/place/pay-n-spray-balsero/map.jpg",
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Apay-n-spray-10a8028a"
   },
   {
@@ -155,6 +173,7 @@
    "map": "https://battydev.com/gta6-map/#p=game:pay-n-spray-fc50048c",
    "page": "https://battydev.com/gta6-map/place/pay-n-spray-downtown/",
    "image": "https://battydev.com/gta6-map/place/pay-n-spray-downtown/map.jpg",
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Apay-n-spray-fc50048c"
   },
   {
@@ -169,6 +188,7 @@
    "map": "https://battydev.com/gta6-map/#p=game:pay-n-spray-670bd32d",
    "page": "https://battydev.com/gta6-map/place/pay-n-spray-grassrivers/",
    "image": "https://battydev.com/gta6-map/place/pay-n-spray-grassrivers/map.jpg",
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Apay-n-spray-670bd32d"
   },
   {
@@ -183,6 +203,7 @@
    "map": "https://battydev.com/gta6-map/#p=game:pay-n-spray-a56d15e1",
    "page": "https://battydev.com/gta6-map/place/pay-n-spray-grayson/",
    "image": "https://battydev.com/gta6-map/place/pay-n-spray-grayson/map.jpg",
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Apay-n-spray-a56d15e1"
   },
   {
@@ -197,6 +218,7 @@
    "map": "https://battydev.com/gta6-map/#p=game:pay-n-spray-44f4b115",
    "page": "https://battydev.com/gta6-map/place/pay-n-spray-hamlet/",
    "image": "https://battydev.com/gta6-map/place/pay-n-spray-hamlet/map.jpg",
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Apay-n-spray-44f4b115"
   },
   {
@@ -211,6 +233,7 @@
    "map": "https://battydev.com/gta6-map/#p=game:pay-n-spray-db070e66",
    "page": "https://battydev.com/gta6-map/place/pay-n-spray-key-lento/",
    "image": "https://battydev.com/gta6-map/place/pay-n-spray-key-lento/map.jpg",
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Apay-n-spray-db070e66"
   },
   {
@@ -225,6 +248,7 @@
    "map": "https://battydev.com/gta6-map/#p=game:pay-n-spray-c9b35ac9",
    "page": "https://battydev.com/gta6-map/place/pay-n-spray-la-perle/",
    "image": "https://battydev.com/gta6-map/place/pay-n-spray-la-perle/map.jpg",
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Apay-n-spray-c9b35ac9"
   },
   {
@@ -239,6 +263,7 @@
    "map": "https://battydev.com/gta6-map/#p=game:pay-n-spray-f1629f2d",
    "page": "https://battydev.com/gta6-map/place/pay-n-spray-millport/",
    "image": "https://battydev.com/gta6-map/place/pay-n-spray-millport/map.jpg",
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Apay-n-spray-f1629f2d"
   },
   {
@@ -253,6 +278,7 @@
    "map": "https://battydev.com/gta6-map/#p=game:pay-n-spray-9aab81ea",
    "page": "https://battydev.com/gta6-map/place/pay-n-spray-ocean-beach/",
    "image": "https://battydev.com/gta6-map/place/pay-n-spray-ocean-beach/map.jpg",
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Apay-n-spray-9aab81ea"
   },
   {
@@ -267,6 +293,7 @@
    "map": "https://battydev.com/gta6-map/#p=game:pay-n-spray-0bbe3cf3",
    "page": "https://battydev.com/gta6-map/place/pay-n-spray-port-gellhorn/",
    "image": "https://battydev.com/gta6-map/place/pay-n-spray-port-gellhorn/map.jpg",
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Apay-n-spray-0bbe3cf3"
   },
   {
@@ -281,6 +308,7 @@
    "map": "https://battydev.com/gta6-map/#p=game:pay-n-spray-55e55c34",
    "page": "https://battydev.com/gta6-map/place/pay-n-spray-salton/",
    "image": "https://battydev.com/gta6-map/place/pay-n-spray-salton/map.jpg",
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Apay-n-spray-55e55c34"
   },
   {
@@ -295,6 +323,7 @@
    "map": "https://battydev.com/gta6-map/#p=game:pay-n-spray-e1d3cd7b",
    "page": "https://battydev.com/gta6-map/place/pay-n-spray-southwind/",
    "image": "https://battydev.com/gta6-map/place/pay-n-spray-southwind/map.jpg",
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Apay-n-spray-e1d3cd7b"
   },
   {
@@ -309,6 +338,7 @@
    "map": "https://battydev.com/gta6-map/#p=game:pay-n-spray-2acf2764",
    "page": "https://battydev.com/gta6-map/place/pay-n-spray-stockyard/",
    "image": "https://battydev.com/gta6-map/place/pay-n-spray-stockyard/map.jpg",
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Apay-n-spray-2acf2764"
   },
   {
@@ -323,6 +353,7 @@
    "map": "https://battydev.com/gta6-map/#p=game:pay-n-spray-7b19e437",
    "page": "https://battydev.com/gta6-map/place/pay-n-spray-waning-sands/",
    "image": "https://battydev.com/gta6-map/place/pay-n-spray-waning-sands/map.jpg",
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Apay-n-spray-7b19e437"
   },
   {
@@ -337,6 +368,7 @@
    "map": "https://battydev.com/gta6-map/#p=game:pay-n-spray-c4f7ba64",
    "page": "https://battydev.com/gta6-map/place/pay-n-spray-washington-beach/",
    "image": "https://battydev.com/gta6-map/place/pay-n-spray-washington-beach/map.jpg",
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Apay-n-spray-c4f7ba64"
   },
   {
@@ -351,6 +383,7 @@
    "map": "https://battydev.com/gta6-map/#p=game:pay-n-spray-0346ef54",
    "page": "https://battydev.com/gta6-map/place/pay-n-spray-watson-bay/",
    "image": "https://battydev.com/gta6-map/place/pay-n-spray-watson-bay/map.jpg",
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Apay-n-spray-0346ef54"
   },
   {
@@ -365,6 +398,7 @@
    "map": "https://battydev.com/gta6-map/#p=game:pay-n-spray-2796d868",
    "page": "https://battydev.com/gta6-map/place/pay-n-spray-waxman-island/",
    "image": "https://battydev.com/gta6-map/place/pay-n-spray-waxman-island/map.jpg",
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Apay-n-spray-2796d868"
   },
   {
@@ -379,6 +413,7 @@
    "map": "https://battydev.com/gta6-map/#p=game:pay-n-spray-a370acb4",
    "page": "https://battydev.com/gta6-map/place/pay-n-spray-west-vice-dale-county/",
    "image": "https://battydev.com/gta6-map/place/pay-n-spray-west-vice-dale-county/map.jpg",
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Apay-n-spray-a370acb4"
   },
   {
@@ -393,6 +428,15 @@
    "map": "https://battydev.com/gta6-map/#p=game:mod-shops-b7dfc667",
    "page": "https://battydev.com/gta6-map/place/rideout-customs/",
    "image": "https://battydev.com/gta6-map/place/rideout-customs/map.jpg",
+   "availability": {
+    "chapter": null,
+    "label": "Ultimate Edition",
+    "trigger": "GTA VI Ultimate Edition",
+    "condition": "Listed in Rockstar's Ultimate Edition add-on.",
+    "evidence": "official",
+    "source": "https://www.rockstargames.com/VI/add-ons/ultimate-edition",
+    "checked": "2026-12-11"
+   },
    "source": "https://gta6help.com/map/?place=game%3Amod-shops-b7dfc667"
   },
   {
@@ -407,6 +451,7 @@
    "map": "https://battydev.com/gta6-map/#p=game:car-washes-95417a76",
    "page": "https://battydev.com/gta6-map/place/ron-car-wash-balsero/",
    "image": "https://battydev.com/gta6-map/place/ron-car-wash-balsero/map.jpg",
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Acar-washes-95417a76"
   },
   {
@@ -421,6 +466,7 @@
    "map": "https://battydev.com/gta6-map/#p=game:car-washes-67719e05",
    "page": "https://battydev.com/gta6-map/place/ron-car-wash-bayside/",
    "image": "https://battydev.com/gta6-map/place/ron-car-wash-bayside/map.jpg",
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Acar-washes-67719e05"
   },
   {
@@ -435,6 +481,7 @@
    "map": "https://battydev.com/gta6-map/#p=game:car-washes-5e4839c1",
    "page": "https://battydev.com/gta6-map/place/ron-car-wash-salton/",
    "image": "https://battydev.com/gta6-map/place/ron-car-wash-salton/map.jpg",
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Acar-washes-5e4839c1"
   },
   {
@@ -449,6 +496,7 @@
    "map": "https://battydev.com/gta6-map/#p=game:mod-shops-6efe3e3f",
    "page": "https://battydev.com/gta6-map/place/stockyard-speedshop/",
    "image": "https://battydev.com/gta6-map/place/stockyard-speedshop/map.jpg",
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Amod-shops-6efe3e3f"
   },
   {
@@ -463,6 +511,7 @@
    "map": "https://battydev.com/gta6-map/#p=game:mod-shops-fa6f08d8",
    "page": "https://battydev.com/gta6-map/place/two-wheel-fury-motorsports/",
    "image": "https://battydev.com/gta6-map/place/two-wheel-fury-motorsports/map.jpg",
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Amod-shops-fa6f08d8"
   },
   {
@@ -477,6 +526,7 @@
    "map": "https://battydev.com/gta6-map/#p=game:mod-shops-e6600e95",
    "page": "https://battydev.com/gta6-map/place/vice-auto-customs/",
    "image": "https://battydev.com/gta6-map/place/vice-auto-customs/map.jpg",
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Amod-shops-e6600e95"
   },
   {
@@ -491,6 +541,7 @@
    "map": "https://battydev.com/gta6-map/#p=game:mod-shops-07b51bc3",
    "page": "https://battydev.com/gta6-map/place/vice-vinyl/",
    "image": "https://battydev.com/gta6-map/place/vice-vinyl/map.jpg",
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Amod-shops-07b51bc3"
   },
   {
@@ -505,6 +556,7 @@
    "map": "https://battydev.com/gta6-map/#p=game:mod-shops-0c7c7af9",
    "page": "https://battydev.com/gta6-map/place/wasteland-off-road/",
    "image": "https://battydev.com/gta6-map/place/wasteland-off-road/map.jpg",
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Amod-shops-0c7c7af9"
   },
   {
@@ -519,6 +571,7 @@
    "map": "https://battydev.com/gta6-map/#p=game:mod-shops-b4ac271b",
    "page": "https://battydev.com/gta6-map/place/whisler-motorsport/",
    "image": "https://battydev.com/gta6-map/place/whisler-motorsport/map.jpg",
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Amod-shops-b4ac271b"
   },
   {
@@ -533,6 +586,7 @@
    "map": "https://battydev.com/gta6-map/#p=game:car-washes-3d09aa4a",
    "page": "https://battydev.com/gta6-map/place/xero-car-wash-la-perle/",
    "image": "https://battydev.com/gta6-map/place/xero-car-wash-la-perle/map.jpg",
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Acar-washes-3d09aa4a"
   },
   {
@@ -547,6 +601,7 @@
    "map": "https://battydev.com/gta6-map/#p=game:car-washes-364315e7",
    "page": "https://battydev.com/gta6-map/place/xero-car-wash-southside/",
    "image": "https://battydev.com/gta6-map/place/xero-car-wash-southside/map.jpg",
+   "availability": null,
    "source": "https://gta6help.com/map/?place=game%3Acar-washes-364315e7"
   }
  ]

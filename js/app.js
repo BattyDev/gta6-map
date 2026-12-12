@@ -2,7 +2,7 @@
 // app, its links and its data is GTA VI game-world metres, x east and y north.
 // Leaflet takes [lat, lng], so toLL/fromLL pass [y, x].
 import { parseState, buildState, searchLocations, MAX_PINS } from './state.js';
-import { VERIFY, buildPlaces, staticGroup, assignSlugs } from './places.js';
+import { VERIFY, buildPlaces, staticGroup, assignSlugs, chapterKey, chapterFilters, chapterShort } from './places.js';
 import { gameBounds, makeLeonidaCRS, makeLeonidaTileLayer, oceanColor } from './leonida-basemap.mjs';
 
 const REPO = 'BattyDev/gta6-map';
@@ -29,6 +29,7 @@ const fromLL = ll => ({ x: Math.round(ll.lng), y: Math.round(ll.lat) });
 
 let readyResolve; const ready = new Promise(r => (readyResolve = r));
 let pageSlugs = new Map(), lastListIds = [];
+let avail = null, chFilters = [], chCounts = {}; // chapter availability (data/availability.json)
 let cfg, cats, catById, veh = null, media = null, gameplay = null, pinData, locations = [], locById = new Map(), catCounts = {}, mine = [];
 let state = parseState('');
 let map, baseLayer, markerLayer, dotRenderer, draftMarker = null, markerMode = null;
@@ -46,6 +47,9 @@ function catOf(id) { return catById[id] || catById.other; }
 // always show, and a search looks everywhere, because the visitor asked for those.
 const allOn = () => !!state.cats?.includes('all');
 function catVisible(id) { const c = state.cats || []; return c.includes('all') || c.includes(id) || (!catById[id] && c.includes('other')); }
+// Chapter filter: no ch= means every chapter, Unknown included. The selected place always shows.
+const chVisible = l => !state.ch || state.ch.includes(chapterKey(l));
+const locVisible = l => catVisible(l.category) && chVisible(l);
 const onCats = () => allOn() ? cats.map(c => c.id) : (state.cats || []).filter(id => catById[id]);
 function setCats(ids) { state.cats = !ids.length ? null : ids.length === cats.length ? ['all'] : ids; }
 const focusZoom = () => cfg.focusZoom ?? 5;
@@ -60,7 +64,9 @@ async function copy(text, msg = 'Link copied') {
 // The pin export's 99 categories fold into the legend's chips: a chip's "from" lists
 // export category ids, "fromGroups" whole export groups; "from" wins.
 function buildLocations(curated) {
-  locations = buildPlaces(pinData, cats, curated, veh);
+  locations = buildPlaces(pinData, cats, curated, veh, avail);
+  chFilters = chapterFilters(avail); chCounts = {};
+  for (const l of locations) { const k = chapterKey(l); chCounts[k] = (chCounts[k] || 0) + 1; }
   locById = new Map(locations.map(l => [l.id, l]));
   pageSlugs = assignSlugs(locations.filter(staticGroup)); // the car places that have a plain page (place/<slug>/)
   catCounts = {};
@@ -318,13 +324,25 @@ function shopCard(id) {
   return out.join('');
 }
 
+// When the place's documented route opens, and what it still needs. Unknown is said plainly.
+function availHtml(item) {
+  const a = item.avail;
+  if (!a) return '<p class="avail avail-unknown"><span class="chap">Chapter unknown</span> No documented route yet.</p>';
+  const ev = avail?.evidence?.[a.evidence] || [a.evidence, ''];
+  const steps = Object.entries(avail?.milestones || {}).filter(([k]) => a.milestones?.[k]).map(([k, name]) => `<dt>${esc(name)}</dt><dd>${esc(a.milestones[k])}</dd>`).join('');
+  const cutoff = 'cutoff' in a ? `<dt>Last chance</dt><dd>${a.cutoff ? esc(a.cutoff) : 'Unknown: the trigger is missable.'}</dd>` : '';
+  return `<div class="avail"><p><span class="chap${a.evidence === 'reported' ? ' is-reported' : ''}">${esc(a.label)}</span> <b>${esc(a.trigger?.text || '')}</b></p>
+    ${a.condition ? `<p>${esc(a.condition)}</p>` : ''}${steps || cutoff ? `<dl>${steps}${cutoff}</dl>` : ''}
+    <p class="links" title="${esc(ev[1])}">${link(a.source, `${ev[0]} · ${hostOf(a.source)}`)} <small>${a.checked ? 'checked ' + esc(a.checked) : 'source not re-read'}</small></p></div>`;
+}
+
 function popupHtml(item, kind, idx) {
   const c = catOf(item.category);
   const meta = esc((item.subName || c.name) + (item.region ? ' in ' + item.region : '')) + `<br>x ${Math.round(item.x)}, y ${Math.round(item.y)}`;
   const v = kind === 'loc' && VERIFY[item.verification];
   const badge = kind === 'loc' ? (v ? `<span class="tag ${v[1]}" title="${esc(v[2])}">${esc(v[0])}</span>` : item.verified ? '<span class="tag tag-verified">Verified</span>' : '')
     : kind === 'pin' ? '<span class="tag tag-link">Shared</span>' : '<span class="tag tag-mine">My pin</span>';
-  const cards = kind === 'loc' ? vehicleCard(item.id) + animalCard(item.id) + weaponCard(item.id) + shopCard(item.id) + placeMedia(item) : '';
+  const cards = kind === 'loc' ? availHtml(item) + vehicleCard(item.id) + animalCard(item.id) + weaponCard(item.id) + shopCard(item.id) + placeMedia(item) : '';
   const page = kind === 'loc' && pageSlugs.get(item.id);
   const fix = kind === 'loc' ? `https://github.com/${REPO}/issues/new?${new URLSearchParams({ template: 'correction.yml', title: `[Fix] ${item.title}`, place: item.id })}` : '';
   const extra = kind === 'loc' ? `<p class="links">${page ? `${link(SITE + 'place/' + page + '/', 'Details page')} ` : ''}${link(fix, 'Wrong spot?')}</p>` : '';
@@ -349,7 +367,7 @@ function itemFor(kind, idx) {
 function wantedMarkers() {
   const b = map.getBounds().pad(0.25), want = new Map();
   let locCount = 0;
-  if (state.cats) for (const l of locations) if (catVisible(l.category) && b.contains(toLL(l.x, l.y))) { want.set('loc:' + l.id, ['loc', l, l.id]); locCount++; }
+  if (state.cats) for (const l of locations) if (locVisible(l) && b.contains(toLL(l.x, l.y))) { want.set('loc:' + l.id, ['loc', l, l.id]); locCount++; }
   const sel = state.select && locById.get(state.select);
   if (sel && !want.has('loc:' + sel.id)) { want.set('loc:' + sel.id, ['loc', sel, sel.id]); locCount++; }
   mine.forEach((p, i) => want.set('mine:' + i, ['mine', p, i]));
@@ -398,6 +416,7 @@ const renderMarkers = () => syncMarkers(true);
 function renderChips() {
   const n = { ...catCounts };
   for (const l of [...mine, ...state.pins.map(p => ({ category: p.cat }))]) { const k = catById[l.category] ? l.category : 'other'; n[k] = (n[k] || 0) + 1; }
+  $('#chapters').innerHTML = chFilters.map(f => `<button type="button" class="chip ch-chip" data-ch="${f.id}"${f.hint ? ` title="${esc(f.hint)}"` : ''} aria-pressed="${!state.ch || state.ch.includes(f.id)}"><span class="n">${esc(f.name)}</span> <small>${(chCounts[f.id] || 0).toLocaleString('en-US')}</small></button>`).join('');
   $('#chips').innerHTML = cats.map(c => `<button type="button" class="chip" data-cat="${c.id}" aria-pressed="${catVisible(c.id)}" >${blipHtml(c)}<span class="n">${esc(c.name)}</span> <small>${(n[c.id] || 0).toLocaleString('en-US')}</small></button>`).join('');
 }
 
@@ -409,10 +428,10 @@ function renderList() {
   state.pins.forEach((p, i) => push({ ...p, category: p.cat }, 'pin', i, 'Shared with you'));
   mine.forEach((p, i) => push(p, 'mine', i, 'My pin'));
   let locs;
-  if (q) locs = searchLocations(locations, state.q);
+  if (q) locs = searchLocations(locations, state.q).filter(l => chVisible(l) || l.id === state.select);
   else {
     const b = map.getBounds(), c = fromLL(map.getCenter());
-    locs = locations.filter(l => (catVisible(l.category) || l.id === state.select) && b.contains(toLL(l.x, l.y)))
+    locs = locations.filter(l => (locVisible(l) || l.id === state.select) && b.contains(toLL(l.x, l.y)))
       .sort((a, z) => ((a.x - c.x) ** 2 + (a.y - c.y) ** 2) - ((z.x - c.x) ** 2 + (z.y - c.y) ** 2));
   }
   locs.forEach(l => push(l, 'loc', l.id, l.zone || ''));
@@ -425,7 +444,7 @@ function renderList() {
   $('#list').innerHTML = shown.length ? shown.slice(0, LIST_LIMIT).map(r => {
     const c = catOf(r.item.category);
     const sel = r.kind === 'loc' && state.select === r.idx ? ' is-selected' : '';
-    const kind = (r.item.subName || c.name).toLowerCase();
+    const kind = (r.item.subName || c.name).toLowerCase() + (r.kind === 'loc' && r.item.avail ? ' · ' + chapterShort(r.item) : '');
     return `<li><button type="button" class="${sel}" data-kind="${r.kind}" data-idx="${esc(r.idx)}" >${blipHtml(c, r.kind === 'pin' ? 'link-pin' : '')}
       <span><b>${esc(r.item.title || 'Dropped pin')}</b><small>${esc(r.label ? r.label + ', ' + kind : kind)}</small></span></button></li>`;
   }).join('') + more : `<li class="empty">${q ? 'Nothing matches.' : !state.cats ? 'Spoiler-free: nothing is shown yet. Pick categories above, or search for one thing.' : 'Nothing logged in view. Double-click (or double-tap) where you found something to drop a pin, then send the link or submit it.'}</li>`;
@@ -515,6 +534,13 @@ function wire() {
     const id = b.dataset.cat, on = new Set(onCats());
     if (e.shiftKey || e.altKey) { on.clear(); on.add(id); } else on.has(id) ? on.delete(id) : on.add(id);
     setCats([...on]);
+    renderChips(); renderMarkers(); renderList(); writeHash();
+  };
+  $('#chapters').onclick = e => {
+    const b = e.target.closest('.ch-chip'); if (!b) return;
+    const all = chFilters.map(f => f.id), id = b.dataset.ch, on = new Set(state.ch || all);
+    if (e.shiftKey || e.altKey) { on.clear(); on.add(id); } else on.has(id) ? on.delete(id) : on.add(id);
+    state.ch = on.size === all.length ? null : all.filter(f => on.has(f)); // all on: drop ch= from the link
     renderChips(); renderMarkers(); renderList(); writeHash();
   };
   $('#list').onclick = e => {
@@ -657,7 +683,7 @@ function idle() {
 function exposeApi() {
   const view = st => { applyState(st); return idle(); };
   const urlForLoc = l => shareUrl({ view: { x: l.x, y: l.y, z: focusZoom() }, select: l.id, pins: [], cats: null, q: '', shot: false });
-  const pub = l => ({ id: l.id, title: l.title, category: l.category, kind: l.subName, x: l.x, y: l.y, region: l.region, verification: l.verification, source: l.source, url: urlForLoc(l) });
+  const pub = l => ({ id: l.id, title: l.title, category: l.category, kind: l.subName, x: l.x, y: l.y, region: l.region, verification: l.verification, source: l.source, url: urlForLoc(l), chapter: chapterKey(l), availability: l.avail || null });
   window.LeonidaMap = {
     version: 2, ready,
     locations: () => locations.map(pub),
@@ -674,11 +700,13 @@ function exposeApi() {
     search: text => searchLocations(locations, text).map(pub),
     getState: () => { writeHash(); return JSON.parse(JSON.stringify(state)); },
     shareUrl: () => { writeHash(); return shareUrl(); },
-    urlFor: st => SITE + '#' + buildState({ view: null, select: null, pins: [], cats: null, q: '', shot: false, ...st }),
+    urlFor: st => SITE + '#' + buildState({ view: null, select: null, pins: [], cats: null, ch: null, q: '', shot: false, ...st }),
     goTo: (x, y, z = focusZoom()) => view({ ...state, view: { x, y, z } }),
     select: (id, z = focusZoom()) => { const l = locById.get(id); if (!l) throw new Error('Unknown location id: ' + id); return view({ ...state, select: id, view: { x: l.x, y: l.y, z } }); },
     addPin: pin => { addPin(pin); return idle(); },
     clearPins: () => view({ ...state, pins: [] }),
+    chapters: () => chFilters.map(f => ({ ...f, count: chCounts[f.id] || 0 })),
+    setChapters: ids => view({ ...state, ch: ids && ids.length ? ids : null }), // null: every chapter, Unknown included
     setCategories: ids => view({ ...state, cats: ids && ids.length ? ids : null }), // [] or null: spoiler-free; ['all']: everything
     demo: () => startDemo(),
     setShot: on => view({ ...state, shot: !!on }),
@@ -693,7 +721,7 @@ async function main() {
   [cfg, cats, curated] = await Promise.all([loadJson('data/map.json'), loadJson('data/categories.json'), loadJson('data/locations.json')]);
   const optional = path => (path ? loadJson(path).catch(e => { console.warn(e); return null; }) : null);
   // The image indexes download alongside the pins; a link that opens a card needs them at once.
-  [pinData, veh, media, gameplay] = await Promise.all([loadJson(cfg.pins), optional(cfg.vehicles), optional(cfg.media), optional(cfg.gameplay)]);
+  [pinData, veh, media, gameplay, avail] = await Promise.all([loadJson(cfg.pins), optional(cfg.vehicles), optional(cfg.media), optional(cfg.gameplay), optional(cfg.availability)]);
   catById = Object.fromEntries(cats.map(c => [c.id, c]));
   buildLocations(curated);
   mine = loadMine();

@@ -25,7 +25,7 @@ export function staticGroup(loc) {
 }
 
 /** Folds the export's fine categories onto the legend chips and merges curated and player-reported places. */
-export function buildPlaces(pinData, cats, curated = [], veh = null) {
+export function buildPlaces(pinData, cats, curated = [], veh = null, availability = null) {
   const catById = Object.fromEntries(cats.map(c => [c.id, c]));
   const sub = Object.fromEntries(pinData.categories.map(c => [c.id, c]));
   const chipFor = {};
@@ -42,7 +42,44 @@ export function buildPlaces(pinData, cats, curated = [], veh = null) {
     source: p.mapUrl, origin: p.source, verification: p.verification, lastChecked: p.lastChecked,
   }));
   const own = curated.map(l => ({ ...l, zone: l.region || '', subName: l.subName || (l.verification === 'player_report' ? 'Player reports' : undefined) }));
-  return [...own, ...fromExport];
+  const all = [...own, ...fromExport];
+  const avail = availabilityById(availability);
+  for (const l of all) { const a = avail.get(l.id); if (a) { l.avail = a; l.tags = [...(l.tags || []), a.label, a.trigger?.text].filter(Boolean); } }
+  return all;
+}
+
+// ---------- chapter availability (data/availability.json) ----------
+// A route says when its places become available: a chapter, plus the mission, tool or trigger that
+// is still needed. Places without a route are Unknown, and Unknown stays visible by default.
+
+/** Expands the file's routes into one tag per place id. */
+export function availabilityById(data) {
+  const out = new Map();
+  for (const r of data?.routes || []) {
+    const { pins, ...tag } = r;
+    for (const id of pins || []) out.set(id, tag);
+  }
+  return out;
+}
+
+/** Which chapter filter a place falls under: '2', '3', ... , 'cond' (a route without a chapter) or 'unknown'. */
+export function chapterKey(loc) {
+  const a = loc?.avail;
+  if (!a) return 'unknown';
+  return Number.isFinite(a.chapter) ? String(a.chapter) : 'cond';
+}
+
+/** The chapter filters, in order: each chapter the data names, then conditional or edition, then Unknown. */
+export function chapterFilters(data) {
+  const chapters = [...new Set((data?.routes || []).map(r => r.chapter).filter(Number.isFinite))].sort((a, b) => a - b);
+  return [...chapters.map(n => ({ id: String(n), name: `Chapter ${n}` })), { id: 'cond', name: 'Conditional', hint: 'A route with no chapter: a clue, collectible chain or edition' }, { id: 'unknown', name: 'Unknown', hint: 'No documented route yet' }];
+}
+
+/** Short label for lists: "Ch 2", "Ch 3", or the route's own label when it has no chapter. */
+export function chapterShort(loc) {
+  const a = loc?.avail;
+  if (!a) return '';
+  return Number.isFinite(a.chapter) ? (a.evidence === 'reported' ? `Reported from Ch ${a.chapter}` : `Ch ${a.chapter}`) : a.label;
 }
 
 export function slugify(s) {

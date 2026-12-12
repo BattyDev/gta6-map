@@ -1,0 +1,131 @@
+{
+  "about": "When a place's documented route becomes available. A chapter tag means the route opens in that chapter; reaching the chapter alone may not be enough, so each route names its mission, tool or trigger. Pins without a route are Unknown. Car milestones (find, drive, register) are filled in only where the source says so.",
+  "updated": "2026-12-11",
+  "evidence": {
+    "documented": ["Walkthrough", "Described step by step in a published walkthrough."],
+    "reported": ["Reported", "From a fan site. Not yet confirmed by a walkthrough or by Rockstar."],
+    "official": ["Rockstar", "Stated on Rockstar Games' own site."]
+  },
+  "milestones": {
+    "find": "Find the spawn or job",
+    "drive": "Drive it away",
+    "register": "Register it"
+  },
+  "routes": [
+    {
+      "id": "moses-crawler",
+      "pins": ["game:contact-cars-45c085df"],
+      "chapter": 2, "label": "Chapter 2",
+      "trigger": { "type": "mission", "text": "Mission: Daily Driver" },
+      "condition": "Available during Daily Driver. The tag applies to the mission vehicle at this pin.",
+      "milestones": {
+        "find": "During Daily Driver (Chapter 2).",
+        "drive": "During Daily Driver: steal it and deliver it to Moses's shop in Port Gellhorn."
+      },
+      "evidence": "documented",
+      "source": "https://www.powerpyx.com/gta-6-steal-vehicles-for-moses-walkthrough/",
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "moses-requests",
+      "pins": ["game:contact-cars-1b996c5b", "game:contact-cars-aebfada1", "game:contact-cars-5753f26a", "game:contact-cars-7cb0aec1", "game:contact-cars-2b522061", "game:contact-cars-28c5b496"],
+      "chapter": 2, "label": "Chapter 2",
+      "trigger": { "type": "request", "text": "Moses's request (after Daily Driver)" },
+      "condition": "Opens after Daily Driver, and only while this request is active. Moses gives the locations in order, after you steal the earlier ones.",
+      "milestones": {
+        "find": "Once Moses gives this request.",
+        "drive": "While the request is active: steal it and deliver it to Moses's shop in Port Gellhorn."
+      },
+      "evidence": "documented",
+      "source": "https://www.powerpyx.com/gta-6-steal-vehicles-for-moses-walkthrough/",
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "smuggler-caracara",
+      "pins": ["game:standout-vehicles-1515dede"],
+      "chapter": 2, "label": "Reported from Chapter 2",
+      "trigger": { "type": "location", "text": "Brooks Boatworks docks, Port Gellhorn" },
+      "condition": "Reported available as early as Chapter 2 at Brooks Boatworks.",
+      "milestones": {
+        "find": "Reported from Chapter 2 at the Brooks Boatworks docks.",
+        "drive": "Reported from Chapter 2: modern lock, no Key Cloner needed, no tracker.",
+        "register": "Reported: at Moses or a Pay 'n' Spray for $5,550."
+      },
+      "evidence": "reported",
+      "source": "https://gta6cars.pro/cars/smuggler-caracara",
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "randy-zorrusso",
+      "pins": ["game:contact-cars-63e8a84f"],
+      "chapter": 3, "label": "Chapter 3",
+      "trigger": { "type": "mission", "text": "Mission: Clonin' Keys, Makin' Gs (gives the Key Cloner)" },
+      "condition": "Available during Clonin' Keys, Makin' Gs, which follows Crosstown Traffic. The tag applies to the job at this pin.",
+      "milestones": {
+        "find": "During Clonin' Keys, Makin' Gs (Chapter 3).",
+        "drive": "During the mission, using the Key Cloner. It has an advanced tracker until you near Randy's showroom; deliver it to Randy."
+      },
+      "evidence": "documented",
+      "source": "https://www.powerpyx.com/gta-6-clonin-keys-makin-gs-steal-the-zorrusso-for-randy-walkthrough/",
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "1010-murals",
+      "pins": ["game:murals-99a7840a", "game:murals-fefbdbe0", "game:murals-17531d70", "game:murals-2b66af8f", "game:murals-e672e1da"],
+      "chapter": 3, "label": "Chapter 3 · Missable trigger",
+      "trigger": { "type": "trigger", "text": "Open the 1010 Snapmatic post (appears early in Chapter 3)" },
+      "condition": "Photos count only after you open the 1010 Snapmatic post. The post is missable: it disappears later in the story.",
+      "cutoff": null,
+      "evidence": "documented",
+      "source": "https://www.powerpyx.com/gta-6-all-1010-mural-locations/",
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "southside-storage",
+      "pins": ["game:garages-930e5970"],
+      "chapter": 3, "label": "Chapter 3",
+      "trigger": { "type": "collectible", "text": "Photograph all five 1010 murals" },
+      "condition": "Opens after you photograph all five 1010 murals and follow the clue. Door code 1010. The 1010 Cheetah is inside.",
+      "milestones": {
+        "find": "After all five 1010 murals: the clue leads here.",
+        "register": "You don't own the 1010 Cheetah at first: pay to register it to keep it (price not given)."
+      },
+      "evidence": "documented",
+      "source": "https://www.powerpyx.com/gta-6-all-1010-mural-locations/",
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "andrew-node-thrax",
+      "pins": ["game:standout-vehicles-6903f608"],
+      "chapter": null, "label": "Conditional",
+      "trigger": { "type": "collectible", "text": "Scan 10 No Flusher tags, then follow the clues to the mansion" },
+      "condition": "The Key Cloner is not needed for this route.",
+      "milestones": {
+        "find": "After scanning 10 No Flusher tags and following the clues to Andrew Node's mansion."
+      },
+      "evidence": "documented",
+      "source": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-truffade-thrax-andrew-node-no-flusher/",
+      "checked": null
+    },
+    {
+      "id": "bret-swamp-alligator",
+      "pins": ["gta6help:unique-swamp-alligator"],
+      "chapter": null, "label": "Requires Bret's clue",
+      "trigger": { "type": "clue", "text": "Bret's clue (deep inside Buckskin Swamp)" },
+      "condition": "It only spawns once Bret has given you its clue. Snapmatic animals disappear in rain.",
+      "evidence": "documented",
+      "source": "https://www.powerpyx.com/gta-6-all-unique-snapmatic-animal-locations-legendary-animals/",
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "ultimate-edition-shops",
+      "pins": ["game:mod-shops-8012a216", "game:mod-shops-b7dfc667"],
+      "chapter": null, "label": "Ultimate Edition",
+      "trigger": { "type": "edition", "text": "GTA VI Ultimate Edition" },
+      "condition": "Listed in Rockstar's Ultimate Edition add-on.",
+      "evidence": "official",
+      "source": "https://www.rockstargames.com/VI/add-ons/ultimate-edition",
+      "checked": "2026-12-11"
+    }
+  ]
+}

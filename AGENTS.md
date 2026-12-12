@@ -18,4 +18,4 @@ For coding agents working in this repo. Agents *using* the live map should read 
 - Player reports live in `data/locations.json` with ids `player:<slug>-<issue>` and `verification: "player_report"`. `tools/accept-issue.mjs` treats the issue body as untrusted: keep it in env vars, validate, write only JSON.
 - Search (`searchLocations` in `js/state.js`) uses near-miss matches only when nothing matches exactly.
 - Map pictures (`place/*/map.jpg`) show tiles and pins only, never the Rockstar card art (screenshot mode opens no popups).
-
+- Chapter tags live in `data/availability.json` (routes with pins, chapter, trigger, condition, evidence, source). Add car milestones (find / drive / register) only where the source says so; leave `chapter` null for clue, collectible or edition routes. Verify pin ids against `leonida-pins.json`; tests fail on unknown ids. Rebuild pages afterwards.

@@ -15,6 +15,7 @@
    "map": "https://battydev.com/gta6-map/#p=car-meet:capri",
    "page": "https://battydev.com/gta6-map/place/car-meet-capri/",
    "image": "https://battydev.com/gta6-map/place/car-meet-capri/map.jpg",
+   "availability": null,
    "source": "https://gta6help.com/map/?place=car-meet%3Acapri"
   },
   {
@@ -29,6 +30,7 @@
    "map": "https://battydev.com/gta6-map/#p=car-meet:la-perle-garage",
    "page": "https://battydev.com/gta6-map/place/car-meet-janjaks-garage/",
    "image": "https://battydev.com/gta6-map/place/car-meet-janjaks-garage/map.jpg",
+   "availability": null,
    "source": "https://gta6help.com/map/?place=car-meet%3Ala-perle-garage"
   },
   {
@@ -43,6 +45,7 @@
    "map": "https://battydev.com/gta6-map/#p=car-meet:la-perle-sneakers",
    "page": "https://battydev.com/gta6-map/place/car-meet-sneaker-trade/",
    "image": "https://battydev.com/gta6-map/place/car-meet-sneaker-trade/map.jpg",
+   "availability": null,
    "source": "https://gta6help.com/map/?place=car-meet%3Ala-perle-sneakers"
   },
   {
@@ -57,6 +60,7 @@
    "map": "https://battydev.com/gta6-map/#p=car-meet:gloriana-key",
    "page": "https://battydev.com/gta6-map/place/hit-n-run-meet-gloriana-key/",
    "image": "https://battydev.com/gta6-map/place/hit-n-run-meet-gloriana-key/map.jpg",
+   "availability": null,
    "source": "https://gta6help.com/map/?place=car-meet%3Agloriana-key"
   },
   {
@@ -71,6 +75,7 @@
    "map": "https://battydev.com/gta6-map/#p=car-meet:la-perle-hit-n-run",
    "page": "https://battydev.com/gta6-map/place/hit-n-run-meet-la-perle/",
    "image": "https://battydev.com/gta6-map/place/hit-n-run-meet-la-perle/map.jpg",
+   "availability": null,
    "source": "https://gta6help.com/map/?place=car-meet%3Ala-perle-hit-n-run"
   },
   {
@@ -85,6 +90,7 @@
    "map": "https://battydev.com/gta6-map/#p=car-meet:ocean-beach",
    "page": "https://battydev.com/gta6-map/place/hit-n-run-meet-ocean-beach/",
    "image": "https://battydev.com/gta6-map/place/hit-n-run-meet-ocean-beach/map.jpg",
+   "availability": null,
    "source": "https://gta6help.com/map/?place=car-meet%3Aocean-beach"
   },
   {
@@ -99,6 +105,7 @@
    "map": "https://battydev.com/gta6-map/#p=car-meet:salton",
    "page": "https://battydev.com/gta6-map/place/hit-n-run-meet-salton/",
    "image": "https://battydev.com/gta6-map/place/hit-n-run-meet-salton/map.jpg",
+   "availability": null,
    "source": "https://gta6help.com/map/?place=car-meet%3Asalton"
   }
  ]

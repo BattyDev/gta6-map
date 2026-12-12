@@ -42,6 +42,13 @@ Zoom: 0 (whole state) .. 7. Useful zooms: 1 whole state, 3 a city, 5 a street (o
   Game imagery is (c) Rockstar Games; credit the creator and link the source when you show one.
 - data/locations.json   curated places and player reports (ids start with player:):
     { id, title, category, x, y, region?, note?, tags?, verification?, source?, lastChecked? }
+- data/availability.json  when a place's documented route opens: routes[] each with
+    { id, pins[], chapter (number or null), label, trigger {type, text}, condition,
+      milestones? {find, drive, register} (cars; only what the source supports), cutoff?,
+      evidence (documented | reported | official), source, checked }
+    A chapter tag means the route becomes available in that chapter; the trigger (mission, request,
+    tool, clue, collectible or edition) may still be needed. Pins in no route are Unknown.
+    Lookup entries carry the same as `availability` (null = Unknown).
 - data/categories.json  legend chips: vehicles, weapons, collectibles, events, spawns, shops, missions,
                         stunts, activities, crime, travel, landmarks, other. "from"/"fromGroups" say which
                         export categories each chip holds.
@@ -54,6 +61,8 @@ Zoom: 0 (whole state) .. 7. Useful zooms: 1 whole state, 3 a city, 5 a street (o
   cat=a,b                 only show these categories; cat=all shows everything.
                           With no cat= the map starts spoiler-free: only the selected place (p=),
                           link pins and the visitor's own pins show. Add cat= to a link to show more.
+  ch=2,3,cond,unknown     only places whose route opens in these chapters (cond = no chapter: clue,
+                          collectible chain or edition). Absent: every chapter, Unknown included.
   q=text                  pre-fill the search
   demo                    a 7-stop guided tour of the features: https://battydev.com/gta6-map/#demo
   shot=1                  screenshot mode: map only, with a caption naming what is shown

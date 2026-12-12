@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { parseState, buildState, searchLocations, MAX_PINS } from '../js/state.js';
 
 test('round-trips a full state', () => {
-  const st = { view: { x: -6554, y: 4288, z: 5.5 }, select: 'game:standout-vehicles-1515dede', pins: [{ x: 1, y: 2, title: 'Red car', cat: 'vehicles', note: 'Nights' }], cats: ['vehicles', 'events'], q: 'car', shot: true };
+  const st = { view: { x: -6554, y: 4288, z: 5.5 }, select: 'game:standout-vehicles-1515dede', pins: [{ x: 1, y: 2, title: 'Red car', cat: 'vehicles', note: 'Nights' }], cats: ['vehicles', 'events'], ch: ['3', 'unknown'], q: 'car', shot: true };
   assert.deepEqual(parseState(buildState(st)), st);
 });
 
