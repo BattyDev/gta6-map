@@ -269,15 +269,37 @@ function browseRow(l, depth) {
   return `<li><a href="${SITE}#p=${esc(l.id)}">${esc(l.title)}</a> <small>${esc(l.zone || l.region || '')}${ch ? ' · ' + esc(ch) : ''}${extra ? ' · ' : ''}</small>${extra ? `<small>${extra}</small>` : ''}</li>`;
 }
 const browseOut = new Map();
+// browse/willies-paint-jobs/: every car with a Mystery Paint Job example (gameplay.williesLiveries), grown by the data.
+const WILLIES = 'willies-paint-jobs', willieCars = Object.entries(gameplay.williesLiveries || {}).filter(([, r]) => r.length).sort((x, y) => vName(x[0]).localeCompare(vName(y[0])));
+const cars = n => `${n} ${n === 1 ? 'vehicle' : 'vehicles'}`;
+function williesPage() {
+  const w = veh.williesCreations || {}, shop = all.find(l => l.id === w.shopPinId);
+  const proof = { community_screenshot: 'Player screenshot', community_screenshot_vehicle_identified_in_comments: 'Player screenshot; the vehicle was identified in the comments', community_report_additional_cosmetics: 'Player report' };
+  const example = r => `${a(r.sourceUrl || r.url, r.type === 'video' ? 'Watch the paint job' : r.type === 'image' ? 'See the paint job' : 'Read the report')} <small>${esc([proof[r.evidence], r.credit && 'by ' + r.credit].filter(Boolean).join(', '))}</small>`;
+  const row = ([id, refs]) => {
+    const m = media.vehicles?.[id];
+    const pic = m && embeddable(m.imageUrl) ? `<figure class="catalog"><img src="${esc(m.imageUrl)}" alt="${esc(vName(id))} before the paint job" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()"><figcaption>Before the paint job. Picture: ${a(m.sourceUrl, 'LeonidaPedia')}. Game imagery &copy; Rockstar Games.</figcaption></figure>` : '';
+    return `<li><h2>${esc(vName(id))}</h2>${pic}${refs.map(r => `<p>${example(r)}</p>`).join('')}</li>`;
+  };
+  const more = (gameplay.williesGallery || []).map(r => `<li>${a(r.sourceUrl || r.url, /youtu/.test(host(r.url)) ? 'Video showcase' : 'Player thread')}${r.credit ? ` <small>by ${esc(r.credit)}</small>` : ''}</li>`).join('');
+  return shell(2, "Willie's Mystery Paint Jobs in GTA VI", `Examples of the Mystery Paint Job from One Eyed Willie's in GTA VI, on ${cars(willieCars.length)} so far, with credited sources.`, [[WILLIES, "Willie's Mystery Paint Jobs"]],
+    `<h1>Willie's Mystery Paint Jobs</h1><p class="kind">${cars(willieCars.length)} with an example so far</p>
+<p>${shop ? `${esc(shop.title)} sells` : 'Sold as'} the ${esc(w.name || 'Mystery Paint Job')}${w.menu ? ` under ${esc(w.menu)}` : ''}${Number.isFinite(w.listedPrice) ? ` for ${money(w.listedPrice)} before discounts` : ''} (Ultimate Edition).${w.revealedAfterPurchase ? ' You only see the paint after you buy it.' : ''}</p>
+<p>These are the vehicles we have an example for, not every one that can get the paint job.</p>
+${shop ? `<p><a class="cta" href="${SITE}#p=${esc(shop.id)}">Show the shop on the map</a>${slugs.has(shop.id) ? ` <a href="../../place/${slugs.get(shop.id)}/">Shop details</a>` : ''}</p>` : ''}
+<ul class="browse willies">${willieCars.map(row).join('\n')}</ul>
+${more ? `<h2>More examples</h2><ul>${more}</ul>` : ''}`);
+}
+if (willieCars.length) browseOut.set(`browse/${WILLIES}/index.html`, williesPage());
 browseOut.set('browse/index.html', shell(1, 'Browse every place on the map', 'Every kind of place on the Leonida Field Map, from cars and stunts to stores and collectibles, as plain lists with map links.', [],
   `<h1>Browse</h1><p>Every place on the map by kind, as plain lists. Each place opens on the map; each kind has a "Show all on the map" link.</p>
 <p><a class="cta" href="../customize/">Customization: clothes, hair, tattoos and magazine styles</a> <a class="cta" href="../guides/">Guides</a></p>
 ${cats.filter(c => browse.has(c.id)).map(c => { const subs = [...browse.get(c.id)]; const n = subs.reduce((t, [, l]) => t + l.length, 0);
-    return `<section><h2><a href="${c.id}/">${esc(c.name)}</a> <small>${n.toLocaleString('en-US')}</small></h2><ul class="index">${subs.sort((a, b) => nameOfSub(a[0]).localeCompare(nameOfSub(b[0]))).map(([s, l]) => `<li><a href="${c.id}/${s}/">${esc(nameOfSub(s))}</a> <small>${l.length}</small></li>`).join('')}</ul></section>`; }).join('\n')}`));
+    return `<section><h2><a href="${c.id}/">${esc(c.name)}</a> <small>${n.toLocaleString('en-US')}</small></h2>${c.id === 'vehicles' && willieCars.length ? `<p><a href="${WILLIES}/">Willie's Mystery Paint Jobs</a> <small>${cars(willieCars.length)} with an example</small></p>` : ''}<ul class="index">${subs.sort((a, b) => nameOfSub(a[0]).localeCompare(nameOfSub(b[0]))).map(([s, l]) => `<li><a href="${c.id}/${s}/">${esc(nameOfSub(s))}</a> <small>${l.length}</small></li>`).join('')}</ul></section>`; }).join('\n')}`));
 for (const [c, subs] of browse) {
   const cat = cats.find(k => k.id === c) || { id: c, name: c };
   browseOut.set(`browse/${c}/index.html`, shell(2, `${cat.name} in GTA VI`, `Every kind of ${cat.name.toLowerCase()} on the Leonida Field Map, with map links.`, [[c, cat.name]],
-    `<h1>${esc(cat.name)}</h1><p><a class="cta" href="${catShowAll(c)}">Show all on the map</a></p><ul class="index">${[...subs].sort((a, b) => nameOfSub(a[0]).localeCompare(nameOfSub(b[0]))).map(([s, l]) => `<li><a href="${s}/">${esc(nameOfSub(s))}</a> <small>${l.length}</small></li>`).join('')}</ul>`));
+    `<h1>${esc(cat.name)}</h1><p><a class="cta" href="${catShowAll(c)}">Show all on the map</a></p>${c === 'vehicles' && willieCars.length ? `<p><a href="../${WILLIES}/">Willie's Mystery Paint Jobs</a> <small>${cars(willieCars.length)} with an example</small></p>` : ''}<ul class="index">${[...subs].sort((a, b) => nameOfSub(a[0]).localeCompare(nameOfSub(b[0]))).map(([s, l]) => `<li><a href="${s}/">${esc(nameOfSub(s))}</a> <small>${l.length}</small></li>`).join('')}</ul>`));
   for (const [s, list] of subs) {
     const sorted = list.slice().sort((a, b) => (a.zone || '').localeCompare(b.zone || '') || a.title.localeCompare(b.title));
     browseOut.set(`browse/${c}/${s}/index.html`, shell(3, `${nameOfSub(s)} in GTA VI`, `All ${list.length} ${nameOfSub(s).toLowerCase()} on the Leonida Field Map, each with a link that opens it on the map.`, [[c, cat.name, '../'], [s, nameOfSub(s)]],

@@ -62,6 +62,9 @@ await popen('customize/?item=' + encodeURIComponent('clothing:body-armor'));
 check(await phone.locator('#sheet .scope', { hasText: 'Branch stock varies' }).count() > 0, 'customize: chain listings say branch stock varies');
 await popen('#p=game:tattoo-magazines-d36cbdc4'); await phone.waitForSelector('.leaflet-popup .cust.mag', { timeout: 15000 }).catch(() => {});
 check(/Tower.*Priestess|Priestess.*Tower/.test(await phone.textContent('.leaflet-popup .cust.mag').catch(() => '')), 'customize: the tarot pin shows both unlocks');
+const gp = JSON.parse(await readFile(join(ROOT, 'data/leonida-gameplay-media.json'), 'utf8'));
+await phone.goto(BASE + 'browse/'); await phone.click('a[href="willies-paint-jobs/"]'); await phone.waitForURL(/willies-paint-jobs\/$/);
+check(await phone.locator('.willies > li').count() === Object.keys(gp.williesLiveries).length && await phone.locator('.willies a[href*="reddit.com"]').count() >= 3, "browse: Willie's paint jobs lists every car with an example");
 const br = await phone.goto(BASE + 'browse/stunts/races/');
 check(br.ok() && await phone.locator('ul.browse li').count() > 5, 'browse: a category page lists its places');
 

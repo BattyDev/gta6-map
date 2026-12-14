@@ -20,6 +20,7 @@ A printable guide or route from any of them (the address is the guide; open it a
 How-to guides with sources and checklists (plain HTML): https://battydev.com/gta6-map/guides/   Data: data/guides.json
 Every place by kind, as plain lists with map links: https://battydev.com/gta6-map/browse/<category>/<kind>/
   (e.g. browse/shops/tattoos/, browse/stunts/races/; browse/ lists them all)
+Cars with an example of Willie's Mystery Paint Job: https://battydev.com/gta6-map/browse/willies-paint-jobs/
 Clothes, hair, tattoos and magazine styles (Jason and Lucia): https://battydev.com/gta6-map/customize/
   ?view=items|stores|magazines  &char=jason|lucia &type=tattoo &acq=magazine &store=<store id> &zone=Back &q=text
   &item=<item id> | &shop=<store id> | &mag=<magazine id> opens one. Data: data/leonida-customization.json
