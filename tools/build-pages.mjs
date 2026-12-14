@@ -73,6 +73,18 @@ function availHtml(l) {
   return `<dt>Available from</dt><dd><b>${esc(r.label)}</b>: ${esc(r.trigger?.text || '')}${r.condition ? `. ${esc(r.condition)}` : ''}<br><small>${esc(ev[0])}: ${esc(ev[1])} ${a(r.source, host(r.source) || 'source')}${r.checked ? `, checked ${esc(r.checked)}` : ''}</small></dd>${steps}`;
 }
 
+// The catalog picture of this page's car or animal, loaded from its own site. Same rule as the map:
+// only hosts in data/map.json images.embed are shown inline. If it fails to load, the credited link stays.
+const embeddable = u => (cfg.images?.embed || []).some(h => host(u) === h || host(u).endsWith('.' + h));
+function catalogPicture(l) {
+  const vp = veh.vehiclePins?.[l.id], v = vp?.vehicleId && veh.vehicles?.[vp.vehicleId];
+  const own = media.vehicles?.[vp?.vehicleId], animal = media.animals?.[media.animalPins?.[l.id]];
+  const img = own || (v?.baseVehicleId && media.vehicles?.[v.baseVehicleId]) || animal;
+  if (!img || !safe(img.imageUrl) || !embeddable(img.imageUrl)) return '';
+  const label = img === animal ? img.name : own && vp.statScope !== 'base_model_reference' ? img.name : `${img.name} (base model, for reference; this one can look different)`;
+  return `<figure class="catalog"><img src="${esc(img.imageUrl)}" alt="${esc(label)}" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()"><figcaption>${esc(label)}. Picture: ${a(img.sourceUrl, 'LeonidaPedia')}. Game imagery &copy; Rockstar Games.</figcaption></figure>`;
+}
+
 function vehicleHtml(l) {
   const vp = veh.vehiclePins?.[l.id]; if (!vp) return '';
   const v = vp.vehicleId && veh.vehicles?.[vp.vehicleId], out = ['<section><h2>The car</h2>'];
@@ -96,7 +108,7 @@ function vehicleHtml(l) {
     ...refs.map(r => `${a(r.type === 'video' ? r.url : r.sourceUrl || r.url, r.type === 'video' ? 'Video clip' : r.type === 'image' ? 'Gameplay screenshot' : 'Guide page')}${r.credit ? ` by ${esc(r.credit)}` : ''}`),
     vp.mediaUrl && a(vp.mediaUrl, 'Photos'), vp.sourceUrl && `${a(vp.sourceUrl, 'Source')} (${esc(host(vp.sourceUrl))})`,
   ].filter(Boolean);
-  if (links.length) out.push(`<h3>Pictures and sources</h3><ul>${links.map(x => `<li>${x}</li>`).join('')}</ul><p class="credit">Game imagery is &copy; Rockstar Games, so it is linked here, not copied.</p>`);
+  if (links.length) out.push(`<h3>Pictures and sources</h3><ul>${links.map(x => `<li>${x}</li>`).join('')}</ul><p class="credit">Game imagery is &copy; Rockstar Games. It is linked or loaded from the sites that published it, not copied here.</p>`);
   const shop = vp.dedicatedShopPinId && all.find(p => p.id === vp.dedicatedShopPinId);
   if (shop && slugs.has(shop.id)) out.push(`<p>Its mod shop: <a href="../${slugs.get(shop.id)}/">${esc(shop.title)}</a></p>`);
   const liv = gameplay.williesLiveries?.[vp.vehicleId] || (v?.baseVehicleId && gameplay.williesLiveries?.[v.baseVehicleId]);
@@ -130,7 +142,7 @@ function animalHtml(l) {
   const refs = gameplay.animalSightings?.[aid] || [];
   const seen = new Set();
   const links = [a(an.sourceUrl, 'Wildlife card on LeonidaPedia'), ...refs.map(r => { const u = r.type === 'video' ? r.url : r.sourceUrl || r.url; if (seen.has(u)) return ''; seen.add(u); return `${a(u, r.type === 'video' ? 'Sighting video' : 'Sighting screenshots')}${r.credit ? ` by ${esc(r.credit)}` : ''}`; })].filter(Boolean);
-  return `<section><h2>Where to look</h2><p>This is a search area: the animal can spawn anywhere around here, not only at the pin.</p><ul>${links.map(x => `<li>${x}</li>`).join('')}</ul><p class="credit">Game imagery is &copy; Rockstar Games, so it is linked here, not copied.</p></section>`;
+  return `<section><h2>Where to look</h2><p>This is a search area: the animal can spawn anywhere around here, not only at the pin.</p><ul>${links.map(x => `<li>${x}</li>`).join('')}</ul><p class="credit">Game imagery is &copy; Rockstar Games. It is linked or loaded from the sites that published it, not copied here.</p></section>`;
 }
 
 const STYLE = '<link rel="stylesheet" href="../../css/place.css">';
@@ -163,7 +175,7 @@ ${STYLE}
 <h1>${esc(l.title)}</h1>
 <p class="kind">${esc(l.subName || group.name)}${f.area ? ` in ${esc(f.area)}` : ''}</p>
 <p><a class="cta" href="${esc(f.map)}">Open on the map</a></p>
-${f.image ? `<figure><img src="map.jpg" width="960" height="600" alt="Map of ${esc(f.area || 'Leonida')} with ${esc(l.title)} marked"><figcaption>Map tiles: GTADB.ORG and contributors, YANIS v18, CC BY 4.0.</figcaption></figure>` : ''}
+${catalogPicture(l)}${f.image ? `<figure><img src="map.jpg" width="960" height="600" alt="Map of ${esc(f.area || 'Leonida')} with ${esc(l.title)} marked"><figcaption>Map tiles: GTADB.ORG and contributors, YANIS v18, CC BY 4.0.</figcaption></figure>` : ''}
 <dl class="facts">
 <dt>Where</dt><dd>${esc(l.region || f.area || 'Leonida')}</dd>
 <dt>Game coordinates</dt><dd>x ${f.x}, y ${f.y} <small>(metres; x grows east, y grows north)</small></dd>

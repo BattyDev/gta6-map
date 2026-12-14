@@ -40,6 +40,7 @@ check(await page.locator('.leaflet-popup a', { hasText: 'Details page' }).count(
 check(await page.evaluate(() => window.LeonidaMap.search('toroz').some(l => l.title === 'Charred Toros')), 'search forgives a typo');
 const res = await page.goto(BASE + 'place/charred-toros/');
 check(res.ok() && (await page.textContent('h1')) === 'Charred Toros' && await page.locator('a.cta').count() === 1, 'plain place page');
+check((await page.getAttribute('.catalog img', 'src')).startsWith('https://leonidapedia.wiki/') && await page.locator('.catalog a').count() === 1, 'a car page shows its car, with credit');
 await open('guide/?set=vehicles&route=1');
 check(await page.locator('article.stop').count() > 50, 'guide lists the vehicles as a route');
 // Customization on a phone: store -> item -> pin, magazine scan vs apply, Back, direct links.
